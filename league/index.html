@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>장유탁구장 · 수요리그</title><meta name="description" content="장유탁구장 수요리그 개인전·단체전 탁 배정과 본선 대진표">
+<style>
+*{box-sizing:border-box}body{--blue:#2357df;--muted:#62728b;--line:#e0e6ef;--pale:#f4f7fb;margin:0;background:var(--pale);color:#15233c;font:16px/1.5 "Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif;letter-spacing:-.035em;word-break:keep-all}
+button,input,select{font:inherit;color:inherit;letter-spacing:inherit;min-width:0}button,select{cursor:pointer}button,select,input{border:1px solid #dce2ec;border-radius:9px;background:white;padding:0 13px;height:40px;font-size:14px;font-weight:600}button,.flex,.between,.wrap,.brand,nav,.tabs,label,.meta{display:flex;align-items:center;gap:9px}button{justify-content:center;white-space:nowrap;transition:background .14s}button:hover{background:#f1f5ff;color:var(--blue)}button:active{transform:translateY(1px)}button:disabled{opacity:.55;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #7db0ff;outline-offset:2px}
+input{font-weight:500}input:not([type=date]){width:100%}select{padding-right:33px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23556882' stroke-width='2.2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+h1,h2,h3,p{margin:0}h1{font-size:34px;line-height:1.25;letter-spacing:-.055em;font-weight:850}h2{font-size:21px;letter-spacing:-.05em}h3{font-size:17px}p{color:var(--muted);font-size:14px;line-height:1.65}small,.meta{font-size:14px;color:var(--muted)}.ico{flex:none;vertical-align:middle;width:19px;height:19px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.between{justify-content:space-between}.wrap{flex-wrap:wrap}.grow{flex:1;min-width:0}.stack{display:grid;gap:14px}.hide,[hidden]{display:none!important}.frame{max-width:1240px;width:94%;margin:auto}.top{background:white;border-bottom:1px solid var(--line)}.top>.frame{height:72px}.brand{font-size:21px;font-weight:850;letter-spacing:-.065em;white-space:nowrap}.brand svg{width:37px;height:37px}nav{height:100%;gap:22px;margin-left:5%}nav button,.plain{background:none;border:0;padding:0 5px}nav button{color:#5e6b82;font-size:16px;height:100%;border-radius:0;position:relative}nav button.active{color:var(--blue);font-weight:800}nav button.active:after{content:"";position:absolute;bottom:-1px;height:3px;background:var(--blue);width:100%}
+.primary{background:var(--blue);color:white;border-color:transparent}.primary:hover{color:white;background:#1544c4}.soft{background:#edf3ff;color:var(--blue);border-color:transparent}.icon{width:38px;padding:0}.danger{color:#bf3449}.small{font-size:14px;padding:0 10px;height:34px}.blue{color:var(--blue)}.save{font-size:13px;color:#627089}.save .ico{width:17px}.top .actions{margin-left:auto}main{padding:24px 0 40px}
+.hero{position:relative;isolation:isolate;background:linear-gradient(108deg,#10235c 0%,#163a9a 46%,#145cf0 100%);border-radius:19px;overflow:hidden;color:white;padding:26px 32px;margin-bottom:26px}.heroArt{position:absolute;right:0;top:0;height:100%;width:51%;z-index:-1}.headline{gap:18px}.date{color:#f4f8ff;position:relative;font-size:15px;font-weight:500;cursor:pointer}.date input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.date input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}.settings{margin-top:22px;gap:24px}.field{display:grid;gap:7px;font-size:14px;font-weight:600}.hero .field{color:#e4edff}.hero select,.hero .gear{background-color:#ffffff16;border-color:#ffffff50;color:white;height:42px;font-size:15px}.hero select{min-width:100px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}.hero option{color:#15233c;background:white}.gear{align-self:end}.gear:hover{background:#ffffff32}.tabs{border-radius:10px;background:#091d5670;padding:4px;gap:2px}.tabs button{height:34px;padding:0 18px;background:transparent;color:#e3ebff;border:0;border-radius:7px;font-size:15px}.tabs .active{background:white;color:#174acc}
+.layout{display:grid;grid-template-columns:300px 1fr;gap:26px;align-items:start}.panel,.court,.side{border:1px solid var(--line);background:white;border-radius:15px;box-shadow:0 3px 8px #233d6f04}.panel{padding:21px}.side{overflow:hidden}.side>div:first-child{padding:18px 17px 12px}.side h2{font-size:19px}.count{color:var(--blue);font-size:15px;margin-left:5px}.search{position:relative;flex:1;min-width:100px}.search .ico{position:absolute;left:11px;top:11px;color:#73849c}.search input{padding-left:36px;background:#f7f9fc}.tools{gap:7px;margin:14px 0 10px}.tools select{padding-left:9px;padding-right:29px;background-position:right 6px center}.check{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:5px;border:1.5px solid #cdd6e3;background:white;color:white}.check.on{background:var(--blue);border-color:var(--blue)}.check .ico{width:15px;height:15px;stroke-width:3}.list{overflow-y:auto;height:365px;scrollbar-width:thin;scrollbar-color:#cdd8eb transparent;border-top:1px solid #edf1f6}.member{width:100%;border:0;border-radius:0;justify-content:start;background:white;height:49px;padding:0 18px;gap:12px;font-weight:600;font-size:16px;border-bottom:1px solid #f0f2f7}.member.checked{background:#f1f6ff}.member small{margin-left:auto}.grade,.tag{font-weight:700;font-size:13px;display:inline-block;padding:3px 9px;border-radius:6px;line-height:1.5;background:#eef2f7;color:#52647d;white-space:nowrap}.g2,.g1{background:#e9e5ff;color:#6946cc}.g3{background:#e6efff;color:#245cd2}.g4{background:#def6ee;color:#027c65}.g5{background:#fff0d8;color:#a05200}.g6{background:#ffe7ee;color:#b9315a}.g7,.g8{background:#e3f4fa;color:#096b89}.board{min-width:0}.boardHead{min-height:44px;margin:0 0 14px}.boardHead h2{margin-right:5px}.courts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.court{padding:17px;display:flex;flex-direction:column;gap:15px;min-height:187px}.court h3{font-size:19px}.tableico{width:28px;color:#3366e9;display:block}.court small{font-weight:550}.plus{flex:1;height:auto;min-height:48px;display:flex;justify-content:center;border:1.5px dashed #cbd6e8;border-radius:10px;color:#62748e;background:#f9fbfe;gap:6px}.plus:hover{border-color:var(--blue)}.plus .ico{color:#4d72c0}.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding:16px 19px}.foot .primary{height:45px;font-size:16px;padding:0 24px}.foot strong{font-size:17px}.sep{height:15px;width:1px;background:#ccd5e1;margin:0 5px}.chips{display:flex;gap:5px;flex-wrap:wrap}.chip{border:none;padding:3px 7px;gap:3px;background:#eef4ff;color:#244a99;height:32px}.chip .ico{height:14px;width:14px}.teamBlock{border-bottom:1px solid var(--line);padding-bottom:10px}.teamBlock p{color:#243750;font-size:15px;font-weight:550;overflow-wrap:anywhere}.teamBlock.flex{gap:3px}.teamBlock>.flex{gap:1px}.teamBlock .icon{width:30px}.teamBlock .icon:last-child{color:#55657b}@media(max-width:740px){.teamBlock.flex{display:block}.teamBlock>.flex{justify-content:flex-end}.teamBlock p{font-size:14px}}.teamBlock button{padding:0;height:29px}.teamBlock .ico{width:16px}.line{border-bottom:1px solid var(--line);padding-bottom:12px}
+dialog{border:0;padding:0;border-radius:19px;color:inherit;width:min(490px,94vw);max-height:90dvh;box-shadow:0 22px 90px #07133140}dialog::backdrop{background:#0c173e77;backdrop-filter:blur(2px)}dialog>div{padding:20px}dialog .list{height:min(40dvh,370px)}.dialoghead{margin-bottom:14px}dialog .foot{padding:0}dialog .member{padding:0 8px}body:has(dialog[open]){overflow:hidden}.note{padding:12px 14px;background:#edf3ff;border-radius:10px;color:#264584;font-size:14px}.warn{background:#fff4dc;color:#865014}.empty{text-align:center;padding:32px 15px}.empty h2{margin-bottom:10px}.empty button{margin:16px auto 0}.notice{pointer-events:none;position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#142548;color:white;padding:13px 22px;box-shadow:0 9px 25px #14254829;max-width:92vw;width:max-content;border-radius:12px;z-index:50;font-size:15px}
+.members{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.members button{height:70px;padding:12px;justify-content:flex-start;font-size:16px;text-align:left}.members p{font-weight:400;font-size:13px}.standings{width:100%;border-collapse:collapse;font-size:14px;text-align:center}.standings th{font-weight:500;color:var(--muted);background:var(--pale)}.standings td,.standings th{padding:10px 4px;border-bottom:1px solid var(--line)}.standings td:nth-child(2){font-weight:700;text-align:left}.standings .promote{color:#174fd3;background:#edf4ff}.rounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:14px;align-items:start}.match{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);text-align:center}.match button{min-width:81px;font-size:15px}.match strong{font-size:15px;overflow-wrap:anywhere}.won{color:#1656df}.knock{display:grid;gap:10px}.knock button{display:grid;height:auto;gap:5px;justify-content:stretch;text-align:left;padding:12px}.knock span{white-space:normal}.knock small{font-size:13px}.scorebox{display:grid;grid-template-columns:1fr 1fr;gap:8px}.scorebox button{font-size:18px}.bracketWin{background:#102963;color:white}.bracketWin p{color:#d7e5ff}.schedule{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.pillRow{display:flex;flex-wrap:wrap;gap:6px}.pillRow button{padding:0 14px}.center{text-align:center}.muted{color:var(--muted)}.progress{height:6px;border-radius:6px;background:#e1e8f4;overflow:hidden}.progress i{display:block;height:100%;background:var(--blue)}.wide{width:100%}
+@media(max-width:1120px){.layout{grid-template-columns:267px 1fr;gap:18px}.courts{gap:11px}.court{padding:13px}.settings{gap:14px}.heroArt{right:-4%}nav{margin-left:2%;gap:12px}.save{display:none}.hero{padding:24px}.hero .gear{padding:0 10px}.brand{font-size:19px}}
+@media(max-width:940px){.heroArt{right:-10%;opacity:.88}.courts,.members{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .settings{gap:9px}.court{min-height:150px}.top>.frame{flex-wrap:wrap;height:auto;padding-top:12px}nav{order:5;width:100%;justify-content:space-between;height:47px;margin:0}.boardHead,.foot{flex-wrap:wrap}.tabs button{padding:0 10px}.settings .gear{font-size:0;gap:0}.schedule{grid-template-columns:1fr}}
+@media(max-width:740px){.layout{display:flex;flex-direction:column;gap:15px}.board,.side{width:100%}.side .list{height:230px}.side>div:first-child{padding:13px 14px 8px}.side .tools{margin:10px 0 6px}.heroArt{width:59%;height:115px;right:-6%;opacity:1}.hero{padding:18px;margin-bottom:15px;border-radius:15px}.settings{margin-top:18px;flex-wrap:wrap}.headline{flex-direction:column;align-items:start;gap:6px}.headline h1{font-size:27px}.date{font-size:14px}.hero select{min-width:0}.boardHead{margin-bottom:10px}.frame{width:94%}main{padding:14px 0 30px}.top .actions button{height:35px}nav{gap:2px}nav button{font-size:14px;gap:5px;padding:0 3px}nav .ico{width:16px}.court{min-height:137px;gap:10px}.court h3{font-size:17px}.panel{padding:15px}.foot{padding:12px}.foot .primary{padding:0 15px}.member{height:46px}.field{gap:4px}.tabs button{font-size:14px}.settings .field:first-child{flex:1 0 100%;width:100%}.tabs button{flex:1}.settings .field:not(:first-child){flex:1}.hero .gear{font-size:14px;gap:5px}.stack{gap:11px}input:not([type=date]),select{font-size:16px}.boardHead h2{font-size:19px}.boardHead .meta{font-size:13px}.boardHead button{height:36px;padding:0 9px}.members button{padding:8px;gap:6px}.members .grade{padding:3px 5px}.members .ico{width:15px}.brand svg{width:32px;height:32px}}
+@media(max-width:420px){.headline .date .ico:last-child,nav .ico,.optional{display:none}.brand{font-size:18px;gap:5px}.hero{padding:15px}.court{padding:10px}.heroArt{right:-8%}.foot strong{font-size:15px}.foot .primary{font-size:15px;padding:0 12px}.foot{gap:6px}.grade{font-size:12px}.boardHead .meta{display:none}.plus{padding:0 3px}.panel{padding:12px}.foot .sep{margin:0}.top .actions button{font-size:14px;padding:0 9px}.members .ico{display:none}}
+@media print{.top,.heroArt,.noprint,.notice,.side,dialog,.foot,.boardHead .flex:last-child,.hero .settings,button.plus{display:none!important}.layout{display:block}body,.hero{background:white;color:black}.hero{padding:0}.date{color:#333}.court,.panel,.match{break-inside:avoid}.courts{grid-template-columns:repeat(2,1fr)}}
+.teamBlock button,.members button,.member,.chip{overflow-wrap:anywhere;white-space:normal;height:auto;min-height:32px}.member{min-height:49px}.members button{min-height:70px}.court,.schedule>div,.stack>*{min-width:0}.teamBlock,.standings td,.knock span{overflow-wrap:anywhere}.standings th{white-space:nowrap}.knock button:disabled{opacity:1;color:#687791}.knock button:disabled .won{color:#174abe}.member .check{flex:none}.chip{max-width:100%}
+@media(max-width:740px){.settings .field:not(:first-child){min-width:0}.settings select{width:100%}.settings .gear{padding:0 8px}.date{max-width:56%}.side{min-width:0}.heroArt{pointer-events:none}.schedule{grid-template-columns:minmax(0,1fr)}.standings th,.standings td{padding:9px 3px;font-size:13px}.foot{flex-wrap:wrap}.top>.frame{gap:5px}.top .actions{gap:4px}.tabs button{padding:0 6px}}
+.rankList{display:grid;gap:6px;max-height:43dvh;overflow:auto}.rankOption,.byeOpt{height:auto;min-height:48px;text-align:left;white-space:normal;padding:9px 13px;font-size:16px;overflow-wrap:anywhere}.rankOption b{min-width:42px;text-align:center}.rankOption p{font-size:13px}.byeGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:43dvh;overflow:auto}.byeOpt{justify-content:flex-start}.byeOpt small{display:block;font-weight:500}.byeOpt .check{flex-shrink:0}.byeline{font-size:14px;display:flex;gap:10px;align-items:center;margin:0 0 12px;flex-wrap:wrap}.byeline button{padding:0 12px}.byeline span{color:#566886}.rulelink{font-weight:600;color:#2357df}#rankHint{max-height:15dvh;overflow:auto}.rankProgress{margin-bottom:2px}.knock .between{min-width:0}.knock .between>span{overflow-wrap:anywhere}.rankingInfo{font-size:13px;color:#52647d;font-weight:500;margin:2px 0}.byeTag{font-size:13px;background:#def6ee;color:#027c65;padding:4px 8px;border-radius:6px;font-weight:700}.rankOption .grow{min-width:0}
+.bracketPlayer{display:inline-flex;align-items:center;gap:7px;max-width:100%;vertical-align:middle}.bracketPlayer>.grade{flex:none;font-size:13px;padding:2px 7px}.lineup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 8px;font-size:13px;font-weight:500;color:#53647d;margin-top:4px}.lineup>span{overflow-wrap:anywhere}.lineup b{white-space:nowrap;font-weight:600}.knock button{grid-template-columns:minmax(0,1fr)}.knock button>span+span{margin-top:3px}.knock button:has(.lineup)>span+span{padding-top:8px;border-top:1px solid #dce3ef}.knock button .between>b{flex:none}.bracketWin .lineup{color:#e6ecff}.knock button:disabled .bracketPlayer{color:#263958}.knock button:disabled .won .bracketPlayer{color:#174abe}@media print{.bracketPlayer .grade{color:#263958;border:1px solid #b8c0ce}}
+body:has(.treeFrame) main.frame{max-width:1660px;width:96%}
+.treeFrame{border-radius:16px;border:1px solid #d6dfe9;box-shadow:0 3px 14px #16365908;background:#fff;overflow:hidden;min-width:0}
+.treeBanner{display:flex;justify-content:center;border-top:5px solid #c12542;overflow:hidden}
+.treeBanner strong{font-size:20px;line-height:1.3;text-align:center;padding:9px 42px 13px;color:white;background:linear-gradient(100deg,#b51e39,#da384d);border-radius:0 0 32px 32px}
+#treeView{overflow:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#adbbd1 #f4f7fb}
+#treeSurface{margin:0 auto;position:relative;overflow:hidden}
+#treeCanvas{position:absolute;left:0;top:0;transform-origin:0 0}
+.treeLines{position:absolute;inset:0;fill:none;pointer-events:none;stroke-linejoin:round}
+.treeLabel{top:14px;position:absolute;transform:translateX(-50%);font-size:15px;font-weight:750;color:#475d7d;white-space:nowrap}
+.treeSlot{position:absolute;border:1.4px solid #afbed3;padding:0;gap:0;overflow:hidden;background:white;box-shadow:0 1px 2px #0924590a;border-radius:7px;font-size:16px;color:#152741}
+.treeSlot.right{flex-direction:row-reverse}
+.treeSlot:disabled{opacity:1;cursor:default}
+.treeSlot.available{border-color:#8099bd}
+.treeSlot:enabled:hover,.treeSlot:focus-visible{background:#eef5ff;border-color:#2561e9;color:#184bc4}
+.treeSlot:disabled:hover{color:inherit}
+.treeSlot.vacant,.treeSlot.vacant:hover{background:#f9fbfe;border-color:#c7d1df;box-shadow:none}
+.treeSlot.bye,.treeSlot.bye:hover{font-weight:500;background:#f4f6f9;color:#748197;font-size:14px;border-style:dashed}
+.treeSlot.advanced,.treeSlot.advanced:hover{background:#e7f0ff;border-color:#4375df;color:#1348b0}
+.treeSlot.out{color:#68778d}
+.slotNo{display:grid;place-items:center;background:#edf2f9;color:#435976;font-size:13px;font-variant-numeric:tabular-nums;width:26px;flex:none;align-self:stretch;border-right:1px solid #d6dfed}
+.right .slotNo{border:0;border-left:1px solid #d6dfed}
+.advanced .slotNo{background:#d6e5ff;color:#1d4cbd}
+.slotBody{min-width:0;flex:1;display:grid;place-items:center;padding:0 3px;overflow-wrap:anywhere;white-space:normal;line-height:1.2}
+.treeSlot .grade{font-size:13px;padding:1px 5px}.treeSlot .bracketPlayer{gap:5px}
+.tick{position:absolute;top:1px;right:1px;display:grid;background:#215bd4;border-radius:50%;height:13px;width:13px;place-items:center;color:white}
+.right .tick{right:auto;left:1px}
+.tick .ico{height:10px;width:10px;stroke-width:3}
+.medal{position:absolute;display:flex;flex-direction:column;text-align:center;background:#fff;border-radius:9px;box-shadow:0 3px 9px #90283c10;overflow:hidden;border:1.5px solid #c52d48}
+.medal>strong{display:flex;align-items:center;justify-content:center;gap:6px;height:31px;background:#c52d48;color:#fff;font-size:16px;letter-spacing:.12em}
+.medal>div{flex:1;display:grid;place-content:center;min-width:0;font-weight:700;font-size:17px;line-height:1.2;padding:3px;overflow-wrap:anywhere}
+.runner{border-color:#d4949e}.runner>strong{background:#f9e1e5;color:#8d2840}
+.teamTree .lineup{gap:4px;font-size:13px;width:100%;line-height:1.35;letter-spacing:-.035em}
+.teamTree .lineup>span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.teamTree .slotBody{grid-template-columns:100%;font-size:15px}
+.teamTree .medal>div{display:flex;flex-direction:column;justify-content:center}
+.thirdPlace{padding:12px 14px;gap:18px;border-top:1px solid #dae3ef;display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+.thirdPlace strong{color:#96512a}.thirdPlace>div{text-align:center;font-weight:600}
+.treeTools{margin:2px 0 3px}.treeTools .flex{flex-wrap:wrap}
+@media(max-width:740px){.treeBanner strong{font-size:17px;padding:8px 22px 12px}.treeTools button{padding:0 10px}.treeTools p{font-size:14px}body:has(.treeFrame) main.frame{width:94%}}
+@media print{
+ @page treePage{size:A4 landscape;margin:8mm}
+ body:has(.treeFrame){page:treePage;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body:has(.treeFrame) main.frame{width:100%;padding:0}
+ body:has(.treeFrame) main>.stack{gap:5px}
+ body:has(.treeFrame) main>.stack>.between:first-child>div:first-child{display:flex;align-items:center;gap:16px}
+ body:has(.treeFrame) h2{font-size:15px}.treeFrame{break-inside:avoid;box-shadow:none}
+ #treeView{overflow:visible}#treeSurface{width:var(--paperW)!important;height:var(--paperH)!important}
+ #treeCanvas{transform:scale(var(--paperZoom))!important}
+ .treeBanner strong{padding:3px 32px 6px;font-size:17px}.thirdPlace{padding:4px;font-size:13px}
+}
+.sharedLink{background:#eef3ff;color:#134aca;border-bottom:1px solid #dce6fa}.sharedLink>.frame{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0}.sharedLink span{font-size:14px}.sharedLink a{font-weight:700;font-size:14px;white-space:nowrap;color:#123eac;padding:4px 0;text-decoration:underline;text-underline-offset:3px}@media print{.sharedLink{display:none}}</style></head><body>
+<div class="sharedLink"><div class="frame"><span>개인용 · 이 브라우저에 저장됩니다.</span><a href="https://jangyu-wed-league.bold-hawk-5250.chatgpt.site/" target="_top">운영진 공동 기록 열기</a></div></div><div id="app"></div><dialog id="dlg"></dialog><div class="notice" role="status" hidden id="toast"></div>
+<script>
+const initial=[["김석원","2부","남자 4부"],["김유삼","2부","남자 5부"],["남관우","2부","남자 5부"],["윤수원","2부","남자 5부"],["윤현섭","2부","남자 5부"],["장민규","2부","남자 4부"],["정광섭","2부","남자 5부"],["최동주","2부","남자 4부"],["김대동","3부","남자 5부"],["도광락","3부","남자 6부"],["박병주","3부","남자 6부"],["박지후","3부","여자 3부"],["손권","3부","남자 6부"],["신영상","3부","남자 5부"],["오은영","3부","여자 3부"],["이호신","3부","남자 6부"],["강동윤","4부","남자 6부"],["김대석","4부","남자 6부"],["김성권","4부","남자 7부"],["김세희","4부","여자 3부"],["박순화","4부","여자 5부"],["박준용","4부","남자 7부"],["신민수","4부","남자 6부"],["신훈태","4부","남자 8부"],["여동필","4부","남자 6부"],["윤진권","4부","남자 7부"],["김관도","5부","남자 8부"],["김영숙","5부","여자 4부"],["김진성","5부","남자 6부"],["명금희","5부","여자 4부"],["박순갑","5부","남자 6부"],["박현미","5부","여자 4부"],["배종욱","5부","남자 8부"],["설영해","5부","여자 5부"],["송경복","5부","남자 7부"],["송인원","5부","남자 7부"],["양희환","5부","남자 7부"],["오정훈","5부","남자 8부"],["장영선","5부","남자 6부"],["정병석","5부","남자 8부"],["정태형","5부","남자 7부"],["황상미","5부","여자 4부"],["황은정","5부","여자 6부"],["강수석","6부","남자 8부"],["김형진","6부","남자 8부"],["박준호","6부","남자 7부"],["이상웅","6부","남자 8부"],["이상원","6부","남자 7부"],["이세훈","6부","남자 6부"],["임석준","6부","남자 7부"],["장희선","6부","여자 6부"],["정미혜","6부","여자 6부"],["정희련","6부","여자 5부"],["진미연","6부","여자 5부"],["최을식","6부","여자 5부"],["하순천","6부","여자 6부"],["김태언","7부","남자 8부"],["박소영","7부","여자 7부"],["박재기","7부","남자 8부"],["박정숙","7부","여자 7부"],["박주덕","7부","남자 8부"],["배선영","7부","여자 7부"],["이현주","7부","여자 5부"],["허성범","7부","남자 8부"],["황종수","7부","여자 7부"],["백민지","8부","여자 8부"],["이미예","8부","여자 7부"],["성철호","미분류","남자 8부"],["허세은","미분류",""]];
+
+const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg'), key='jangyuWednesday.v1',esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
+const icons={home:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',game:'M5 5h14a2 2 0 012 2v12H3V7a2 2 0 012-2M8 3v4m8-4v4M3 10h18M9 14v2m6-2v2',cup:'M6 3h12v6a6 6 0 01-12 0zM6 5H2v2q0 5 5 5m11-7h4v2q0 5-5 5m-5 3v5m-5 1h10',user:'M15 21v-2a6 5 0 00-12 0v2m10-14a4 4 0 11-8 0 4 4 0 018 0M16 4a3 3 0 010 6m1 4q5 0 5 6',one:'M19 21v-2a7 5 0 00-14 0v2m11-14a4 4 0 11-8 0 4 4 0 018 0',add:'M12 5v14M5 12h14',x:'M6 6l12 12M6 18 18 6',search:'M18 10.5a7.5 7.5 0 11-15 0 7.5 7.5 0 0115 0M16 16l5 5',down:'M6 9l6 6 6-6',ok:'M5 12l4 4 10-10',cloud:'M7 18H6a5 5 0 010-10 7 7 0 0113 2 4 4 0 01-1 8h-1m-8-4 2 2 4-5',edit:'M14 6l4 4M4 20l5-1L21 7l-4-4L5 15z',reset:'M4 10a8 8 0 11.5 6M4 4v6h6',shuffle:'M3 6h2q3 0 7 6t7 6h2m-3-3 3 3-3 3M3 18h2q2 0 4-3m6-6q2-3 4-3h2m-3-3 3 3-3 3',settings:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 11-4 0 2 2 0 014 0m6 10a2 2 0 11-4 0 2 2 0 014 0',more:'M5 12h.1m6.9 0h.1m6.9 0h.1',play:'M6 4l13 8-13 8z',print:'M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z'}
+const I=n=>'<svg aria-hidden="true" viewBox="0 0 24 24" class="ico"><path '+(n=='more'?'style="stroke-width:4"':'')+' d="'+icons[n]+'"/></svg>'
+const tableIcon='<svg class="tableico" viewBox="0 0 32 26" fill="none"><path d="M5 4h22l4 15H1z" fill="#3264ea"/><path d="M16 4v15M2 12h28" stroke="white" stroke-width="1.6"/><path d="M2 11V8m28 3V8M5 19v5m22-5v5" stroke="#17388f" stroke-width="2.3"/><path d="M2 10h28" stroke="#122969" stroke-width="2"/></svg>'
+const art='<svg aria-hidden="true" class="heroArt" viewBox="0 0 600 210" preserveAspectRatio="xMaxYMid slice"><defs>'+
+'<linearGradient id="t" x2="0" y2="1"><stop stop-color="#4b99ff"/><stop offset="1" stop-color="#0044c7"/></linearGradient><linearGradient id="r" x1="0" y1="0" x2=".85" y2=".9"><stop stop-color="#ff9371"/><stop offset=".5" stop-color="#ff4c43"/><stop offset="1" stop-color="#c61730"/></linearGradient>'+
+'<radialGradient id="o" cx=".3" cy=".2" r=".8"><stop stop-color="white"/><stop offset=".55" stop-color="#fffdf6"/><stop offset="1" stop-color="#b6cdfa"/></radialGradient><pattern id="dot" width="4" height="4" patternUnits="userSpaceOnUse"><circle r=".85" cx="2" cy="2" fill="#7f051c" opacity=".38"/></pattern><pattern id="net" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6V0H6" stroke="#9cc8ff" stroke-width=".9" fill="none"/></pattern></defs>'+
+'<path d="M40 210L410 0h196v210" fill="#2975ff" opacity=".42"/><path d="M125 177L475 0h105L250 205" fill="#498bff" opacity=".26"/><path d="M35 210L502 98l150 4v125" fill="url(#t)"/><path d="M34 210l468-112 128 3M219 214l302-113" stroke="#ccedff" stroke-width="3" fill="none"/>'+
+'<g transform="translate(468 95) skewY(12)"><path fill="#092057" d="M0 0h170v58H0z"/><path fill="url(#net)" d="M0 0h170v58H0z"/><path d="M0 0h170" stroke="#fff" stroke-width="5"/><path d="M0 -5v66" stroke="#081943" stroke-width="8"/></g>'+
+'<g fill="none" stroke-linecap="round"><path d="M119 147Q237 17 355 79" stroke="#82bbff" stroke-width="2" stroke-dasharray="6 8"/><path d="M181 103Q246 62 323 89" stroke="#9cd8ff" stroke-width="3"/><path d="M170 128Q245 88 325 107" stroke="#448bff" stroke-width="5"/><path d="M349 57l94-35M481 56l73-32M502 69l42-16" stroke="#8dcdff" stroke-width="2"/></g>'+
+'<ellipse cx="398" cy="199" rx="118" ry="10" fill="#09267d" opacity=".45" transform="rotate(-6 398 199)"/><g transform="translate(416 86) rotate(-43)"><path d="M-17 43l-1 137q18 10 37 0L16 43" fill="#090f2b"/><path d="M-19 55l-5 120q18 8 38 0L11 54" fill="#ffca84"/><path d="M-18 64l-3 108q15 8 31 1L8 64" fill="#232c4f"/><path d="M-11 75l-2 96 6 2 3-100" fill="#6883cc"/><path d="M7 89h-25l-1 9H8" fill="#ffb963"/><ellipse cx="3" cy="5" rx="65" ry="79" fill="#0a1235"/><ellipse cx="-1" cy="2" rx="64" ry="78" fill="#ffd18e"/><ellipse cx="-5" cy="-1" rx="64" ry="78" fill="#8d0f2a"/><ellipse cx="-8" cy="-5" rx="64" ry="78" fill="url(#r)"/><ellipse cx="-8" cy="-5" rx="64" ry="78" fill="url(#dot)"/><path d="M-66-32Q-43-99 9-78" stroke="#ffb59b" stroke-width="2" fill="none"/></g>'+
+'<circle cx="288" cy="88" r="26" fill="url(#o)"/></svg>'
+const opt=(v,t,cur)=>'<option value="'+esc(v)+'" '+(String(v)===String(cur)?'selected':'')+'>'+esc(t)+'</option>',nums=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>i+a)
+const btn=(label,action,cl='',extra='')=>'<button class="'+cl+'" onclick="'+action+'" '+extra+'>'+label+'</button>', ib=(icon,txt,act,cl='')=>btn(I(icon),act,'icon '+cl,'title="'+txt+'" aria-label="'+txt+'"')
+const levels=[...nums(1,12).map(n=>n+'부'),'미분류'],grade=g=>'<span class="grade g'+(parseInt(g)||0)+'">'+esc(g)+'</span>'
+const uid=()=>Math.random().toString(36).slice(2,12),wed=()=>{let d=new Date();d.setDate(d.getDate()+(10-d.getDay())%7);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+const blank=()=>({n:6,k:12,win:2,points:false,att:[],entries:[],scores:{},lot:{},ko:null,manual:{},byes:[]})
+let state={members:initial.map(([name,g,r],i)=>({id:'p'+i,name,g,r})),date:wed(),mode:0,leagues:[blank(),blank()]},page=0,cur=0,filter='',filterG='',timer,saved=true
+try{let x=localStorage.getItem(key);if(x)state=JSON.parse(x)}catch{saved=false}
+let L,team,unit
+function sync(){for(const l of state.leagues){l.manual??={};l.byes??=[]}L=state.leagues[state.mode];team=!!state.mode;unit=team?'팀':'명'}
+sync()
+const person=id=>state.members.find(m=>m.id===id),entry=id=>L.entries.find(e=>e.id===id),table=t=>L.entries.filter(e=>e.t===t),tables=()=>nums(1,L.n).filter(t=>table(t).length),used=id=>L.entries.find(e=>e.ids.includes(id)),name=id=>esc(person(id)?.name),title=e=>team?esc(e.name):name(e.ids[0]),detail=e=>team?e.ids.map(name).join(' · '):esc(person(e.ids[0]).g),playing=()=>Object.keys(L.scores).length||Object.keys(L.manual).length||L.ko
+function save(){try{localStorage.setItem(key,JSON.stringify(state));saved=true}catch{saved=false}}
+function toast(msg){let el=$('#toast');el.hidden=false;el.textContent=msg;clearTimeout(timer);timer=setTimeout(()=>el.hidden=true,3100)}
+function closeDlg(){dlg.close();dlg.innerHTML=''}
+function modal(title,html){dlg.innerHTML='<div><div class="between dialoghead"><h2>'+title+'</h2>'+ib('x','닫기','closeDlg()','plain')+'</div>'+html+'</div>';if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+dlg.addEventListener('click',e=>{if(e.target===dlg)closeDlg()})
+function render(){sync();let scroll=$('#list')?.scrollTop||0
+app.innerHTML='<header class="top"><div class="frame flex"><div class="brand"><svg viewBox="0 0 42 42"><g transform="rotate(43 21 21)"><rect x="17" y="24" width="8" height="18" rx="3" fill="#152960"/><ellipse cx="21" cy="16" rx="14" ry="16" fill="#245ce9"/><path d="M9 24h24" stroke="white" stroke-width="2.5"/></g><circle cx="35" cy="32" r="5" fill="#ff6542"/></svg>장유탁구장</div><nav>'+['리그 준비','예선 경기','본선 대진','회원 관리'].map((label,i)=>btn(I(['home','game','cup','user'][i])+label,'go('+i+')',page===i?'active':'')).join('')+'</nav><div class="actions flex"><span class="save flex">'+I('cloud')+(saved?'자동 저장':'저장 불가')+'</span>'+btn(I('add')+'새 리그','newLeague()')+ib('more','백업 및 인쇄','menu()','plain')+'</div></div></header><main class="frame">'+(!saved?'<p class="note warn">기기 저장이 차단됐습니다. 닫기 전에 더보기에서 백업하세요.</p>':'')+([setup,prelim,finals,members][page]())+'</main>'
+if($('#list')){listRender();$('#list').scrollTop=scroll}if(page===2&&L.ko)fitTree()}
+function commit(msg){save();closeDlg();render();if(msg)toast(msg)}
+function go(p){page=p;filter=filterG='';closeDlg();render();window.scrollTo(0,0)}
+function clearResults(){L.scores={};L.ko=null;L.lot={};L.manual={};cur=0}
+function editOk(){if(playing()&&!confirm('배정을 변경하면 이 종목의 예선과 본선 결과가 초기화됩니다. 계속할까요?'))return false;clearResults();return true}
+function mode(m){if(m===state.mode)return;state.mode=m;sync();if(!L.att.length&&!L.entries.length)L.att=state.leagues[1-m].att.slice();cur=0;filter=filterG='';commit()}
+function newLeague(){if(!confirm('회원 명단만 유지하고 개인전과 단체전의 배정 및 경기 결과를 모두 비울까요? 기존 기록은 더보기에서 먼저 백업할 수 있습니다.'))return;state.leagues=[blank(),blank()];state.date=wed();cur=0;save();go(0)}
+function setN(n){if(L.entries.some(e=>e.t>n)){if(!confirm('줄어드는 탁의 배정이 풀립니다. 참석 명단을 유지하고 탁 수를 줄일까요?')||!editOk())return render();L.entries=L.entries.filter(e=>e.t<=n)}if(L.byes.some(s=>+s.split('-')[0]>n))L.byes=[];L.n=n;commit()}
+function setK(k){if(L.ko&&!confirm('본선 대진과 본선 결과를 지우고 진출 수를 바꿀까요?'))return render();L.ko=null;L.k=k;L.byes=[];commit()}
+function koSelect(){return '<select aria-label="본선 진출 수" onchange="setK(+this.value)">'+nums(2,Math.max(32,L.k,L.entries.length)).map(n=>opt(n,n===2?'결승 (2'+unit+')':n+'강',L.k)).join('')+'</select>'}
+function rules(){modal('경기 설정','<div class="stack"><label class="field">한 경기 세트 수<select id="win">'+opt(2,'3판 2선승',L.win)+opt(3,'5판 3선승',L.win)+'</select></label><label class="field">예선 순위 기준<select id="points">'+opt(0,team?'3승 조기 종료 · 승수제':'승수제',+L.points)+opt(1,team?'5경기 모두 진행 · 누적승점제':'누적승점제 · 세트당 1점',+L.points)+'</select></label><p>동률이 둘이면 승자승, 셋 이상이면 동률자 간 승리 세트 수를 패배 세트 수로 나눠 비교합니다. 그래도 같으면 추첨합니다. <a class="rulelink" href="https://volvoseokwon-alt.github.io/jangyupingpong/" target="_blank" rel="noopener">장유 경기원칙 보기</a></p>'+(team?'<p>한 팀은 3명 또는 4명으로 구성합니다. 본선은 3승을 먼저 거둔 팀이 이깁니다.</p>':'')+btn('설정 저장','applyRules()','primary')+'</div>')}
+function applyRules(){let w=+$('#win').value,p=!!+$('#points').value;if((w!==L.win||p!==L.points)&&!editOk())return;L.win=w;L.points=p;commit()}
+function setup(){const date=new Date(state.date+'T12:00:00').toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'short'})
+return '<div class="hero">'+art+'<div class="headline flex"><h1>수요리그</h1><label class="date">'+I('game')+esc(date)+I('down')+'<input type="date" aria-label="리그 날짜" value="'+esc(state.date)+'" onchange="if(this.value){state.date=this.value;commit()}"></label></div><div class="flex settings"><div class="field">경기 방식<div class="tabs">'+btn(I('one')+'개인전','mode(0)',!team?'active':'')+btn(I('user')+'4단 1복','mode(1)',team?'active':'')+'</div></div><label class="field">탁 수<select onchange="setN(+this.value)">'+nums(1,16).map(n=>opt(n,n+'탁',L.n)).join('')+'</select></label><label class="field">본선 진출'+koSelect()+'</label>'+btn(I('settings')+'경기 설정','rules()','gear')+'</div></div>'+
+'<div class="layout"><aside class="side"><div><div class="between"><h2>참석자 선택 <span class="count">'+L.att.length+' / '+state.members.length+'명</span></h2>'+ib('add','회원 추가','memberForm()','soft small')+'</div>'+searchBox()+'<div class="between">'+btn('전체 선택','attendance(true)','plain blue small')+btn('선택 해제','attendance(false)','plain muted small')+'</div></div><div class="list" id="list"></div></aside>'+
+'<div class="board"><div class="between boardHead"><div class="flex"><h2>탁 배정</h2><span class="meta">'+(team?'팀당 3~4명':'개인전')+' · '+(L.win*2-1)+'판 '+L.win+'선승</span></div><div class="flex">'+btn(I('reset')+'초기화','resetTables()','small')+btn(I('shuffle')+'자동 배정','autoDialog()','soft small')+'</div></div>'+byeLine()+'<div class="courts">'+nums(1,L.n).map(court).join('')+'</div>'+
+'<div class="panel foot"><div class="flex"><strong>배정 <span class="blue">'+L.entries.flatMap(e=>e.ids).length+'명</span></strong><i class="sep"></i><small>미배정 '+(L.att.length-L.entries.flatMap(e=>e.ids).length)+'명</small></div>'+btn(I('play')+(playing()?'예선 계속':'예선 시작'),'start()','primary')+'</div></div></div>'}
+function courtTeam(t,e){
+ const edit="picker("+t+",'"+e.id+"')",remove="drop('"+e.id+"')"
+ return '<div class="teamBlock flex"><p class="grow">'+detail(e)+'</p><div class="flex noprint">'+ib('edit','팀 수정',edit,'plain blue')+ib('x','팀 배정 해제',remove,'plain')+'</div></div>'
+}
+function court(t){let q=table(t);return '<section class="court"><div class="between"><h3 class="flex">'+tableIcon+t+'탁</h3>'+(team?'':'<small>'+q.length+unit+'</small>')+'</div>'+(team?q.map(e=>courtTeam(t,e)).join(''):q.length?'<div class="chips">'+q.map(e=>btn(title(e)+' '+detail(e).replace('부','')+I('x'),"drop('"+e.id+"')",'chip','title="탁에서 제외"')).join('')+'</div>':'')+btn(I('add')+(team?'팀 추가':'선수 선택'),'picker('+t+')','plus')+'</section>'}
+function searchBox(){return '<div class="tools flex"><div class="search">'+I('search')+'<input type="search" aria-label="이름 검색" placeholder="이름 검색" value="'+esc(filter)+'" oninput="filter=this.value;listRender()"></div><select aria-label="부수 필터" onchange="filterG=this.value;listRender()">'+opt('','전체 부수',filterG)+levels.filter(g=>state.members.some(m=>m.g===g)).map(g=>opt(g,g,filterG)).join('')+'</select></div>'}
+const sorted=(q='',g='')=>state.members.filter(m=>m.name.includes(q.trim())&&(!g||m.g===g)).sort((a,b)=>(parseInt(a.g)||99)-(parseInt(b.g)||99)||a.name.localeCompare(b.name,'ko'))
+function row(m,on,act,info=''){return btn('<span class="check '+(on?'on':'')+'">'+(on?I('ok'):'')+'</span>'+esc(m.name)+grade(m.g)+'<small>'+info+'</small>',act,'member '+(on?'checked':''),'aria-pressed="'+on+'"')}
+function listRender(){let a=sorted(filter,filterG);$('#list').innerHTML=a.map(m=>page===3?btn(grade(m.g)+'<div class="grow">'+esc(m.name)+'<p>'+esc(m.r||'경남 미등록')+'</p></div>'+I('edit'),"memberForm('"+m.id+"')"):row(m,L.att.includes(m.id),"toggle('"+m.id+"')",used(m.id)?used(m.id).t+'탁':'')).join('')||'<p class="empty">해당 회원이 없습니다.</p>'}
+function toggle(id){if(used(id))return toast('먼저 해당 탁의 배정을 해제하세요.');if(L.att.includes(id))L.att=L.att.filter(x=>x!==id);else L.att.push(id);commit()}
+function attendance(add){let ids=sorted(filter,filterG).map(m=>m.id);L.att=add?[...new Set(L.att.concat(ids))]:L.att.filter(id=>!ids.includes(id)||used(id));commit(!add&&L.entries.length?'배정된 선수는 선택을 유지합니다.':'')}
+function drop(id){if(team&&!confirm('팀을 해체하고 팀원 모두를 미배정으로 돌릴까요?'))return;if(!editOk())return;L.entries=L.entries.filter(e=>e.id!==id);commit()}
+function resetTables(){if(!L.entries.length)return toast('배정된 선수가 없습니다.');if(!confirm('참석자는 유지하고 이 종목의 배정과 경기 결과를 초기화할까요?'))return;clearResults();L.entries=[];commit()}
+
+
+let draft
+function picker(t,id){let e=entry(id);draft={t,id,ids:e?[...e.ids]:team?[]:table(t).map(e=>e.ids[0])}
+let free=nums(1,L.entries.length+1).find(i=>!L.entries.some(x=>x.name===i+'팀'))
+modal(t+'탁 · '+(team?id?'팀 수정':'팀 추가':'선수 선택'),(team?'<div class="flex"><input id="teamname" aria-label="팀 이름" maxlength="14" value="'+esc(e?.name||free+'팀')+'"><select id="target" aria-label="배정할 탁">'+nums(1,L.n).map(x=>opt(x,x+'탁',t)).join('')+'</select></div>':'')+'<div class="tools flex"><div class="search">'+I('search')+'<input type="search" id="q" placeholder="이름 검색" oninput="drawPick()"></div><select id="only" onchange="drawPick()"><option value="all">전체 회원</option><option value="att" '+(L.att.some(i=>!used(i))?'selected':'')+'>참석자</option></select></div><div class="chips" id="chosen" style="max-height:16dvh;overflow:auto"></div><p id="hint" class="danger"></p><div class="list" id="pool"></div><div class="foot"><strong id="number"></strong>'+btn(team?'팀 저장':'배정 완료','applyPick()','primary')+'</div>')
+drawPick()}
+function drawPick(){let {ids,t,id}=draft;let pool=sorted($('#q').value).filter(m=>{let u=used(m.id);return (!u||(team?u.id===id:u.t===t))&&($('#only').value==='all'||L.att.includes(m.id)||ids.includes(m.id))}).sort((a,b)=>+L.att.includes(b.id)-+L.att.includes(a.id))
+$('#pool').innerHTML=pool.map(m=>row(m,ids.includes(m.id),"pick('"+m.id+"')",L.att.includes(m.id)?'참석':'')).join('')||'<p class="empty">배정 가능한 회원이 없습니다.</p>'
+$('#chosen').innerHTML=ids.map(i=>btn(name(i)+I('x'),"pick('"+i+"')",'chip')).join('');$('#chosen').style.marginBottom='10px';$('#number').textContent=ids.length+(team?'명 선택 · 팀당 3~4명':'명 선택');$('#hint').textContent=''}
+function pick(id){let a=draft.ids;if(a.includes(id))a.splice(a.indexOf(id),1);else if(team&&a.length===4)return $('#hint').textContent='한 팀에 최대 4명까지 선택할 수 있습니다. 기존 선수를 먼저 해제하세요.';else a.push(id);drawPick()}
+function applyPick(){let {ids,t,id}=draft,txt=$('#teamname')?.value.trim(),fail=s=>$('#hint').textContent=s
+if(team&&![3,4].includes(ids.length))return fail('한 팀에 3명 또는 4명을 선택하세요.')
+if(team&&(!txt||L.entries.some(e=>e.id!==id&&e.name===txt)))return fail('중복되지 않는 팀 이름을 입력하세요.')
+if(!team&&!ids.length&&!table(t).length)return fail('선수를 선택하세요.')
+if(!team&&ids.join()===table(t).map(e=>e.ids[0]).join())return closeDlg()
+if(!editOk())return
+L.att=[...new Set(L.att.concat(ids))]
+if(team){let obj={t:+$('#target').value,id:id||uid(),ids,name:txt};if(id)Object.assign(entry(id),obj);else L.entries.push(obj)}
+else L.entries=L.entries.filter(e=>e.t!==t).concat(ids.map(i=>({t,id:uid(),ids:[i]})))
+commit()}
+function teamCounts(n){
+  if(n<3)return []
+  if(n===5)return [1]
+  return nums(Math.ceil(n/4),Math.floor(n/3))
+}
+function splitLabel(count){
+  const used=Math.min(L.att.length,count*4),fours=used-3*count,threes=count-fours
+  return count+'팀 · '+[fours?'4인 '+fours+'팀':'',threes?'3인 '+threes+'팀':''].filter(Boolean).join(' + ')
+}
+function tableOptions(n){
+  let k=Math.min(L.n,Math.max(1,Math.floor(n/2)))
+  return nums(1,Math.min(n,L.n)).map(i=>opt(i,i+'탁',k)).join('')
+}
+function autoDialog(){
+  let options=teamCounts(L.att.length),n=team?options[0]:L.att.length
+  if(!n)return toast(team?'참석자를 3명 이상 선택하세요.':'참석자를 먼저 선택하세요.')
+  let groups=team?'<label class="field">팀 구성<select id="teamCount" onchange="updateTableOptions()">'+options.map(c=>opt(c,splitLabel(c),n)).join('')+'</select></label>':''
+  modal('자동 배정','<div class="stack"><p>참석자 '+L.att.length+'명'+(team&&L.att.length===5?' 중 4명으로 한 팀을 구성합니다. 남은 한 명은 미배정으로 표시합니다.':'')+'</p>'+groups+'<label class="field">사용할 탁 수<select id="howmany">'+tableOptions(n)+'</select></label><label class="field">배정 방식<select id="method"><option>부수 균형 배정</option><option>무작위 배정</option></select></label>'+(L.entries.length?'<p class="note warn">기존 배정과 경기 결과를 모두 교체합니다.</p>':'')+btn('자동 배정 확정','autoFill()','primary')+'</div>')
+}
+function updateTableOptions(){$('#howmany').innerHTML=tableOptions(+$('#teamCount').value)}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function snake(i,n){return Math.floor(i/n)%2?n-1-i%n:i%n}
+function autoFill(){let n=+$('#howmany').value,balance=!$('#method').selectedIndex,a=shuffle([...L.att]),size=team?4:1,count=team?(+$('#teamCount')?.value||teamCounts(a.length)[0]):a.length
+a=a.slice(0,count*size);if(balance)a.sort((x,y)=>(parseInt(person(x).g)||99)-(parseInt(person(y).g)||99))
+clearResults();L.entries=nums(1,count).map(i=>({t:snake(i-1,n)+1,id:uid(),name:i+'팀',ids:[]}));a.forEach((id,i)=>L.entries[snake(i,count)].ids.push(id));commit('자동 배정했습니다.')}
+function members(){return '<div class="stack"><div class="between"><h2>회원 관리 <span class="count">'+state.members.length+'명</span></h2>'+btn(I('add')+'회원 추가','memberForm()','primary')+'</div><div class="panel"><p>김해부수 기준입니다. 회원을 누르면 이름과 부수를 수정하거나 삭제할 수 있습니다.</p>'+searchBox()+'<div class="members" id="list"></div></div></div>'}
+function memberForm(id){let m=person(id)||{name:'',g:'미분류',r:''};modal(id?'회원 수정':'회원 추가','<div class="stack"><label class="field">이름<input id="mn" placeholder="이름 입력" maxlength="15" value="'+esc(m.name)+'"></label><label class="field">김해부수<select id="mg">'+levels.map(g=>opt(g,g,m.g)).join('')+'</select></label><label class="field">경남부수 (선택)<input id="mr" maxlength="20" placeholder="예) 남자 5부" value="'+esc(m.r)+'"></label><p class="danger" id="hint"></p><div class="between">'+(id?btn('회원 삭제',"delMember('"+id+"')",'danger'):'')+btn('저장',"saveMember('"+(id||'')+"')",'primary grow')+'</div></div>')}
+function saveMember(id){let name=$('#mn').value.trim(),g=$('#mg').value,r=$('#mr').value.trim();if(!name||state.members.some(m=>m.name===name&&m.id!==id))return $('#hint').textContent='이름을 입력하세요. 동명이인은 구분할 문자를 붙여 주세요.'
+if(id)Object.assign(person(id),{name,g,r});else{let i=uid();state.members.push({name,g,r,id:i});if(page===0)L.att.push(i)}filter=filterG='';commit(id?'수정했습니다.':page===0?'회원과 참석자에 추가했습니다.':'회원을 추가했습니다.')}
+function delMember(id){let impacted=state.leagues.filter(l=>l.entries.some(e=>e.ids.includes(id)))
+if(!confirm(person(id).name+' 회원을 삭제할까요?'+(impacted.length?' 이 회원이 배정된 종목의 해당 선수 또는 팀이 빠지고 그 종목의 모든 경기 결과가 지워집니다.':'')))return
+for(let l of state.leagues){l.att=l.att.filter(i=>i!==id);if(impacted.includes(l)){l.entries=l.entries.filter(e=>!e.ids.includes(id));l.scores={};l.ko=null;l.lot={};l.manual={}}}
+state.members=state.members.filter(m=>m.id!==id);commit()}
+function menu(){modal('리그 데이터','<div class="stack"><p>이 브라우저에 자동 저장합니다. 다른 기기에서 이어서 진행하려면 백업 파일을 옮겨 불러오세요.</p>'+btn('전체 백업 저장','backup()','primary')+btn('백업 불러오기',"document.getElementById('file').click()")+'<input type="file" accept=".json" id="file" hidden onchange="restore(this)">'+btn(I('print')+'현재 화면 인쇄','closeDlg();window.print()')+'</div>')}
+function backup(){let a=document.createElement('a');a.download='수요리그_'+state.date+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({type:key,state})],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);closeDlg()}
+function valid(s){const id=x=>typeof x==='string'&&/^[a-z0-9]{1,32}$/.test(x),unique=a=>new Set(a).size===a.length
+if(!Array.isArray(s.members)||!Array.isArray(s.leagues)||![0,1].includes(s.mode)||!/^\d{4}-\d\d-\d\d$/.test(s.date)||s.leagues.length!==2||!unique(s.members.map(m=>m.id))||!s.members.every(m=>id(m.id)&&typeof m.name==='string'&&levels.includes(m.g)&&typeof m.r==='string'))return false
+return s.leagues.every((l,i)=>{let ids=l.entries.map(e=>e.id)
+let sane=x=>x&&typeof x==='object'&&!Array.isArray(x)
+let scoresOk=x=>sane(x)&&Object.values(x).every(series=>Array.isArray(series)&&series.length>0&&series.length<=(i?5:1)&&series.every(pair=>Array.isArray(pair)&&pair.length===2&&pair.every(n=>Number.isInteger(n)&&n>=0)&&Math.max(...pair)===l.win&&pair[0]!==pair[1]))
+if(l.ko?.winners!==undefined&&(!sane(l.ko.winners)||!Object.entries(l.ko.winners).every(([k,id])=>/^k_\d+_\d+$/.test(k)&&ids.includes(id))))return false
+if(!scoresOk(l.scores)||!sane(l.lot)||!Object.values(l.lot).every(a=>Array.isArray(a)&&a.every(v=>ids.includes(v)))||typeof l.points!=='boolean'||!Array.isArray(l.att)||l.entries.some(e=>!Array.isArray(e.ids)||(i&&typeof e.name!=='string'))||l.ko&&(!sane(l.ko)||!Array.isArray(l.ko.seeds)||!scoresOk(l.ko.scores)))return false
+if(l.manual!==undefined&&(!sane(l.manual)||!Object.entries(l.manual).every(([t,order])=>Array.isArray(order)&&order.length&&unique(order)&&order.every(x=>l.entries.some(e=>e.id===x&&String(e.t)===t)))))return false
+if(l.byes!==undefined&&(!Array.isArray(l.byes)||!unique(l.byes)||!l.byes.every(s=>typeof s==='string'&&/^[1-9][0-9]*-[1-9][0-9]*$/.test(s))))return false
+return Number.isInteger(l.n)&&l.n>=1&&l.n<=16&&Number.isInteger(l.k)&&l.k>=2&&l.k<=Math.max(32,s.members.length+256)&&[2,3].includes(l.win)&&unique(l.att)&&l.att.every(a=>s.members.some(m=>m.id===a))&&unique(ids)&&unique(l.entries.flatMap(e=>e.ids))&&l.entries.every(e=>id(e.id)&&Number.isInteger(e.t)&&e.t>0&&e.t<=l.n&&(i?[3,4].includes(e.ids.length):e.ids.length===1)&&e.ids.every(a=>l.att.includes(a)))&&l.lot&&l.scores&&(!l.ko||l.ko.seeds.length===l.k&&unique(l.ko.seeds)&&l.ko.seeds.every(x=>ids.includes(x))&&l.ko.scores)})}
+async function restore(el){try{let b=JSON.parse(await el.files[0].text());if(b.type!==key||!valid(b.state))throw Error();if(!confirm('현재 명단과 모든 기록을 백업 내용으로 교체할까요?'))return;state=b.state;cur=0;save();go(0);toast('백업을 불러왔습니다.')}catch{$('#file').value='';alert('수요리그 백업 파일을 확인하세요.')}}
+
+
+function start(){if(!L.entries.length)return toast('선수 또는 팀을 먼저 배정하세요.');let spare=L.att.length-L.entries.flatMap(e=>e.ids).length;if(spare&&!confirm('미배정 '+spare+'명을 제외하고 예선을 진행할까요?'))return;cur=tables()[0];go(1)}
+function matches(t){let a=table(t).map(e=>e.id),out=[];if(a.length%2)a.push(null)
+for(let r=1;r<a.length;r++){for(let j=0;j<a.length/2;j++){let x=a[j],y=a[a.length-j-1];if(x&&y)out.push({a:x,b:y,r,key:'p_'+x+'_'+y})}a.splice(1,0,a.pop())}return out}
+function result(score,full=false){let a=0,b=0,f=0,g=0;for(let pair of score||[]){if(!pair)break;let [x,y]=pair;a+=+(x>y);b+=+(y>x);f+=x;g+=y;if(!full&&(a===3||b===3))break}
+let done=team?(full?a+b===5:a===3||b===3):a+b===1
+return {a:team?a:f,b:team?b:g,f,g,done,win:a>b?0:1}}
+function read(m){return result(L.scores[m.key],L.points&&team)}
+function ratio(f,g){return g?f/g:f?Infinity:0}
+function cutoff(){
+  const sizes=tables().map(t=>table(t).length)
+  let left=Math.min(L.k,L.entries.length),rank=0
+  while(left>0){rank++;left-=sizes.filter(n=>n>=rank).length}
+  return rank
+}
+function required(t){return Math.min(table(t).length,cutoff())}
+function doneAt(t){return L.manual[t]?L.manual[t].length>=required(t):matches(t).every(m=>read(m).done)&&!standings(t).some(p=>p.draw)}
+function rankButton(){return btn(I('edit')+'순위 직접 입력','rankOpen(cur)','primary small noprint')}
+let orderDraft=[],rankTable=1
+function rankOpen(t){
+  rankTable=t
+  orderDraft=[...(L.manual[t]||[])]
+  modal(t+'탁 순위 직접 입력','<div class="stack"><p>1위부터 이름을 차례로 누르세요. 선택한 이름을 다시 누르면 순위에서 빠집니다.</p><div class="between"><strong id="howRank"></strong>'+btn('다시 선택','orderDraft=[];rankDraw()','plain small blue')+'</div><div id="rankList" class="rankList"></div><div id="rankHint" class="note"></div><div class="wrap" id="rankActions"></div></div>')
+  rankDraw()
+}
+function rankDraw(){
+  const t=rankTable,n=required(t),next=tables().find(x=>x!==t&&!doneAt(x))
+  $('#howRank').textContent='최소 '+n+'위까지 · '+orderDraft.length+unit+' 선택'
+  $('#rankList').innerHTML=table(t).map(e=>{
+    let place=orderDraft.indexOf(e.id)+1
+    return btn('<b>'+(place?place+'위':'–')+'</b><span class="grow">'+title(e)+(team?'<p>'+detail(e)+'</p>':'')+'</span>'+(team?'':grade(person(e.ids[0]).g))+(place?I('ok'):''),
+      "rankToggle('"+e.id+"')",'rankOption '+(place?'soft':''),'aria-pressed="'+!!place+'"')
+  }).join('')
+  $('#rankHint').textContent=orderDraft.length?orderDraft.map((id,i)=>(i+1)+'위 '+(team?entry(id).name:person(entry(id).ids[0]).name)).join(' · '):'점수를 입력하지 않아도 됩니다. 기존 점수는 그대로 보관합니다.'
+  let dis=orderDraft.length<n?'disabled':''
+  $('#rankActions').innerHTML=btn('순위 저장','rankSave(0)','grow '+(next?'':'primary'),dis)+(next?btn('저장 후 '+next+'탁','rankSave('+next+')','primary grow',dis):'')+(L.manual[t]?btn('점수 기준으로 복귀','rankAuto('+t+')','plain wide muted'):'')
+}
+function rankToggle(id){
+  if(orderDraft.includes(id))orderDraft=orderDraft.filter(x=>x!==id)
+  else orderDraft.push(id)
+  rankDraw()
+}
+function rankChangeOk(){
+  if(L.ko&&!confirm('순위를 변경하면 현재 본선 대진과 본선 결과가 지워집니다. 변경할까요?'))return false
+  L.ko=null;return true
+}
+function rankSave(next){
+  if(orderDraft.length<required(rankTable))return
+  if(orderDraft.join()!==L.manual[rankTable]?.join()){
+    if(!rankChangeOk())return
+    L.manual[rankTable]=orderDraft.slice()
+  }
+  cur=next||rankTable
+  commit()
+  if(next)rankOpen(next);else toast(rankTable+'탁 순위를 저장했습니다.')
+}
+function rankAuto(t){if(!rankChangeOk())return;delete L.manual[t];cur=t;commit('경기 점수 기준으로 돌아왔습니다.')}
+function manualSummary(t,rank,seeds,ready){
+  return '<div class="panel stack"><div class="between wrap"><h3>'+t+'탁 순위</h3>'+rankButton()+'</div>'+
+    '<p class="note '+(doneAt(t)?'':'warn')+'">'+(doneAt(t)?'직접 입력한 순위로 본선 진출자를 정합니다.':'진출 수가 바뀌었습니다. '+required(t)+'위까지 입력하세요.')+'</p>'+
+    rank.map(p=>'<div class="flex line"><strong class="tag">'+(p.place?p.place+'위':'미입력')+'</strong><div class="grow"><b>'+title(p.e)+'</b><p>'+detail(p.e)+'</p></div>'+(ready&&L.entries.length>=L.k&&seeds.includes(p.id)?'<span class="tag soft">본선 진출</span>':'')+'</div>').join('')+
+    '</div><div class="panel stack"><h3>점수 입력 생략</h3><p>이 탁은 직접 입력한 순위를 사용합니다. 기존 점수를 확인하거나 경기별로 입력하려면 점수 기준으로 돌아가세요.</p>'+btn('점수 기준으로 복귀','rankAuto('+t+')','wide noprint')+'</div>'
+}
+const byeCount=()=>2**Math.ceil(Math.log2(L.k))-L.k
+const byeLabel=s=>s.split('-')[0]+'탁 '+s.split('-')[1]+'위'
+const slot=p=>p.t+'-'+p.place
+function byeButton(cl='small soft noprint'){
+  return byeCount()?btn('부전승 설정','byeOpen()',cl):''
+}
+function seedPlan(o,picks=L.byes){
+  const n=byeCount(),selected=o.rows.filter(p=>o.seeds.includes(p.id)&&picks.includes(slot(p))).map(p=>p.id)
+  if(picks.length&&(selected.length!==n||picks.length!==n))return null
+  return makeSeeds([...selected,...o.seeds.filter(id=>!selected.includes(id))])
+}
+let byeDraft=[]
+function byeOpen(){
+  if(!byeCount())return
+  byeDraft=L.byes.slice()
+  modal('부전승 설정','<div class="stack"><p>'+L.k+'강에서 부전승을 받을 예선 탁을 미리 선택하세요. 순위가 확정되면 해당 순위에 부전승이 배정됩니다.</p><div class="between"><strong id="byeStatus"></strong>'+btn('자동 배정으로 변경','byeDraft=[];byeDraw()','plain blue small')+'</div><div class="byeGrid" id="byeList"></div><div class="note" id="byeNote"></div>'+btn('설정 저장','byeSave()','primary wide','id="byeSave"')+'</div>')
+  byeDraw()
+}
+function byeDraw(){
+  const n=byeCount(),o=overview(),known=o.ready&&!o.tied&&o.seeds.length===L.k
+  const slots=nums(1,L.n).map(t=>t+'-1')
+  if(n>Math.max(1,o.ts.length||L.n)){
+    for(let i=2;i<=Math.max(cutoff(),Math.ceil(n/L.n));i++)
+      for(let t=1;t<=L.n;t++)if(i<=Math.max(table(t).length,Math.ceil(n/L.n)))slots.push(t+'-'+i)
+  }
+  for(let s of byeDraft)if(!slots.includes(s))slots.push(s)
+  $('#byeStatus').textContent=byeDraft.length?byeDraft.length+' / '+n+'자리 선택':'자동 배정 · '+n+'자리'
+  $('#byeList').innerHTML=slots.map(s=>{
+    const active=byeDraft.includes(s),p=o.rows.find(x=>slot(x)===s&&o.seeds.includes(x.id)),disabled=!active&&((known&&!p)||byeDraft.length>=n)
+    return btn('<span class="check '+(active?'on':'')+'">'+(active?I('ok'):'')+'</span><span>'+byeLabel(s)+(known&&p?'<small>'+title(p.e)+'</small>':'')+'</span>',"byeToggle('"+s+"')",'byeOpt '+(active?'soft':''),'aria-pressed="'+active+'" '+(disabled?'disabled':''))
+  }).join('')
+  let issue=byeDraft.length&&byeDraft.length<n?'부전승 자리를 '+(n-byeDraft.length)+'개 더 선택하세요.':known&&!seedPlan(o,byeDraft)?'본선에 진출하지 않은 순위가 있습니다. 다시 선택하세요.':''
+  $('#byeNote').textContent=issue||(byeDraft.length?'선택한 순위에 부전승을 배정합니다.':'자동 배정은 상위 시드부터 부전승을 받습니다.')
+  $('#byeSave').disabled=!!issue
+}
+function byeToggle(s){if(byeDraft.includes(s))byeDraft=byeDraft.filter(x=>x!==s);else if(byeDraft.length<byeCount())byeDraft.push(s);byeDraw()}
+function byeSave(){
+  if(byeDraft.length&&byeDraft.length!==byeCount())return
+  if([...L.byes].sort().join()===[...byeDraft].sort().join())return closeDlg()
+  if(L.ko){
+    const plan=seedPlan(overview(),byeDraft)
+    if(!plan)return
+    if(plan.join()!==L.ko.seeds.join()){
+      if(!confirm('부전승 변경으로 본선 대진이 다시 편성됩니다. 기존 본선 결과는 삭제되고 예선 기록은 유지됩니다. 변경할까요?'))return
+      L.ko={seeds:plan,scores:{}}
+    }
+  }
+  L.byes=byeDraft.slice();commit('부전승 설정을 저장했습니다.')
+}
+
+function standings(t){
+let ms=matches(t),all=ms.every(m=>read(m).done),stats=table(t).map(e=>({e,id:e.id,w:0,l:0,f:0,g:0,sub:0})),map=new Map(stats.map(p=>[p.id,p]))
+for(let m of ms){let z=read(m);if(!z.done)continue;let a=map.get(m.a),b=map.get(m.b);a.f+=z.f;a.g+=z.g;b.f+=z.g;b.g+=z.f;if(z.win===0){a.w++;b.l++}else{b.w++;a.l++}}
+for(let p of stats)p.pts=L.points?p.f:p.w
+for(let p of stats){let tie=stats.filter(q=>q.pts===p.pts)
+if(tie.length<2)continue
+let f=0,g=0;for(let m of ms){if(![m.a,m.b].includes(p.id)||!tie.some(q=>q.id===(p.id===m.a?m.b:m.a)))continue;let z=read(m);if(!z.done)continue;let first=m.a===p.id;f+=first?z.f:z.g;g+=first?z.g:z.f;if(tie.length===2)p.sub=+(z.win===(first?0:1))}
+if(tie.length>2)p.sub=ratio(f,g)
+if(all)p.reason=tie.length===2?'승자승 적용':'동률자 간 '+f+'득 / '+g+'실 · '+(g?(f/g).toFixed(2):'무실')}
+let lot=L.lot[t]||[];stats.sort((a,b)=>b.pts-a.pts||(a.sub===b.sub?0:a.sub>b.sub?-1:1)||lot.indexOf(a.id)-lot.indexOf(b.id))
+stats.forEach((p,i)=>{p.place=i+1;p.t=t;p.tied=all&&stats.some(q=>q!==p&&p.pts===q.pts&&p.sub===q.sub);p.draw=p.tied&&!lot.length})
+if(L.manual[t]){
+  let order=L.manual[t]
+  for(let p of stats){p.place=order.indexOf(p.id)+1;p.tied=p.draw=false;p.manual=true}
+  stats.sort((a,b)=>(a.place||Infinity)-(b.place||Infinity))
+}
+return stats}
+function overview(){
+  let ts=tables(),rows=ts.flatMap(standings),ms=ts.filter(t=>!L.manual[t]).flatMap(matches),count=ms.filter(m=>read(m).done).length
+  let manual=ts.some(t=>L.manual[t]),needed=cutoff()
+  rows.sort((a,b)=>((a.place||Infinity)-(b.place||Infinity))||(!manual&&((L.points?b.f-a.f:b.w/Math.max(1,b.w+b.l)-a.w/Math.max(1,a.w+a.l))||ratio(b.f,b.g)-ratio(a.f,a.g)))||a.t-b.t)
+  return {ts,rows,ms,count,ready:ms.length===count&&ts.every(t=>!L.manual[t]||L.manual[t].length>=Math.min(needed,table(t).length)),tied:rows.some(p=>p.draw),seeds:rows.filter(p=>p.place).slice(0,L.k).map(p=>p.id)}
+}
+function ruleInfo(){
+  const text=L.points?(team?'5경기를 모두 치르고':'모든 경기에서')+' 이긴 세트마다 1점씩 합산합니다. 승패는 승점에 더하지 않습니다.':team?'3승을 먼저 거두면 팀 경기를 마치고, 이긴 팀 경기 수로 순위를 정합니다.':'승수가 많은 선수가 먼저 올라갑니다.'
+  return '<p>'+text+' 동률이 2'+unit+'이면 승자승, 3'+unit+' 이상이면 동률자끼리의 세트 득실률(득 ÷ 실), 이후 추첨 순입니다. <a class="rulelink" href="https://volvoseokwon-alt.github.io/jangyupingpong/" target="_blank" rel="noopener">경기원칙 보기</a></p>'
+}
+function byeLine(){
+ if(!byeCount())return ''
+ return '<div class="byeline noprint">'+byeButton('small')+'<span>'+ (L.byes.length?L.byes.map(byeLabel).join(' · '):'상위 시드 '+byeCount()+unit+' 자동 배정')+'</span></div>'
+}
+function subhead(title){return '<div class="between wrap"><div><h2>'+title+'</h2><p>'+esc(state.date)+' · '+(team?'4단 1복':'개인전')+(page===2?'':' · '+(L.win*2-1)+'판 '+L.win+'선승')+'</p></div><div class="flex noprint">'+koSelect()+ib('print','인쇄','window.print()')+'</div></div>'}
+function empty(){return '<div class="panel empty"><h2>먼저 탁을 배정하세요.</h2><p>리그 준비에서 개인전 또는 4단 1복을 선택할 수 있습니다.</p>'+btn('리그 준비','go(0)','primary')+'</div>'}
+function drawLot(){if(L.ko)return toast('본선이 이미 시작됐습니다.');L.lot[cur]=shuffle(table(cur).map(e=>e.id));commit('동률 순위를 추첨했습니다.')}
+function prelim(){let {ts,ms,count,ready,seeds,tied}=overview();if(!ts.length)return empty();if(!ts.includes(cur))cur=ts[0]
+let rank=standings(cur),games=matches(cur),end=games.every(m=>read(m).done),complete=ts.filter(doneAt).length
+return '<div class="stack">'+subhead('예선 경기')+'<div class="panel stack"><div class="between wrap"><strong>'+complete+' / '+ts.length+'탁 순위 확정</strong>'+btn(L.ko?'본선 대진 보기':'본선 진출자 확인','go(2)','primary')+'</div><div class="progress"><i style="width:'+(complete/ts.length*100)+'%"></i></div><div class="pillRow">'+ts.map(t=>btn(t+'탁 '+(doneAt(t)?I('ok'):''),'cur='+t+';render()',cur===t?'primary':'')).join('')+'</div></div>'+
+'<div class="schedule">'+(L.manual[cur]?manualSummary(cur,rank,seeds,ready&&!tied):'<div class="panel stack"><div class="between wrap"><h3>'+cur+'탁 순위</h3>'+rankButton()+'</div><p>'+(L.points?'누적승점제':'승수제')+' · '+games.filter(m=>read(m).done).length+' / '+games.length+'경기 완료</p><table class="standings"><thead><tr><th>순위</th><th>'+(team?'팀':'선수')+'</th><th>승</th><th>패</th><th>세트 득/실</th><th>'+(L.points?'승점':'승률')+'</th></tr></thead><tbody>'+rank.map(p=>'<tr class="'+(ready&&!tied&&L.entries.length>=L.k&&seeds.includes(p.id)?'promote':'')+'"><td>'+(p.draw?'추첨':p.place)+'</td><td>'+title(p.e)+(team?'<p>'+detail(p.e)+'</p>':'')+(p.reason?'<div class="rankingInfo">'+p.reason+'</div>':'')+'</td><td>'+p.w+'</td><td>'+p.l+'</td><td>'+p.f+' / '+p.g+'</td><td>'+(L.points?p.f:p.w+p.l?Math.round(p.w/(p.w+p.l)*100)+'%':'–')+'</td></tr>').join('')+'</tbody></table>'+(rank.some(x=>x.draw)?btn('동률 추첨','drawLot()','soft'):rank.some(x=>x.tied)?'<p>동률 추첨 결과가 반영되었습니다.</p>':'')+ruleInfo()+'</div>'+
+'<div class="panel"><div class="between line"><h3>'+cur+'탁 경기 순서</h3><small>'+games.length+'경기</small></div>'+(games.map((m,i)=>{let z=read(m);return (i===0||games[i-1].r!==m.r?'<p style="margin-top:12px">'+m.r+'라운드</p>':'')+'<div class="match"><strong class="'+(z.done&&!z.win?'won':'')+'">'+title(entry(m.a))+'</strong>'+btn(z.done?z.a+' : '+z.b:L.scores[m.key]?'입력 중':'점수 입력','scoreOpen('+i+')',z.done?'soft':'')+'<strong class="'+(z.done&&z.win?'won':'')+'">'+title(entry(m.b))+'</strong></div>'}).join('')||'<p class="empty">단독 배정으로 예선 없이 순위를 받습니다.</p>')+'</div>')+'</div></div>'}
+let editing
+function scoreOpen(i){let m=matches(cur)[i],src=L.scores
+if(!m?.a||!m.b)return;editing={m,scores:(src[m.key]||[]).map(x=>x.slice())};scoreDraw()}
+function scoreDetail(e){return team?e.ids.map(id=>name(id)+' '+esc(person(id).g)).join(' · '):detail(e)}
+function scoreDraw(){let {m,scores}=editing,full=team&&L.points,z=result(scores,full),a=entry(m.a),b=entry(m.b),w=L.win
+const choices=nums(0,w-1).flatMap(i=>[[w,i],[i,w]])
+modal(cur+'탁 · 경기 결과','<div class="stack"><div class="match"><strong>'+title(a)+'<p>'+scoreDetail(a)+'</p></strong><h2>'+(z.a+' : '+z.b)+'</h2><strong>'+title(b)+'<p>'+scoreDetail(b)+'</p></strong></div>'+(team?'<p class="center">'+(full?'5경기 전부 진행 · 세트 합산':'먼저 3승을 거둔 팀이 승리')+'</p>':'')+
+(team?scores.map(([x,y],i)=>'<div class="between"><span>'+(i+1)+'경기</span><strong>'+x+' : '+y+'</strong>'+btn('수정','editGame('+i+')','small plain blue')+'</div>').join(''):'')+
+(!z.done||!team?'<p class="center">'+(team?(scores.length+1)+'경기 · ':'')+'왼쪽과 오른쪽 순서로 세트 점수를 선택하세요.</p><div class="scorebox">'+choices.map(([x,y])=>btn(x+' : '+y,'setScore('+x+','+y+')',!team&&scores[0]?.join()===x+','+y?'primary':'')).join('')+'</div>':'')+
+(z.done?'<div class="note center">'+title(z.win?b:a)+' 승리</div>':'')+'<div class="between">'+btn('결과 지우기','scoreSave(true)','plain danger')+btn(z.done?'결과 저장':'중간 저장','scoreSave(false)','primary grow',scores.length?'':'disabled')+'</div></div>')}
+function editGame(i){let w=L.win;modal((i+1)+'경기 수정','<div class="stack"><p class="center">'+title(entry(editing.m.a))+' vs '+title(entry(editing.m.b))+'</p><div class="scorebox">'+nums(0,w-1).flatMap(x=>[[w,x],[x,w]]).map(([a,b])=>btn(a+' : '+b,'changeGame('+i+','+a+','+b+')')).join('')+'</div>'+btn('돌아가기','scoreDraw()')+'</div>')}
+function changeGame(i,a,b){let e=editing;e.scores[i]=[a,b];if(!L.points)for(let j=3;j<=5;j++)if(result(e.scores.slice(0,j)).done){e.scores.length=j;break}scoreDraw()}
+function setScore(a,b){if(!team)editing.scores=[];editing.scores.push([a,b]);scoreDraw()}
+function scoreSave(clear){let {m,scores}=editing,src=L.scores
+if(clear&&!confirm('이 경기 기록을 지울까요?'))return
+if(!clear&&JSON.stringify(src[m.key])===JSON.stringify(scores))return closeDlg()
+if(L.ko&&!confirm('예선 점수를 바꾸면 본선 대진과 결과가 삭제됩니다. 계속할까요?'))return
+L.ko=null;delete L.lot[cur]
+if(clear)delete src[m.key];else src[m.key]=scores;commit(clear?'결과를 지웠습니다.':'점수를 저장했습니다.')}
+function seedOrder(n){let a=[1,2];for(let s=4;s<=n;s*=2)a=a.flatMap(x=>[x,s+1-x]);return a}
+function makeSeeds(ids){let a=ids.slice(),size=2**Math.ceil(Math.log2(a.length)),order=seedOrder(size)
+function cost(){let sum=0;for(let i=0;i<order.length;i+=2){let x=a[order[i]-1],y=a[order[i+1]-1];if(x&&y&&entry(x).t===entry(y).t)sum++}return sum}
+let c=cost();for(let i=a.length-1;i>=size/2&&c;i--){for(let j=size/2;j<a.length;j++){[a[i],a[j]]=[a[j],a[i]];let test=cost();if(test<c){c=test;break}[a[i],a[j]]=[a[j],a[i]]}}
+return a}
+function bracket(){let ko=L.ko,out=[],pool=seedOrder(2**Math.ceil(Math.log2(ko.seeds.length))).map(n=>ko.seeds[n-1]||null)
+while(pool.length>1){let round=out.length,ms=[];for(let j=0;j<pool.length;j+=2){let a=pool[j],b=pool[j+1],i=j/2,key='k_'+round+'_'+i,bye=!round&&(!a||!b),z=result(ko.scores[key]),picked=ko.winners?.[key],winner=bye?(a||b):(a&&b?([a,b].includes(picked)?picked:z.done?(z.win?b:a):null):null);ms.push({a,b,key,i,round,bye,winner,z})}out.push(ms);pool=ms.map(m=>m.winner)}
+return out}
+function makeKO(){let o=overview();if(o.tied||!o.ready||o.seeds.length!==L.k)return;let plan=seedPlan(o);if(!plan)return byeOpen();L.ko={seeds:plan,scores:{}};commit('본선 대진을 확정했습니다.')}
+function undoKO(){if(!confirm('본선 대진과 결과만 초기화할까요?'))return;L.ko=null;commit()}
+function bracketPlayer(e){
+  if(!team)return '<span class="bracketPlayer">'+title(e)+' '+grade(person(e.ids[0]).g)+'</span>'
+  return title(e)+'<span class="lineup">'+e.ids.map(id=>'<span>'+name(id)+' <b>'+esc(person(id).g)+'</b></span>').join('')+'</span>'
+}
+function finals(){if(!L.entries.length)return empty()
+let html='<div class="stack">'+subhead('본선 대진'),{ts,rows,ms,count,ready,tied,seeds}=overview(),size=2**Math.ceil(Math.log2(L.k))
+if(!L.ko){
+ const o={ts,rows,seeds,ready,tied},pending=ts.filter(t=>!doneAt(t)),plan=seedPlan(o),n=byeCount()
+ let reason=L.entries.length<L.k?'배정된 '+(team?'팀':'선수')+'은 '+L.entries.length+unit+'입니다. 본선 진출 수를 줄이거나 더 배정하세요.':!ready||tied?pending.length+'개 탁의 순위가 남았습니다. 점수를 입력하거나 순위를 직접 지정하세요.':!plan?'부전승 대상으로 정한 순위가 진출 명단에 없습니다. 부전승 설정을 다시 확인하세요.':''
+ let order=ts.some(t=>L.manual[t])?'직접 입력한 순위가 있으면 같은 순위끼리는 탁 번호가 빠른 순으로 선발합니다.':(L.points?'누적승점':'승률')+'이 높은 순으로 같은 순위를 비교하고, 이후 전체 세트 득실률과 탁 번호 순으로 정합니다.'
+ let preview=ready&&!tied&&L.entries.length>=L.k
+ return html+'<div class="panel stack"><div class="between wrap"><h3>본선 진출 '+L.k+unit+' · 부전승 '+n+unit+'</h3>'+byeButton()+'</div><p>각 조 1위부터 순서대로 선발합니다. '+order+'</p>'+
+ (reason?'<div class="note warn">'+reason+'</div>'+(L.entries.length<L.k?btn('탁 배정 보기','go(0)','soft'):pending.length?btn('예선 순위 확인','cur='+pending[0]+';go(1)','soft'):''):btn('본선 대진 확정','makeKO()','primary'))+'</div>'+
+ (preview?'<div class="panel"><h3 class="line">진출 명단</h3>'+nums(1,Math.max(...rows.filter(p=>seeds.includes(p.id)).map(p=>p.place))).map(pos=>'<div class="flex wrap" style="padding:10px 0"><strong>조 '+pos+'위</strong>'+rows.filter(p=>p.place===pos&&seeds.includes(p.id)).map(p=>'<span class="'+(plan?.slice(0,n).includes(p.id)?'byeTag':'tag')+'">'+(team?title(p.e):bracketPlayer(p.e))+(plan?.slice(0,n).includes(p.id)?' · 부전승':'')+'</span>').join('')+'</div>').join('')+'</div>':'')+'</div>'
+}
+return html+'<div class="between wrap treeTools noprint"><p>승자의 이름을 누르면 다음 칸으로 올라갑니다. 선택한 이름을 다시 누르면 취소할 수 있습니다.</p><div class="flex">'+btn('한눈에 보기','switchTree()','small','id="treeFit"')+byeButton()+btn('본선 재편성','undoKO()','small')+'</div></div>'+treeView(bracket())+'</div>'}
+let fullTree=false
+function pickWinner(round,index,side){
+  const rounds=bracket(),m=rounds[round]?.[index]
+  if(!m||!m.a||!m.b)return
+  const ko=L.ko,id=side===0?m.a:m.b,reset=m.winner===id
+  const keys=[m.key]
+  let child=index
+  for(let j=round+1;j<rounds.length;j++){
+    child=Math.floor(child/2)
+    keys.push(rounds[j][child].key)
+  }
+  if(m.winner){
+    const cascade=keys.slice(1).some(k=>ko.winners?.[k]||ko.scores[k])
+    if(!confirm((reset?'이 경기의 승자 선택을 취소할까요?':'이 경기의 승자를 변경할까요?')+(cascade?' 이후 연결된 경기의 결과도 지워집니다.':'')))return
+  }
+  ko.winners??={}
+  keys.forEach(k=>{delete ko.winners[k];delete ko.scores[k]})
+  if(!reset)ko.winners[m.key]=id
+  const old=$('#treeView'),pos=old?[old.scrollLeft,old.scrollTop]:null
+  commit()
+  if(pos&&$('#treeView'))$('#treeView').scrollTo(...pos)
+}
+function fitTree(){
+  const box=$('#treeView'),canvas=$('#treeCanvas'),surface=$('#treeSurface')
+  if(!box||!canvas||!surface)return
+  const w=+canvas.dataset.w,h=+canvas.dataset.h
+  const scale=Math.min(1.06,Math.max(fullTree?0:0.88,box.clientWidth/w))
+  surface.style.width=(scale*w)+'px'
+  surface.style.height=(scale*h)+'px'
+  canvas.style.transform='scale('+scale+')'
+  $('#treeFit').textContent=fullTree?'원래 크기':'한눈에 보기'
+  $('#treeFit').hidden=box.clientWidth>=w*.88
+}
+function switchTree(){fullTree=!fullTree;fitTree();$('#treeView').scrollTo(0,0)}
+if(typeof window.addEventListener==='function')window.addEventListener('resize',fitTree)
+function treeView(rounds){
+  const depth=rounds.length,half=rounds[0].length,final=rounds.at(-1)[0]
+  const outer=team?226:148,inner=team?207:119,cardH=team?90:42
+  const gap=team?32:26,centerGap=44,pad=18
+  const sideW=outer+(depth-1)*(inner+gap),W=(sideW+pad)*2+centerGap
+  const step=Math.max(team?108:62,(team?530:410)/half),top=49,H=half*step+top+17,mid=top+half*step/2
+  const finalY=team?156:103,medW=team?234:175,medH=team?128:79
+  const printScale=Math.min(1020/W,608/H)
+  let links=[],hot=[],items=[],labels=[],number=0
+  const axis=(r,i)=>top+(i+.5)*step*2**r
+  const offset=r=>pad+(r?outer+gap+(r-1)*(inner+gap):0)
+  const width=r=>r?inner:outer
+  const edge=(x,right)=>right?W-x:x
+  const label=(r)=>r===depth-1?'결승':r===0?L.k+'강':r===depth-2?'준결승':(2**(depth-r))+'강'
+  const line=(d,yes=false)=>{(yes?hot:links).push('<path d="'+d+'"/>')}
+  const pos=(x,y,w,h)=>'left:'+x+'px;top:'+(y-h/2)+'px;width:'+w+'px;height:'+h+'px'
+  for(let halfIndex=0;halfIndex<2;halfIndex++){
+    const right=halfIndex===1
+    for(let r=0;r<depth;r++){
+      const perSide=half/2**r,ww=width(r),x=right?W-offset(r)-ww:offset(r)
+      if(r<depth-1||!right){
+        labels.push('<div class="treeLabel" style="left:'+(r===depth-1?W/2:x+ww/2)+'px">'+label(r)+'</div>')
+      }
+      for(let i=0;i<perSide;i++){
+        const flat=i+perSide*halfIndex,m=rounds[r][Math.floor(flat/2)],which=flat%2,id=which?m.b:m.a
+        const y=axis(r,i),win=!!id&&m.winner===id,live=!!(m.a&&m.b),e=id?entry(id):null
+        if(r<depth-1){
+          const x1=edge(offset(r)+ww,right),x2=edge(offset(r+1),right)
+          line('M'+x1+' '+y+'H'+(x1+x2)/2+'V'+axis(r+1,Math.floor(i/2))+'H'+x2,win)
+        }else line('M'+edge(offset(r)+ww,right)+' '+mid+'H'+W/2,win)
+        const num=!r&&e?'<span class="slotNo">'+(++number)+'</span>':''
+        const content=e?bracketPlayer(e):m.bye?'부전승':''
+        const klass='treeSlot '+(right?'right ':'')+(!e?m.bye?'bye':'vacant':win?'advanced':m.winner?'out':live?'available':'waiting')
+        const text=e?(team?e.name:person(e.ids[0]).name+' '+person(e.ids[0]).g):m.bye?'부전승':'대기'
+        const act=live?'onclick="pickWinner('+r+','+m.i+','+which+')" aria-pressed="'+win+'"':'disabled'
+        items.push('<button class="'+klass+'" style="'+pos(x,y,ww,cardH)+'" '+act+' aria-label="'+esc(label(r)+' '+text+(live?win?' 승자 선택 취소':' 승자로 선택':''))+'" title="'+esc(e&&team?text+' · '+scoreDetail(e):text)+'">'+num+'<span class="slotBody">'+content+'</span>'+(win&&!m.bye?'<span class="tick">'+I('ok')+'</span>':'')+'</button>')
+      }
+    }
+  }
+  const champion=final.winner,second=champion===final.a?final.b:final.a
+  line('M'+W/2+' '+mid+'V'+(mid-finalY+medH/2),!!champion)
+  line('M'+W/2+' '+mid+'V'+(mid+finalY-medH/2))
+  function medal(first,id){
+    return '<div class="medal '+(first?'champ':'runner')+'" style="'+pos((W-medW)/2,mid+(first?-finalY:finalY),medW,medH)+'"><strong>'+(first?I('cup')+'우승':'준우승')+'</strong><div>'+(id?bracketPlayer(entry(id)):'')+'</div></div>'
+  }
+  const paths='<svg width="'+W+'" height="'+H+'" aria-hidden="true" class="treeLines"><g stroke="#98a8c2" stroke-width="1.6">'+links.join('')+'</g><g stroke="#2357df" stroke-width="2.6">'+hot.join('')+'</g></svg>'
+  const titleText='장유 수요리그 · '+(team?'4단 1복':'개인전')+' '+(L.k===2?'결승':L.k+'강')
+  const third=rounds.at(-2)?.filter(m=>!m.bye&&m.winner).map(m=>m.a===m.winner?m.b:m.a)||[]
+  return '<div class="treeFrame '+(team?'teamTree':'')+'" style="--paperZoom:'+printScale+';--paperW:'+W*printScale+'px;--paperH:'+H*printScale+'px"><div class="treeBanner"><strong>'+titleText+'</strong></div>'+
+  '<div id="treeView" tabindex="0" aria-label="본선 대진표"><div id="treeSurface"><div id="treeCanvas" data-w="'+W+'" data-h="'+H+'" style="width:'+W+'px;height:'+H+'px">'+paths+labels.join('')+items.join('')+medal(true,champion)+medal(false,champion?second:null)+'</div></div></div>'+
+  (champion&&third.length?'<div class="thirdPlace"><strong>'+(third.length===2?'공동 3위':'3위')+'</strong>'+third.map(id=>'<div>'+bracketPlayer(entry(id))+'</div>').join('')+'</div>':'')+'</div>'
+}
+
+render()
+</script></body></html>
