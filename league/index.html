@@ -70,7 +70,8 @@ body:has(.treeFrame) main.frame{max-width:1660px;width:96%}
  #treeCanvas{transform:scale(var(--paperZoom))!important}
  .treeBanner strong{padding:3px 32px 6px;font-size:17px}.thirdPlace{padding:4px;font-size:13px}
 }
-.sharedLink{background:#eef3ff;color:#134aca;border-bottom:1px solid #dce6fa}.sharedLink>.frame{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0}.sharedLink span{font-size:14px}.sharedLink a{font-weight:700;font-size:14px;white-space:nowrap;color:#123eac;padding:4px 0;text-decoration:underline;text-underline-offset:3px}@media print{.sharedLink{display:none}}</style></head><body>
+.sharedLink{background:#eef3ff;color:#134aca;border-bottom:1px solid #dce6fa}.sharedLink>.frame{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0}.sharedLink span{font-size:14px}.sharedLink a{font-weight:700;font-size:14px;white-space:nowrap;color:#123eac;padding:4px 0;text-decoration:underline;text-underline-offset:3px}@media print{.sharedLink{display:none}}.fixtureList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:12px;align-items:start}.planPair{display:grid;grid-template-columns:auto 1fr auto 1fr;align-items:center;gap:6px;text-align:center;font-weight:600;font-size:14px;padding:11px 0;border-bottom:1px solid var(--line)}.planPair b{color:var(--blue);background:#edf3ff;border-radius:6px;padding:4px 6px;font-size:13px}.planByes{font-size:15px;padding:10px 14px;color:#204399;background:#e7efff;border-radius:9px}.planByes b{margin-right:12px}.treeSlot.future{background:#f3f6fa;color:#5a6d87;font-size:14px}.treeSlot.planned{background:white}.treeSlot:disabled.future{color:#5a6d87}@media print{.fixtureList{display:none}.planByes{padding:3px;font-size:13px}body:has(.planByes) #treeSurface{zoom:.9}}
+</style></head><body>
 <div class="sharedLink"><div class="frame"><span>개인용 · 이 브라우저에 저장됩니다.</span><a href="https://jangyu-wed-league.bold-hawk-5250.chatgpt.site/" target="_top">운영진 공동 기록 열기</a></div></div><div id="app"></div><dialog id="dlg"></dialog><div class="notice" role="status" hidden id="toast"></div>
 <script>
 const initial=[["김석원","2부","남자 4부"],["김유삼","2부","남자 5부"],["남관우","2부","남자 5부"],["윤수원","2부","남자 5부"],["윤현섭","2부","남자 5부"],["장민규","2부","남자 4부"],["정광섭","2부","남자 5부"],["최동주","2부","남자 4부"],["김대동","3부","남자 5부"],["도광락","3부","남자 6부"],["박병주","3부","남자 6부"],["박지후","3부","여자 3부"],["손권","3부","남자 6부"],["신영상","3부","남자 5부"],["오은영","3부","여자 3부"],["이호신","3부","남자 6부"],["강동윤","4부","남자 6부"],["김대석","4부","남자 6부"],["김성권","4부","남자 7부"],["김세희","4부","여자 3부"],["박순화","4부","여자 5부"],["박준용","4부","남자 7부"],["신민수","4부","남자 6부"],["신훈태","4부","남자 8부"],["여동필","4부","남자 6부"],["윤진권","4부","남자 7부"],["김관도","5부","남자 8부"],["김영숙","5부","여자 4부"],["김진성","5부","남자 6부"],["명금희","5부","여자 4부"],["박순갑","5부","남자 6부"],["박현미","5부","여자 4부"],["배종욱","5부","남자 8부"],["설영해","5부","여자 5부"],["송경복","5부","남자 7부"],["송인원","5부","남자 7부"],["양희환","5부","남자 7부"],["오정훈","5부","남자 8부"],["장영선","5부","남자 6부"],["정병석","5부","남자 8부"],["정태형","5부","남자 7부"],["황상미","5부","여자 4부"],["황은정","5부","여자 6부"],["강수석","6부","남자 8부"],["김형진","6부","남자 8부"],["박준호","6부","남자 7부"],["이상웅","6부","남자 8부"],["이상원","6부","남자 7부"],["이세훈","6부","남자 6부"],["임석준","6부","남자 7부"],["장희선","6부","여자 6부"],["정미혜","6부","여자 6부"],["정희련","6부","여자 5부"],["진미연","6부","여자 5부"],["최을식","6부","여자 5부"],["하순천","6부","여자 6부"],["김태언","7부","남자 8부"],["박소영","7부","여자 7부"],["박재기","7부","남자 8부"],["박정숙","7부","여자 7부"],["박주덕","7부","남자 8부"],["배선영","7부","여자 7부"],["이현주","7부","여자 5부"],["허성범","7부","남자 8부"],["황종수","7부","여자 7부"],["백민지","8부","여자 8부"],["이미예","8부","여자 7부"],["성철호","미분류","남자 8부"],["허세은","미분류",""]];
@@ -104,8 +105,8 @@ function closeDlg(){dlg.close();dlg.innerHTML=''}
 function modal(title,html){dlg.innerHTML='<div><div class="between dialoghead"><h2>'+title+'</h2>'+ib('x','닫기','closeDlg()','plain')+'</div>'+html+'</div>';if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 dlg.addEventListener('click',e=>{if(e.target===dlg)closeDlg()})
 function render(){sync();let scroll=$('#list')?.scrollTop||0
-app.innerHTML='<header class="top"><div class="frame flex"><div class="brand"><svg viewBox="0 0 42 42"><g transform="rotate(43 21 21)"><rect x="17" y="24" width="8" height="18" rx="3" fill="#152960"/><ellipse cx="21" cy="16" rx="14" ry="16" fill="#245ce9"/><path d="M9 24h24" stroke="white" stroke-width="2.5"/></g><circle cx="35" cy="32" r="5" fill="#ff6542"/></svg>장유탁구장</div><nav>'+['리그 준비','예선 경기','본선 대진','회원 관리'].map((label,i)=>btn(I(['home','game','cup','user'][i])+label,'go('+i+')',page===i?'active':'')).join('')+'</nav><div class="actions flex"><span class="save flex">'+I('cloud')+(saved?'자동 저장':'저장 불가')+'</span>'+btn(I('add')+'새 리그','newLeague()')+ib('more','백업 및 인쇄','menu()','plain')+'</div></div></header><main class="frame">'+(!saved?'<p class="note warn">기기 저장이 차단됐습니다. 닫기 전에 더보기에서 백업하세요.</p>':'')+([setup,prelim,finals,members][page]())+'</main>'
-if($('#list')){listRender();$('#list').scrollTop=scroll}if(page===2&&L.ko)fitTree()}
+app.innerHTML='<header class="top"><div class="frame flex"><div class="brand"><svg viewBox="0 0 42 42"><g transform="rotate(43 21 21)"><rect x="17" y="24" width="8" height="18" rx="3" fill="#152960"/><ellipse cx="21" cy="16" rx="14" ry="16" fill="#245ce9"/><path d="M9 24h24" stroke="white" stroke-width="2.5"/></g><circle cx="35" cy="32" r="5" fill="#ff6542"/></svg>장유탁구장</div><nav>'+['리그 준비','예선 경기','본선 대진','회원 관리'].map((label,i)=>btn(I(['home','game','cup','user'][i])+label,'go('+i+')',page===i?'active':'')).join('')+'</nav><div class="actions flex"><span class="save flex">'+I('cloud')+(saved?'자동 저장':'저장 불가')+'</span>'+btn(I('add')+'새 리그','newLeague()')+ib('more','백업 및 인쇄','menu()','plain')+'</div></div></header><main class="frame">'+(!saved?'<p class="note warn">기기 저장이 차단됐습니다. 닫기 전에 더보기에서 백업하세요.</p>':'')+([setup,prelim,finals,members,viewPlan][page]())+'</main>'
+if($('#list')){listRender();$('#list').scrollTop=scroll}if(page===2&&L.ko||page===4&&document.querySelector('#treeCanvas'))fitTree()}
 function commit(msg){save();closeDlg();render();if(msg)toast(msg)}
 function go(p){page=p;filter=filterG='';closeDlg();render();window.scrollTo(0,0)}
 function clearResults(){L.scores={};L.ko=null;L.lot={};L.manual={};cur=0}
@@ -272,10 +273,93 @@ const slot=p=>p.t+'-'+p.place
 function byeButton(cl='small soft noprint'){
   return byeCount()?btn('부전승 설정','byeOpen()',cl):''
 }
+// Plan the draw with table/finish slots, independent of the order in which scores arrive.
+function drawSlots(picks=L.byes){
+ const actual=L.entries.length>=L.k
+ const groups=actual?tables():nums(1,L.n)
+ const slots=[],extras=[]
+ for(let rank=1;slots.length<L.k;rank++){
+   const batch=groups.filter(t=>!actual||table(t).length>=rank).map(t=>t+'-'+rank)
+   if(!batch.length)return null
+   if(slots.length+batch.length<=L.k)slots.push(...batch)
+   else{
+     for(let i=1;slots.length<L.k;i++){let key='extra'+i;slots.push(key);extras.push(key)}
+   }
+ }
+ const n=byeCount(),chosen=slots.filter(s=>picks.includes(s))
+ if(picks.length&&(chosen.length!==n||picks.length!==n))return null
+ const seeds=chosen.concat(slots.filter(s=>!chosen.includes(s)))
+ const size=2**Math.ceil(Math.log2(seeds.length)),order=seedOrder(size)
+ const pos=Array(size+1);order.forEach((k,i)=>pos[k]=i)
+ // Distribute equal finishes across both halves, keeping every assigned bye.
+ const cost=()=>{
+   let sum=0,previous=new Map()
+   for(let i=0;i<seeds.length;i++){
+     const key=seeds[i].split('-')[0],here=pos[i+1]
+     const seen=previous.get(key)||[]
+     for(let other of seen){
+       if((here>>1)===(other>>1))sum+=10000
+       if((here>>2)===(other>>2))sum+=50
+       if((here<size/2)===(other<size/2))sum+=1
+     }
+     seen.push(here);previous.set(key,seen)
+   }
+   return sum
+ }
+ let best=cost()
+ for(let i=seeds.length-1;i>=n&&best;i--){
+   if(!seeds[i].includes('-'))continue
+   for(let j=n;j<i;j++){
+     if(seeds[j].split('-')[1]!==seeds[i].split('-')[1])continue
+     ;[seeds[i],seeds[j]]=[seeds[j],seeds[i]]
+     const trial=cost()
+     if(trial<best)best=trial
+     else [seeds[i],seeds[j]]=[seeds[j],seeds[i]]
+   }
+ }
+ return {groups,seeds,extras,actual}
+}
 function seedPlan(o,picks=L.byes){
-  const n=byeCount(),selected=o.rows.filter(p=>o.seeds.includes(p.id)&&picks.includes(slot(p))).map(p=>p.id)
-  if(picks.length&&(selected.length!==n||picks.length!==n))return null
-  return makeSeeds([...selected,...o.seeds.filter(id=>!selected.includes(id))])
+ const plan=drawSlots(picks)
+ if(!plan)return null
+ const bySlot=new Map(o.rows.map(p=>[slot(p),p.id]))
+ const reserved=new Set(plan.seeds.map(s=>bySlot.get(s)).filter(Boolean))
+ const rest=o.seeds.filter(id=>!reserved.has(id))
+ const ids=plan.seeds.map(s=>s.startsWith('extra')?rest.shift():bySlot.get(s))
+ return ids.every(id=>id&&o.seeds.includes(id))&&new Set(ids).size===L.k?ids:null
+}
+let previewReturn=0
+function openPlan(){previewReturn=page;go(4)}
+const planButton=()=>btn('본선 대진 미리보기','openPlan()','soft small noprint')
+function viewPlan(){
+ const back=btn('돌아가기','go(previewReturn)','small')
+ const head='<div class="between wrap"><h2>본선 대진 미리보기</h2><div class="flex wrap noprint">'+back+byeButton()+ib('print','인쇄','window.print()')+'</div></div>'
+ const plan=drawSlots()
+ if(!plan&&!L.ko)return '<div class="stack">'+head+'<p class="note warn">선택한 부전승 순위가 현재 진출 범위에 없습니다. 부전승 설정에서 다시 선택하세요.</p></div>'
+ const ranked=L.ko?overview().rows:[]
+ let seeds=L.ko?L.ko.seeds.map(id=>slot(ranked.find(p=>p.id===id))):plan.seeds
+ const projection=bracket({seeds,scores:{}})
+ let matchNo=0,feed=new Map()
+ const describe=s=>!s?'부전승':s.startsWith('extra')?'추가 진출 '+s.slice(5):byeLabel(s)
+ const fixtureList=projection.map((ms,r)=>{
+   const heading=r===projection.length-1?'결승':!r?L.k+'강':ms.length===2?'준결승':ms.length*2+'강'
+   let cards=''
+   for(const m of ms){
+     m.left=m.a?describe(m.a):m.bye?'부전승':feed.get((r-1)+'-'+m.i*2)
+     m.right=m.b?describe(m.b):m.bye?'부전승':feed.get((r-1)+'-'+(m.i*2+1))
+     if(m.bye)continue
+     m.num=++matchNo
+     feed.set(r+'-'+m.i,m.num+'경기 승자')
+     cards+='<div class="planPair"><b>'+m.num+'경기</b><span>'+m.left+'</span><small>vs</small><span>'+m.right+'</span></div>'
+   }
+   return '<section class="panel"><h3 class="line">'+heading+'</h3>'+cards+'</section>'
+ }).join('')
+ const byeSlots=seeds.slice(0,byeCount()).map(describe)
+ let note=L.ko?'이미 확정된 본선 대진입니다.':(plan.actual?'현재 배정된 '+plan.groups.length+'개 탁을 기준으로 편성했습니다.':'선수 배정 전이라 '+L.n+'개 탁에 선수가 충분하다고 가정했습니다.')+' 탁별 인원, 진출 수, 부전승 설정이 같으면 이 대진으로 진행합니다.'
+ if(!L.ko&&plan.extras.length)note+=' 추가 진출 '+plan.extras.length+unit+'은 예선 종료 후 같은 순위끼리 비교해 결정합니다.'
+ return '<div class="stack">'+head+'<div class="between wrap"><p>'+note+'</p>'+btn('한눈에 보기','switchTree()','small noprint','id="treeFit"')+'</div>'+
+ (byeSlots.length?'<div class="planByes"><b>부전승</b> '+byeSlots.join(' · ')+'</div>':'')+
+ treeView(projection,true)+'<div class="fixtureList">'+fixtureList+'</div></div>'
 }
 let byeDraft=[]
 function byeOpen(){
@@ -293,12 +377,13 @@ function byeDraw(){
   }
   for(let s of byeDraft)if(!slots.includes(s))slots.push(s)
   $('#byeStatus').textContent=byeDraft.length?byeDraft.length+' / '+n+'자리 선택':'자동 배정 · '+n+'자리'
+  const eligible=new Set(drawSlots([]).seeds)
   $('#byeList').innerHTML=slots.map(s=>{
-    const active=byeDraft.includes(s),p=o.rows.find(x=>slot(x)===s&&o.seeds.includes(x.id)),disabled=!active&&((known&&!p)||byeDraft.length>=n)
+    const active=byeDraft.includes(s),p=o.rows.find(x=>slot(x)===s&&o.seeds.includes(x.id)),disabled=!active&&((known&&!p)||!eligible.has(s)||byeDraft.length>=n)
     return btn('<span class="check '+(active?'on':'')+'">'+(active?I('ok'):'')+'</span><span>'+byeLabel(s)+(known&&p?'<small>'+title(p.e)+'</small>':'')+'</span>',"byeToggle('"+s+"')",'byeOpt '+(active?'soft':''),'aria-pressed="'+active+'" '+(disabled?'disabled':''))
   }).join('')
-  let issue=byeDraft.length&&byeDraft.length<n?'부전승 자리를 '+(n-byeDraft.length)+'개 더 선택하세요.':known&&!seedPlan(o,byeDraft)?'본선에 진출하지 않은 순위가 있습니다. 다시 선택하세요.':''
-  $('#byeNote').textContent=issue||(byeDraft.length?'선택한 순위에 부전승을 배정합니다.':'자동 배정은 상위 시드부터 부전승을 받습니다.')
+  let issue=byeDraft.length&&byeDraft.length<n?'부전승 자리를 '+(n-byeDraft.length)+'개 더 선택하세요.':(!drawSlots(byeDraft)||known&&!seedPlan(o,byeDraft))?'본선에 진출하지 않은 순위가 있습니다. 다시 선택하세요.':''
+  $('#byeNote').textContent=issue||(byeDraft.length?'선택한 순위에 부전승을 배정합니다.':'자동 배정은 조 순위와 탁 번호 순으로 부전승을 배정합니다.')
   $('#byeSave').disabled=!!issue
 }
 function byeToggle(s){if(byeDraft.includes(s))byeDraft=byeDraft.filter(x=>x!==s);else if(byeDraft.length<byeCount())byeDraft.push(s);byeDraw()}
@@ -344,15 +429,15 @@ function ruleInfo(){
   return '<p>'+text+' 동률이 2'+unit+'이면 승자승, 3'+unit+' 이상이면 동률자끼리의 세트 득실률(득 ÷ 실), 이후 추첨 순입니다. <a class="rulelink" href="https://volvoseokwon-alt.github.io/jangyupingpong/" target="_blank" rel="noopener">경기원칙 보기</a></p>'
 }
 function byeLine(){
- if(!byeCount())return ''
- return '<div class="byeline noprint">'+byeButton('small')+'<span>'+ (L.byes.length?L.byes.map(byeLabel).join(' · '):'상위 시드 '+byeCount()+unit+' 자동 배정')+'</span></div>'
+ if(!byeCount())return '<div class="byeline noprint">'+planButton()+'</div>'
+ return '<div class="byeline noprint">'+planButton()+byeButton('small')+'<span>'+ (L.byes.length?L.byes.map(byeLabel).join(' · '):'조 순위와 탁 번호 순으로 '+byeCount()+unit+' 자동 배정')+'</span></div>'
 }
 function subhead(title){return '<div class="between wrap"><div><h2>'+title+'</h2><p>'+esc(state.date)+' · '+(team?'4단 1복':'개인전')+(page===2?'':' · '+(L.win*2-1)+'판 '+L.win+'선승')+'</p></div><div class="flex noprint">'+koSelect()+ib('print','인쇄','window.print()')+'</div></div>'}
 function empty(){return '<div class="panel empty"><h2>먼저 탁을 배정하세요.</h2><p>리그 준비에서 개인전 또는 4단 1복을 선택할 수 있습니다.</p>'+btn('리그 준비','go(0)','primary')+'</div>'}
 function drawLot(){if(L.ko)return toast('본선이 이미 시작됐습니다.');L.lot[cur]=shuffle(table(cur).map(e=>e.id));commit('동률 순위를 추첨했습니다.')}
 function prelim(){let {ts,ms,count,ready,seeds,tied}=overview();if(!ts.length)return empty();if(!ts.includes(cur))cur=ts[0]
 let rank=standings(cur),games=matches(cur),end=games.every(m=>read(m).done),complete=ts.filter(doneAt).length
-return '<div class="stack">'+subhead('예선 경기')+'<div class="panel stack"><div class="between wrap"><strong>'+complete+' / '+ts.length+'탁 순위 확정</strong>'+btn(L.ko?'본선 대진 보기':'본선 진출자 확인','go(2)','primary')+'</div><div class="progress"><i style="width:'+(complete/ts.length*100)+'%"></i></div><div class="pillRow">'+ts.map(t=>btn(t+'탁 '+(doneAt(t)?I('ok'):''),'cur='+t+';render()',cur===t?'primary':'')).join('')+'</div></div>'+
+return '<div class="stack">'+subhead('예선 경기')+'<div class="panel stack"><div class="between wrap"><strong>'+complete+' / '+ts.length+'탁 순위 확정</strong>'+planButton()+btn(L.ko?'본선 대진 보기':'본선 진출자 확인','go(2)','primary')+'</div><div class="progress"><i style="width:'+(complete/ts.length*100)+'%"></i></div><div class="pillRow">'+ts.map(t=>btn(t+'탁 '+(doneAt(t)?I('ok'):''),'cur='+t+';render()',cur===t?'primary':'')).join('')+'</div></div>'+
 '<div class="schedule">'+(L.manual[cur]?manualSummary(cur,rank,seeds,ready&&!tied):'<div class="panel stack"><div class="between wrap"><h3>'+cur+'탁 순위</h3>'+rankButton()+'</div><p>'+(L.points?'누적승점제':'승수제')+' · '+games.filter(m=>read(m).done).length+' / '+games.length+'경기 완료</p><table class="standings"><thead><tr><th>순위</th><th>'+(team?'팀':'선수')+'</th><th>승</th><th>패</th><th>세트 득/실</th><th>'+(L.points?'승점':'승률')+'</th></tr></thead><tbody>'+rank.map(p=>'<tr class="'+(ready&&!tied&&L.entries.length>=L.k&&seeds.includes(p.id)?'promote':'')+'"><td>'+(p.draw?'추첨':p.place)+'</td><td>'+title(p.e)+(team?'<p>'+detail(p.e)+'</p>':'')+(p.reason?'<div class="rankingInfo">'+p.reason+'</div>':'')+'</td><td>'+p.w+'</td><td>'+p.l+'</td><td>'+p.f+' / '+p.g+'</td><td>'+(L.points?p.f:p.w+p.l?Math.round(p.w/(p.w+p.l)*100)+'%':'–')+'</td></tr>').join('')+'</tbody></table>'+(rank.some(x=>x.draw)?btn('동률 추첨','drawLot()','soft'):rank.some(x=>x.tied)?'<p>동률 추첨 결과가 반영되었습니다.</p>':'')+ruleInfo()+'</div>'+
 '<div class="panel"><div class="between line"><h3>'+cur+'탁 경기 순서</h3><small>'+games.length+'경기</small></div>'+(games.map((m,i)=>{let z=read(m);return (i===0||games[i-1].r!==m.r?'<p style="margin-top:12px">'+m.r+'라운드</p>':'')+'<div class="match"><strong class="'+(z.done&&!z.win?'won':'')+'">'+title(entry(m.a))+'</strong>'+btn(z.done?z.a+' : '+z.b:L.scores[m.key]?'입력 중':'점수 입력','scoreOpen('+i+')',z.done?'soft':'')+'<strong class="'+(z.done&&z.win?'won':'')+'">'+title(entry(m.b))+'</strong></div>'}).join('')||'<p class="empty">단독 배정으로 예선 없이 순위를 받습니다.</p>')+'</div>')+'</div></div>'}
 let editing
@@ -375,11 +460,7 @@ if(L.ko&&!confirm('예선 점수를 바꾸면 본선 대진과 결과가 삭제�
 L.ko=null;delete L.lot[cur]
 if(clear)delete src[m.key];else src[m.key]=scores;commit(clear?'결과를 지웠습니다.':'점수를 저장했습니다.')}
 function seedOrder(n){let a=[1,2];for(let s=4;s<=n;s*=2)a=a.flatMap(x=>[x,s+1-x]);return a}
-function makeSeeds(ids){let a=ids.slice(),size=2**Math.ceil(Math.log2(a.length)),order=seedOrder(size)
-function cost(){let sum=0;for(let i=0;i<order.length;i+=2){let x=a[order[i]-1],y=a[order[i+1]-1];if(x&&y&&entry(x).t===entry(y).t)sum++}return sum}
-let c=cost();for(let i=a.length-1;i>=size/2&&c;i--){for(let j=size/2;j<a.length;j++){[a[i],a[j]]=[a[j],a[i]];let test=cost();if(test<c){c=test;break}[a[i],a[j]]=[a[j],a[i]]}}
-return a}
-function bracket(){let ko=L.ko,out=[],pool=seedOrder(2**Math.ceil(Math.log2(ko.seeds.length))).map(n=>ko.seeds[n-1]||null)
+function bracket(ko=L.ko){let out=[],pool=seedOrder(2**Math.ceil(Math.log2(ko.seeds.length))).map(n=>ko.seeds[n-1]||null)
 while(pool.length>1){let round=out.length,ms=[];for(let j=0;j<pool.length;j+=2){let a=pool[j],b=pool[j+1],i=j/2,key='k_'+round+'_'+i,bye=!round&&(!a||!b),z=result(ko.scores[key]),picked=ko.winners?.[key],winner=bye?(a||b):(a&&b?([a,b].includes(picked)?picked:z.done?(z.win?b:a):null):null);ms.push({a,b,key,i,round,bye,winner,z})}out.push(ms);pool=ms.map(m=>m.winner)}
 return out}
 function makeKO(){let o=overview();if(o.tied||!o.ready||o.seeds.length!==L.k)return;let plan=seedPlan(o);if(!plan)return byeOpen();L.ko={seeds:plan,scores:{}};commit('본선 대진을 확정했습니다.')}
@@ -388,18 +469,18 @@ function bracketPlayer(e){
   if(!team)return '<span class="bracketPlayer">'+title(e)+' '+grade(person(e.ids[0]).g)+'</span>'
   return title(e)+'<span class="lineup">'+e.ids.map(id=>'<span>'+name(id)+' <b>'+esc(person(id).g)+'</b></span>').join('')+'</span>'
 }
-function finals(){if(!L.entries.length)return empty()
+function finals(){if(!L.entries.length)return '<div class="stack">'+planButton()+empty()+'</div>'
 let html='<div class="stack">'+subhead('본선 대진'),{ts,rows,ms,count,ready,tied,seeds}=overview(),size=2**Math.ceil(Math.log2(L.k))
 if(!L.ko){
  const o={ts,rows,seeds,ready,tied},pending=ts.filter(t=>!doneAt(t)),plan=seedPlan(o),n=byeCount()
  let reason=L.entries.length<L.k?'배정된 '+(team?'팀':'선수')+'은 '+L.entries.length+unit+'입니다. 본선 진출 수를 줄이거나 더 배정하세요.':!ready||tied?pending.length+'개 탁의 순위가 남았습니다. 점수를 입력하거나 순위를 직접 지정하세요.':!plan?'부전승 대상으로 정한 순위가 진출 명단에 없습니다. 부전승 설정을 다시 확인하세요.':''
  let order=ts.some(t=>L.manual[t])?'직접 입력한 순위가 있으면 같은 순위끼리는 탁 번호가 빠른 순으로 선발합니다.':(L.points?'누적승점':'승률')+'이 높은 순으로 같은 순위를 비교하고, 이후 전체 세트 득실률과 탁 번호 순으로 정합니다.'
  let preview=ready&&!tied&&L.entries.length>=L.k
- return html+'<div class="panel stack"><div class="between wrap"><h3>본선 진출 '+L.k+unit+' · 부전승 '+n+unit+'</h3>'+byeButton()+'</div><p>각 조 1위부터 순서대로 선발합니다. '+order+'</p>'+
+ return html+'<div class="panel stack"><div class="between wrap"><h3>본선 진출 '+L.k+unit+' · 부전승 '+n+unit+'</h3>'+planButton()+byeButton()+'</div><p>각 조 1위부터 순서대로 선발합니다. '+order+'</p>'+
  (reason?'<div class="note warn">'+reason+'</div>'+(L.entries.length<L.k?btn('탁 배정 보기','go(0)','soft'):pending.length?btn('예선 순위 확인','cur='+pending[0]+';go(1)','soft'):''):btn('본선 대진 확정','makeKO()','primary'))+'</div>'+
  (preview?'<div class="panel"><h3 class="line">진출 명단</h3>'+nums(1,Math.max(...rows.filter(p=>seeds.includes(p.id)).map(p=>p.place))).map(pos=>'<div class="flex wrap" style="padding:10px 0"><strong>조 '+pos+'위</strong>'+rows.filter(p=>p.place===pos&&seeds.includes(p.id)).map(p=>'<span class="'+(plan?.slice(0,n).includes(p.id)?'byeTag':'tag')+'">'+(team?title(p.e):bracketPlayer(p.e))+(plan?.slice(0,n).includes(p.id)?' · 부전승':'')+'</span>').join('')+'</div>').join('')+'</div>':'')+'</div>'
 }
-return html+'<div class="between wrap treeTools noprint"><p>승자의 이름을 누르면 다음 칸으로 올라갑니다. 선택한 이름을 다시 누르면 취소할 수 있습니다.</p><div class="flex">'+btn('한눈에 보기','switchTree()','small','id="treeFit"')+byeButton()+btn('본선 재편성','undoKO()','small')+'</div></div>'+treeView(bracket())+'</div>'}
+return html+'<div class="between wrap treeTools noprint"><p>승자의 이름을 누르면 다음 칸으로 올라갑니다. 선택한 이름을 다시 누르면 취소할 수 있습니다.</p><div class="flex">'+btn('한눈에 보기','switchTree()','small','id="treeFit"')+planButton()+byeButton()+btn('본선 재편성','undoKO()','small')+'</div></div>'+treeView(bracket())+'</div>'}
 let fullTree=false
 function pickWinner(round,index,side){
   const rounds=bracket(),m=rounds[round]?.[index]
@@ -435,7 +516,8 @@ function fitTree(){
 }
 function switchTree(){fullTree=!fullTree;fitTree();$('#treeView').scrollTo(0,0)}
 if(typeof window.addEventListener==='function')window.addEventListener('resize',fitTree)
-function treeView(rounds){
+function treeView(rounds,preview=false){
+  const team=!!state.mode&&!preview
   const depth=rounds.length,half=rounds[0].length,final=rounds.at(-1)[0]
   const outer=team?226:148,inner=team?207:119,cardH=team?90:42
   const gap=team?32:26,centerGap=44,pad=18
@@ -460,15 +542,15 @@ function treeView(rounds){
       }
       for(let i=0;i<perSide;i++){
         const flat=i+perSide*halfIndex,m=rounds[r][Math.floor(flat/2)],which=flat%2,id=which?m.b:m.a
-        const y=axis(r,i),win=!!id&&m.winner===id,live=!!(m.a&&m.b),e=id?entry(id):null
+        const y=axis(r,i),win=!!id&&m.winner===id,live=!preview&&!!(m.a&&m.b),e=preview?true:id?entry(id):null
         if(r<depth-1){
           const x1=edge(offset(r)+ww,right),x2=edge(offset(r+1),right)
           line('M'+x1+' '+y+'H'+(x1+x2)/2+'V'+axis(r+1,Math.floor(i/2))+'H'+x2,win)
         }else line('M'+edge(offset(r)+ww,right)+' '+mid+'H'+W/2,win)
-        const num=!r&&e?'<span class="slotNo">'+(++number)+'</span>':''
-        const content=e?bracketPlayer(e):m.bye?'부전승':''
-        const klass='treeSlot '+(right?'right ':'')+(!e?m.bye?'bye':'vacant':win?'advanced':m.winner?'out':live?'available':'waiting')
-        const text=e?(team?e.name:person(e.ids[0]).name+' '+person(e.ids[0]).g):m.bye?'부전승':'대기'
+        const num=!preview&&!r&&e?'<span class="slotNo">'+(++number)+'</span>':''
+        const content=preview?(which?m.right:m.left):e?bracketPlayer(e):m.bye?'부전승':''
+        const klass='treeSlot '+(right?'right ':'')+(preview?(content==='부전승'?'bye':win?'advanced':content.includes('승자')?'future':'planned'):!e?m.bye?'bye':'vacant':win?'advanced':m.winner?'out':live?'available':'waiting')
+        const text=preview?content:e?(team?e.name:person(e.ids[0]).name+' '+person(e.ids[0]).g):m.bye?'부전승':'대기'
         const act=live?'onclick="pickWinner('+r+','+m.i+','+which+')" aria-pressed="'+win+'"':'disabled'
         items.push('<button class="'+klass+'" style="'+pos(x,y,ww,cardH)+'" '+act+' aria-label="'+esc(label(r)+' '+text+(live?win?' 승자 선택 취소':' 승자로 선택':''))+'" title="'+esc(e&&team?text+' · '+scoreDetail(e):text)+'">'+num+'<span class="slotBody">'+content+'</span>'+(win&&!m.bye?'<span class="tick">'+I('ok')+'</span>':'')+'</button>')
       }
@@ -481,7 +563,7 @@ function treeView(rounds){
     return '<div class="medal '+(first?'champ':'runner')+'" style="'+pos((W-medW)/2,mid+(first?-finalY:finalY),medW,medH)+'"><strong>'+(first?I('cup')+'우승':'준우승')+'</strong><div>'+(id?bracketPlayer(entry(id)):'')+'</div></div>'
   }
   const paths='<svg width="'+W+'" height="'+H+'" aria-hidden="true" class="treeLines"><g stroke="#98a8c2" stroke-width="1.6">'+links.join('')+'</g><g stroke="#2357df" stroke-width="2.6">'+hot.join('')+'</g></svg>'
-  const titleText='장유 수요리그 · '+(team?'4단 1복':'개인전')+' '+(L.k===2?'결승':L.k+'강')
+  const titleText=(preview?'예선 순위별 대진 · ':'장유 수요리그 · ')+(state.mode?'4단 1복':'개인전')+' '+(L.k===2?'결승':L.k+'강')
   const third=rounds.at(-2)?.filter(m=>!m.bye&&m.winner).map(m=>m.a===m.winner?m.b:m.a)||[]
   return '<div class="treeFrame '+(team?'teamTree':'')+'" style="--paperZoom:'+printScale+';--paperW:'+W*printScale+'px;--paperH:'+H*printScale+'px"><div class="treeBanner"><strong>'+titleText+'</strong></div>'+
   '<div id="treeView" tabindex="0" aria-label="본선 대진표"><div id="treeSurface"><div id="treeCanvas" data-w="'+W+'" data-h="'+H+'" style="width:'+W+'px;height:'+H+'px">'+paths+labels.join('')+items.join('')+medal(true,champion)+medal(false,champion?second:null)+'</div></div></div>'+
