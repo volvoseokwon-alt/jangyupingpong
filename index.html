@@ -599,21 +599,21 @@ const RULES = [
         caption: '표의 각 칸은 해당 선수가 그 상대에게서 딴 세트 수입니다. (예: A행-B열 3 → A가 B에게 3세트를 땄음)'
       },
       { label: '예시 — 세트 득실차와 득실률', text: '세 선수 모두 1승 1패입니다. A는 5득 3실로 득실차가 <b>+2</b>여서 1위입니다. B와 C는 모두 <b>−1</b>이므로 두 선수의 득실률을 비교합니다.<br><br>B는 4실 ÷ 3득 = <b>1.33</b><br>C는 5실 ÷ 4득 = <b>1.25</b><br><br>B의 득실률이 더 높아 최종 순위는 <b>1위 A → 2위 B → 3위 C</b>입니다.' },
-      { label: '② 누적승점제 — 산정 기준', text: '누적승점제로 운영할 경우 <b>승패 합산(매치 승수)은 순위에 영향을 주지 않으며</b>, 각 선수가 치른 모든 경기에서 획득한 <b>세트 승수(1세트 승 = 1점)를 합산</b>하여 <b>승점이 많은 선수</b>가 상위 순위를 갖습니다.' },
+      { label: '② 누적승점제 — 산정 기준', text: '개인전 누적승점은 <b>이긴 세트 수 − 진 세트 수</b>입니다. 조별 예선의 모든 세트를 합산해 승점이 높은 선수부터 순위를 정합니다. 2 대 0으로 이기면 +2점, 1 대 2로 지면 −1점입니다.' },
       { label: '② 누적승점제 — 동률 처리', text: '승점이 같을 경우 <b>2명 동률</b>은 <b>두 선수 간 맞대결(승자승)</b>으로 정하고, <b>3명 이상 동률</b>은 동률자끼리의 <b>세트 득실차(득−실) → 세트 득실률(실÷득) → 추첨</b> 순으로 정합니다.' },
       {
         label: '예시 — 결과표 (② 누적승점제)',
         table: {
           cols: ['A', 'B', 'C', '승점', '순위'],
           rows: [
-            { name: 'A', vals: ['-', '3', '1', '4', '1위'], highlight: [4] },
-            { name: 'B', vals: ['0', '-', '2', '2', '3위'], highlight: [4] },
-            { name: 'C', vals: ['2', '1', '-', '3', '2위'], highlight: [4] }
+            { name: 'A', vals: ['-', '3', '1', '+2', '1위'], highlight: [4] },
+            { name: 'B', vals: ['0', '-', '2', '−2', '3위'], highlight: [4] },
+            { name: 'C', vals: ['2', '1', '-', '0', '2위'], highlight: [4] }
           ]
         },
-        caption: '표의 각 칸은 해당 선수가 그 상대에게서 딴 세트 수입니다. 승점은 그 선수가 딴 세트 수의 합산입니다.'
+        caption: '각 행은 해당 선수가 이긴 세트 수입니다. 행의 합에서 같은 선수의 열 합을 빼면 누적승점이 됩니다.'
       },
-      { label: '예시 — 순위 계산', text: '각 선수의 승점은 <b>A = 3+1 = 4점</b>, <b>B = 0+2 = 2점</b>, <b>C = 2+1 = 3점</b>입니다.<br><br>승점이 높은 순서대로 <b>A(4점) 1위 → C(3점) 2위 → B(2점) 3위</b>가 됩니다. (승점이 같을 경우에만 위 동률 처리 기준을 적용합니다.)' }
+      { label: '예시 — 순위 계산', text: 'A는 4승 2패로 <b>+2점</b>, B는 2승 4패로 <b>−2점</b>, C는 3승 3패로 <b>0점</b>입니다.<br><br>세트 승패를 합산한 결과 최종 순위는 <b>1위 A → 2위 C → 3위 B</b>입니다.' }
     ]
   },
   {
@@ -623,11 +623,11 @@ const RULES = [
     icon: '🤝',
     desc: '팀 순위 산정 및 동점 처리 기준',
     items: [
-      { label: '운영 방식 구분', text: '4단1복 단체전은 운영 방식에 따라 순위 산정 기준이 <b>2가지</b>로 나뉩니다: <b>3승 확정 시 조기 종료</b>하는 경우와 <b>5경기를 모두 진행</b>하는 경우.' },
-      { label: '① 조기 종료(3승제) — 승수 기준', text: '팀 매치에서 <b>승수(이긴 경기 수)</b>가 많은 팀이 상위 순위를 갖습니다.' },
-      { label: '② 5경기 전 경기 진행 — 누적 승점제', text: '경기 승패 합산은 순위에 영향을 주지 않으며, 각 경기에서 획득한 <b>세트 승수(1세트 승 = 1점)를 합산</b>하여 <b>승점이 많은 팀</b>이 상위 순위를 갖습니다.' },
-      { label: '동률 처리', text: '승수제와 누적승점제에 같은 기준을 적용합니다. <b>2팀 동률</b>이면 맞대결에서 이긴 팀이 앞섭니다.<br><br><b>3팀 이상 동률</b>이면 동률 팀끼리 치른 경기만 집계합니다.<br>1. <b>세트 득실차(득−실)</b>가 큰 팀이 앞섭니다.<br>2. 득실차가 같으면 <b>세트 득실률(실÷득)</b>이 높은 팀이 앞섭니다.<br>3. 두 값이 모두 같으면 <b>추첨</b>합니다.' },
-      { label: '예시 — 세 팀이 모두 2승 1패인 경우', text: '1팀은 11득 10실로 <b>+1</b>, 12팀은 9득 8실로 <b>+1</b>, 7팀은 9득 11실로 <b>−2</b>입니다. 득실차가 같은 두 팀의 득실률을 비교합니다.<br><br>1팀은 10실 ÷ 11득 = <b>0.909</b><br>12팀은 8실 ÷ 9득 = <b>0.889</b><br><br>따라서 <b>1위 1팀 → 2위 12팀 → 3위 7팀</b>입니다.' }
+      { label: '운영 방식', text: '4단 1복은 최대 5경기, 2단 1복과 3단식은 최대 3경기를 치릅니다. 리그 시작 전에 승수제와 누적승점제 중 하나를 선택합니다.' },
+      { label: '① 승수제', text: '4단 1복은 먼저 3승, 2단 1복과 3단식은 먼저 2승을 거두면 경기를 마칩니다. 상대 팀을 이길 때마다 팀 승수에 1승을 더하며, 승수가 많은 팀이 앞섭니다.' },
+      { label: '② 누적승점제', text: '4단 1복은 5경기, 2단 1복과 3단식은 3경기를 모두 치릅니다. 단식과 복식 각각 한 경기를 기준으로 <b>총승 − 총패</b>를 계산합니다. 승점이 높은 팀이 앞섭니다.<br><br>팀 최종 스코어만 입력합니다. 3 대 0과 4 대 1은 승리 팀 +3점, 상대 팀 −3점입니다. 2 대 1과 3 대 2는 승리 팀 +1점, 상대 팀 −1점입니다.' },
+      { label: '동률 처리', text: '<b>2팀 동률</b>이면 맞대결에서 이긴 팀이 앞섭니다.<br><br><b>3팀 이상 동률</b>이면 동률 팀끼리 치른 경기만 집계합니다. 최종 스코어를 사용하며, 승수제에서 동률 팀 간 세트 합계를 모두 입력했다면 그 합계를 사용합니다.<br>1. <b>득실차(득−실)</b>가 큰 팀이 앞섭니다.<br>2. 득실차가 같으면 <b>득실률(실÷득)</b>이 높은 팀이 앞섭니다.<br>3. 두 값이 모두 같으면 <b>추첨</b>합니다.' },
+      { label: '승수제 예시 — 세 팀이 모두 2승 1패이고 세트 합계를 입력한 경우', text: '1팀은 11득 10실로 <b>+1</b>, 12팀은 9득 8실로 <b>+1</b>, 7팀은 9득 11실로 <b>−2</b>입니다. 득실차가 같은 두 팀의 득실률을 비교합니다.<br><br>1팀은 10실 ÷ 11득 = <b>0.909</b><br>12팀은 8실 ÷ 9득 = <b>0.889</b><br><br>따라서 <b>1위 1팀 → 2위 12팀 → 3위 7팀</b>입니다.' }
     ]
   },
   {
@@ -1139,7 +1139,7 @@ function renderCalc() {
         <span class="calc-stepval">${calcState.setCount}세트제</span>
         <button class="calc-stepbtn" onclick="calcSetCount(1)">+</button>
       </div>
-      <p class="tcaption">한 경기에서 두 선수가 치른 세트 합계가 설정한 세트 수를 넘으면 자동으로 경고됩니다.</p>
+      <p class="tcaption">누적승점은 이긴 세트 수에서 진 세트 수를 뺀 값입니다. 한 경기에서 두 선수가 치른 세트 합계가 설정한 세트 수를 넘으면 자동으로 경고됩니다.</p>
     </div>`}
     <div class="item">
       <div class="label"><span class="chip"></span>선수 이름</div>
@@ -1243,7 +1243,7 @@ function calcCompute() {
     }
   }
 
-  const primary = calcState.mode === 'winloss' ? matchWins : totalWon;
+  const primary = calcState.mode === 'winloss' ? matchWins : totalWon.map((won, i) => won - totalLost[i]);
 
   let order = names.map((_, i) => i);
   order.sort((a, b) => primary[b] - primary[a]);
@@ -1296,7 +1296,7 @@ function calcCompute() {
     }
   });
 
-  return { finalOrder, names, matchWins, totalWon, totalLost, notes };
+  return { finalOrder, primary, names, matchWins, totalWon, totalLost, notes };
 }
 
 function renderCalcResults() {
@@ -1306,7 +1306,7 @@ function renderCalcResults() {
   const metricLabel = calcState.mode === 'winloss' ? '승수' : '승점';
 
   const rows = r.finalOrder.map((p, idx) => {
-    const metric = calcState.mode === 'winloss' ? r.matchWins[p] : r.totalWon[p];
+    const metric = calcState.mode === 'cumulative' && r.primary[p] > 0 ? '+' + r.primary[p] : r.primary[p];
     const note = r.notes[p] || '';
     return `<tr>
       <th>${idx + 1}위</th>
