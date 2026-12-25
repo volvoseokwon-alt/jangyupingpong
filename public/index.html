@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>장유탁구장 · 수요리그</title><meta name="description" content="장유탁구장 수요리그 개인전·단체전 조 배정과 본선 대진표">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>장유 수요리그 · 운영진 공동 기록</title>
 <style>
 *{box-sizing:border-box}body{--blue:#2357df;--muted:#62728b;--line:#e0e6ef;--pale:#f4f7fb;margin:0;background:var(--pale);color:#15233c;font:16px/1.5 "Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif;letter-spacing:-.035em;word-break:keep-all}
 button,input,select{font:inherit;color:inherit;letter-spacing:inherit;min-width:0}button,select{cursor:pointer}button,select,input{border:1px solid #dce2ec;border-radius:9px;background:white;padding:0 13px;height:40px;font-size:14px;font-weight:600}button,.flex,.between,.wrap,.brand,nav,.tabs,label,.meta{display:flex;align-items:center;gap:9px}button{justify-content:center;white-space:nowrap;transition:background .14s}button:hover{background:#f1f5ff;color:var(--blue)}button:active{transform:translateY(1px)}button:disabled{opacity:.55;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #7db0ff;outline-offset:2px}
@@ -79,7 +79,7 @@ body:has(.treeFrame) main.frame{max-width:1660px;width:96%}
  #treeCanvas{transform:scale(var(--paperZoom))!important}
  .treeBanner strong{padding:3px 32px 6px;font-size:17px}.thirdPlace{padding:4px;font-size:13px}
 }
-.sharedLink{background:#eef3ff;color:#134aca;border-bottom:1px solid #dce6fa}.sharedLink>.frame{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0}.sharedLink span{font-size:14px}.sharedLink a{font-weight:700;font-size:14px;white-space:nowrap;color:#123eac;padding:4px 0;text-decoration:underline;text-underline-offset:3px}@media print{.sharedLink{display:none}}.fixtureList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:12px;align-items:start}.planPair{display:grid;grid-template-columns:auto 1fr auto 1fr;align-items:center;gap:6px;text-align:center;font-weight:600;font-size:14px;padding:11px 0;border-bottom:1px solid var(--line)}.planPair b{color:var(--blue);background:#edf3ff;border-radius:6px;padding:4px 6px;font-size:13px}.planByes{font-size:15px;padding:10px 14px;color:#204399;background:#e7efff;border-radius:9px}.planByes b{margin-right:12px}.treeSlot.future{background:#f3f6fa;color:#5a6d87;font-size:14px}.treeSlot.planned{background:white}.treeSlot:disabled.future{color:#5a6d87}@media print{.fixtureList{display:none}.planByes{padding:3px;font-size:13px}body:has(.planByes) #treeSurface{zoom:.9}}
+#syncLine{background:#e4edff;color:#163f94;font-size:14px}#syncLine>.frame{min-height:42px;padding:6px 0}#syncLine.warn{background:#fff0da;color:#7c400a}#syncLine .small{height:30px;font-size:14px}#syncLine .flex{gap:7px}.top .save{display:none}@media(max-width:740px){#syncLine>.frame{gap:4px}#syncLine{font-size:13px}}@media print{#syncLine{display:none}}.fixtureList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:12px;align-items:start}.planPair{display:grid;grid-template-columns:auto 1fr auto 1fr;align-items:center;gap:6px;text-align:center;font-weight:600;font-size:14px;padding:11px 0;border-bottom:1px solid var(--line)}.planPair b{color:var(--blue);background:#edf3ff;border-radius:6px;padding:4px 6px;font-size:13px}.planByes{font-size:15px;padding:10px 14px;color:#204399;background:#e7efff;border-radius:9px}.planByes b{margin-right:12px}.treeSlot.future{background:#f3f6fa;color:#5a6d87;font-size:14px}.treeSlot.planned{background:white}.treeSlot:disabled.future{color:#5a6d87}@media print{.fixtureList{display:none}.planByes{padding:3px;font-size:13px}body:has(.planByes) #treeSurface{zoom:.9}}
 .removeConfirm{background:#b8243d;color:white;border-color:transparent}.removeConfirm:hover{background:#941a30;color:white}
 @media(max-width:960px){.top>.frame{flex-wrap:wrap;height:auto;padding-top:12px}nav{order:5;width:100%;justify-content:space-between;height:47px;margin:0}}
 @media(max-width:370px){.top .actions button{padding:0 6px}.top .actions .ico{display:none}.brand svg{width:25px}}
@@ -89,9 +89,9 @@ body:has(.treeFrame) main.frame{max-width:1660px;width:96%}
 @media(max-width:820px){.hero .settings{flex-wrap:wrap}.hero .settings .field:first-child{flex:1 0 100%;min-width:0}.hero .formats button{padding:0 3px;height:38px}}
 @media(max-width:365px){.hero .formats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
-<div class="sharedLink"><div class="frame"><span>개인용 · 이 브라우저에 저장됩니다.</span><a href="https://jangyu-wed-league.bold-hawk-5250.chatgpt.site/" target="_top">운영진 공동 기록 열기</a></div></div><div id="app"></div><dialog id="dlg"></dialog><div class="notice" role="status" hidden id="toast"></div>
+<div id="syncLine" role="status" aria-live="polite"></div><div id="app"></div><dialog id="dlg"></dialog><div class="notice" role="status" hidden id="toast"></div>
 <script>
-const initial=[["김석원","2부","남자 4부"],["김유삼","2부","남자 5부"],["남관우","2부","남자 5부"],["윤수원","2부","남자 5부"],["윤현섭","2부","남자 5부"],["장민규","2부","남자 4부"],["정광섭","2부","남자 5부"],["최동주","2부","남자 4부"],["김대동","3부","남자 5부"],["도광락","3부","남자 6부"],["박병주","3부","남자 6부"],["박지후","3부","여자 3부"],["손권","3부","남자 6부"],["신영상","3부","남자 5부"],["오은영","3부","여자 3부"],["이호신","3부","남자 6부"],["강동윤","4부","남자 6부"],["김대석","4부","남자 6부"],["김성권","4부","남자 7부"],["김세희","4부","여자 3부"],["박순화","4부","여자 5부"],["박준용","4부","남자 7부"],["신민수","4부","남자 6부"],["신훈태","4부","남자 8부"],["여동필","4부","남자 6부"],["윤진권","4부","남자 7부"],["김관도","5부","남자 8부"],["김영숙","5부","여자 4부"],["김진성","5부","남자 6부"],["명금희","5부","여자 4부"],["박순갑","5부","남자 6부"],["박현미","5부","여자 4부"],["배종욱","5부","남자 8부"],["설영해","5부","여자 5부"],["송경복","5부","남자 7부"],["송인원","5부","남자 7부"],["양희환","5부","남자 7부"],["오정훈","5부","남자 8부"],["장영선","5부","남자 6부"],["정병석","5부","남자 8부"],["정태형","5부","남자 7부"],["황상미","5부","여자 4부"],["황은정","5부","여자 6부"],["강수석","6부","남자 8부"],["김형진","6부","남자 8부"],["박준호","6부","남자 7부"],["이상웅","6부","남자 8부"],["이상원","6부","남자 7부"],["이세훈","6부","남자 6부"],["임석준","6부","남자 7부"],["장희선","6부","여자 6부"],["정미혜","6부","여자 6부"],["정희련","6부","여자 5부"],["진미연","6부","여자 5부"],["최을식","6부","여자 5부"],["하순천","6부","여자 6부"],["김태언","7부","남자 8부"],["박소영","7부","여자 7부"],["박재기","7부","남자 8부"],["박정숙","7부","여자 7부"],["박주덕","7부","남자 8부"],["배선영","7부","여자 7부"],["이현주","7부","여자 5부"],["허성범","7부","남자 8부"],["황종수","7부","여자 7부"],["백민지","8부","여자 8부"],["이미예","8부","여자 7부"],["성철호","미분류","남자 8부"],["허세은","미분류",""]];
+const initial=[];
 
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg'), key='jangyuWednesday.v1',esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
 const icons={home:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',game:'M5 5h14a2 2 0 012 2v12H3V7a2 2 0 012-2M8 3v4m8-4v4M3 10h18M9 14v2m6-2v2',cup:'M6 3h12v6a6 6 0 01-12 0zM6 5H2v2q0 5 5 5m11-7h4v2q0 5-5 5m-5 3v5m-5 1h10',user:'M15 21v-2a6 5 0 00-12 0v2m10-14a4 4 0 11-8 0 4 4 0 018 0M16 4a3 3 0 010 6m1 4q5 0 5 6',one:'M19 21v-2a7 5 0 00-14 0v2m11-14a4 4 0 11-8 0 4 4 0 018 0',add:'M12 5v14M5 12h14',x:'M6 6l12 12M6 18 18 6',search:'M18 10.5a7.5 7.5 0 11-15 0 7.5 7.5 0 0115 0M16 16l5 5',down:'M6 9l6 6 6-6',ok:'M5 12l4 4 10-10',cloud:'M7 18H6a5 5 0 010-10 7 7 0 0113 2 4 4 0 01-1 8h-1m-8-4 2 2 4-5',edit:'M14 6l4 4M4 20l5-1L21 7l-4-4L5 15z',reset:'M4 10a8 8 0 11.5 6M4 4v6h6',shuffle:'M3 6h2q3 0 7 6t7 6h2m-3-3 3 3-3 3M3 18h2q2 0 4-3m6-6q2-3 4-3h2m-3-3 3 3-3 3',settings:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 11-4 0 2 2 0 014 0m6 10a2 2 0 11-4 0 2 2 0 014 0',more:'M5 12h.1m6.9 0h.1m6.9 0h.1',play:'M6 4l13 8-13 8z',print:'M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z'}
@@ -121,7 +121,7 @@ const fitsTeam=(i,n)=>n>=formats[i].min&&n<=formats[i].max
 const sizeText=f=>(f.min===f.max?f.min:f.min+'~'+f.max)+'명'
 const blank=()=>({n:6,k:12,win:2,points:false,att:[],entries:[],scores:{},lot:{},ko:null,manual:{},byes:[]})
 let state={members:initial.map(([name,g,r],i)=>({id:'p'+i,name,g,r})),date:wed(),mode:0,leagues:formats.map(()=>blank())},page=0,cur=0,filter='',filterG='',timer,saved=true
-try{let x=localStorage.getItem(key);if(x)state=JSON.parse(x)}catch{saved=false}
+
 let L,team,unit,format,targetWins
 function sync(){
  while(state.leagues.length<formats.length)state.leagues.push(blank())
@@ -131,20 +131,197 @@ function sync(){
 }
 sync()
 const person=id=>state.members.find(m=>m.id===id),entry=id=>L.entries.find(e=>e.id===id),table=t=>L.entries.filter(e=>e.t===t),tables=()=>nums(1,L.n).filter(t=>table(t).length),used=id=>L.entries.find(e=>e.ids.includes(id)),name=id=>esc(person(id)?.name),title=e=>team?esc(e.name):name(e.ids[0]),detail=e=>team?e.ids.map(name).join(' · '):esc(person(e.ids[0]).g),playing=()=>Object.keys(L.scores).length||Object.keys(L.manual).length||L.ko
-function save(){try{localStorage.setItem(key,JSON.stringify(state));saved=true}catch{saved=false}}
+const endpoint='/api/league',pendingKey=key+'.pending2',oldKey=key+'.migrated'
+let rev=0,readyCloud=false,dirty=false,sending=false,checking=false,conflict=false,updated=0,saveClock,archiveNext=false
+const copyData=x=>JSON.parse(JSON.stringify(x))
+const stamp=()=>updated?new Date(updated).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}):''
+function statusLine(text,actions='',warn=false){
+ const el=$('#syncLine')
+ el.classList.toggle('warn',warn)
+ el.innerHTML='<div class="frame between wrap"><span class="flex">'+I('cloud')+'<strong>운영진 공동 기록</strong></span><div class="flex wrap"><span>'+esc(text)+'</span>'+actions+'</div></div>'
+}
+function allSaved(){
+ statusLine('저장 완료 · '+stamp(),btn(I('reset')+'새로고침','pollCloud(true)','small'))
+}
+function localItem(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}}
+function hasLegacy(){return localItem(key)&&!localItem(oldKey)}
+function markLegacy(){try{localStorage.setItem(oldKey,'true')}catch{}}
+function checkData(x){try{return !!x&&valid(x)}catch{return false}}
+async function api(body=null,current=-1){
+ const request={cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(12000)}
+ if(body){request.method='POST';request.headers={'Content-Type':'application/json','X-League-Write':'1'};request.body=body}
+ const resp=await fetch(endpoint+(body?'':'?revision='+current),request)
+ if(!resp.ok)throw new Error(String(resp.status))
+ const out=await resp.json()
+ if(!Number.isSafeInteger(out.revision))throw new Error('response')
+ if(out.state&&!checkData(out.state))throw new Error('format')
+ return out
+}
+function recordDraft(){
+ try{sessionStorage.setItem(pendingKey,JSON.stringify({base:rev,state,archive:archiveNext}));saved=true}catch{saved=false}
+}
+function eraseDraft(){try{sessionStorage.removeItem(pendingKey)}catch{}}
+function save(){
+ if(!readyCloud)return
+ dirty=true;recordDraft()
+ if(conflict)return showConflict()
+ statusLine('저장 중…')
+ clearTimeout(saveClock);saveClock=setTimeout(pushCloud,200)
+}
+function showConflict(){
+ conflict=true
+ statusLine('다른 운영진이 먼저 저장했습니다. 내 변경 내용은 아직 공유되지 않았습니다.',btn('내 변경 백업','backup()','small')+btn('최신 기록 불러오기','useLatest()','small primary'),true)
+}
+async function useLatest(){
+ if(!confirm('저장하지 못한 내 변경을 버리고 서버의 최신 기록을 불러올까요? 필요하면 먼저 내 변경을 백업하세요.'))return
+ eraseDraft();dirty=false;conflict=false;location.reload()
+}
+async function pushCloud(){
+ if(sending||!readyCloud||conflict||!dirty)return
+ sending=true
+ const data=JSON.stringify(state)
+ try{
+  const out=await api(JSON.stringify({base:rev,state,archive:archiveNext}))
+  archiveNext=false;rev=out.revision;updated=out.at;dirty=JSON.stringify(state)!==data
+  if(dirty){recordDraft();saveClock=setTimeout(pushCloud,40)}
+  else{eraseDraft();allSaved()}
+ }catch(err){
+  if(err.message==='409')showConflict()
+  else if(err.message==='401')statusLine('로그인 시간이 지났습니다.',btn('백업','backup()','small')+btn('다시 로그인','location.reload()','primary small'),true)
+  else statusLine(err.message==='401'?'로그인이 필요합니다. 변경 내용을 백업하고 다시 로그인하세요.':'공동 저장 실패 · 이 탭에 변경 내용이 남아 있습니다.',btn('백업','backup()','small')+btn('저장 재시도','pushCloud()','primary small'),true)
+ }finally{sending=false}
+}
+function loadRemote(out,opening=false){
+ const pos=$('#treeView'),xy=pos?[pos.scrollLeft,pos.scrollTop]:null,mode=state.mode
+ if(out.state)state=out.state
+ if(!opening)state.mode=mode
+ rev=out.revision;updated=out.at||0
+ readyCloud=true;sync()
+ if(!L.ko&&page===2&&!L.entries.length)page=0
+ render()
+ if(xy&&$('#treeView'))$('#treeView').scrollTo(...xy)
+ if(rev)allSaved();else statusLine('첫 변경부터 운영진과 공유됩니다.')
+}
+async function pollCloud(force=false){
+ if(!readyCloud||sending||checking||dirty||conflict||dlg.open||document.hidden)return
+ if(!force&&document.activeElement?.matches('input, select, textarea'))return
+ checking=true
+ const oldRev=rev
+ try{
+  const out=await api(null,oldRev)
+  if(dirty||rev!==oldRev||sending||dlg.open||document.activeElement?.matches('input, select, textarea'))return
+  if(out.revision>rev&&out.state){
+    loadRemote(out);toast('다른 기기의 변경 내용을 반영했습니다.')
+  }else if(out.revision===rev){
+    if(rev)allSaved();if(force)toast('최신 기록입니다.')
+  }
+ }catch(err){if(err.message==='401'&&!dirty&&!sending&&!dlg.open)return location.reload();if(!dirty&&!sending)statusLine('서버 연결 확인 중 · 자동 재시도합니다.',btn('새로고침','pollCloud(true)','small'),true)}
+ finally{checking=false}
+}
+function importLegacy(){
+ const prev=localItem(key)
+ if(!checkData(prev))return toast('이 기기에서 이전 기록을 찾을 수 없습니다.')
+ if(rev&&!confirm('현재 공동 기록 전체를 이 기기의 기존 리그로 교체할까요? 먼저 공동 기록을 백업할 수 있습니다.'))return
+ archiveNext=true;state=prev;cur=0;page=0;sync();readyCloud=true;markLegacy();commit()
+}
+function startBlank(){if(!confirm('기존 브라우저 기록을 옮기지 않고 새 공동 리그를 시작할까요?'))return;markLegacy();readyCloud=true;render();save()}
+async function session(data){
+ const r=await fetch('/api/session',{method:'POST',headers:{'Content-Type':'application/json','X-League-Write':'1'},body:JSON.stringify(data),cache:'no-store',signal:AbortSignal.timeout(12000)})
+ if(!r.ok)throw Error(String(r.status))
+}
+function signIn(message=''){
+ readyCloud=false
+ closeDlg()
+ $('#syncLine').innerHTML=''
+ app.innerHTML='<main class="frame" style="max-width:440px;padding:10vh 0"><form class="panel stack" id="signIn" style="padding:26px;gap:20px"><div class="flex">'+tableIcon+'<strong style="color:var(--blue)">장유탁구장</strong></div><h1 style="margin:0;font-size:26px">수요리그 공동 기록</h1><p>공용 비밀번호를 입력하면 경기 기록을 보고 수정할 수 있습니다.</p><label class="field">공용 비밀번호<input type="password" id="password" autocomplete="current-password" required maxlength="256" style="height:48px"></label><button class="primary" style="height:48px">리그 열기</button><p class="danger" id="loginError" role="alert">'+esc(message)+'</p></form></main>'
+ $('#signIn').onsubmit=async e=>{
+  e.preventDefault()
+  const submit=e.target.querySelector('button')
+  submit.disabled=true
+  try{await session({password:$('#password').value});$('#password').value='';await bootLeague()}
+  catch(err){
+   $('#loginError').textContent=err.message==='401'?'비밀번호를 확인하세요.':err.message==='429'?'잠시 후 다시 시도하세요.':err.message==='503'?'Netlify에서 공용 비밀번호를 먼저 설정해 주세요.':'연결을 확인한 후 다시 시도하세요.'
+   submit.disabled=false
+  }
+ }
+}
+async function lockLeague(){
+ if(dirty||sending)return toast('저장 완료 후 잠글 수 있습니다.')
+ try{await session({logout:true});eraseDraft();location.replace('/')}
+ catch{toast('잠금에 실패했습니다. 연결을 확인해 주세요.')}
+}
+async function archives(){
+ modal('지난 리그','<p id="history">기록을 불러오고 있습니다.</p>')
+ const el=$('#history')
+ try{
+  const res=await fetch(endpoint+'?archive=list',{cache:'no-store'})
+  if(!res.ok)throw Error()
+  const {ids}=await res.json()
+  el.className='stack'
+  el.textContent=ids.length?'백업 파일을 저장한 뒤 백업 불러오기로 복원할 수 있습니다.':'보관된 기록이 없습니다. 새 리그를 시작할 때 이전 기록이 여기에 남습니다.'
+  for(const id of ids){
+    const item=document.createElement('button')
+    const [date,time,version]=id.split('_')
+    item.textContent=date+' · '+new Date(+time).toLocaleTimeString('ko-KR',{timeZone:'Asia/Seoul'})+' · #'+version+' 저장'
+    item.onclick=async()=>{
+      try{
+        const r=await fetch(endpoint+'?archive='+encodeURIComponent(id),{cache:'no-store'})
+        if(!r.ok)throw Error()
+        const data=await r.json()
+        if(!checkData(data.state))throw Error()
+        backup(data.state)
+      }catch{toast('기록을 불러오지 못했습니다.')}
+    }
+    el.append(item)
+  }
+ }catch{el.textContent='보관 기록을 불러오지 못했습니다. 다시 로그인해 주세요.'}
+}
+
+async function bootLeague(){
+ app.innerHTML='<div class="frame empty"><h2>장유 수요리그</h2><p>운영진 공동 기록을 불러오는 중입니다.</p></div>'
+ try{
+  const remote=await api()
+  if(!remote.revision&&remote.roster)state.members=remote.roster.map(([name,g,r],i)=>({id:'p'+i,name,g,r}))
+  let last;try{last=JSON.parse(sessionStorage.getItem(pendingKey)||'null')}catch{}
+  if(last&&checkData(last.state)){
+    archiveNext=!!last.archive;rev=remote.revision;updated=remote.at||0;state=last.state;readyCloud=true;sync();render()
+    if(last.base===rev)save()
+    else if(remote.state&&JSON.stringify(remote.state)===JSON.stringify(last.state)){eraseDraft();allSaved()}
+    else{dirty=true;showConflict()}return
+  }
+  if(!remote.revision&&hasLegacy()&&checkData(localItem(key))){
+    statusLine('공동 저장 시작')
+    app.innerHTML='<main class="frame"><div class="panel stack"><h2>이 기기에 저장된 리그가 있습니다.</h2><p>'+esc(localItem(key).date)+' 기록과 회원 명단을 공동 저장소에 옮기면 비밀번호를 아는 사람이 함께 수정할 수 있습니다. 원래 기록은 이 기기에 남습니다.</p><div class="wrap">'+btn('기존 기록으로 시작','importLegacy()','primary')+btn('빈 리그로 시작','startBlank()')+'</div></div></main>';return
+  }
+  loadRemote(remote,true)
+  if(remote.revision&&hasLegacy())toast('공동 기록을 열었습니다. 이 기기의 이전 기록은 저장·백업에서 확인할 수 있습니다.')
+ }catch(e){
+  if(e.message==='401')return signIn()
+  if(e.message==='503')return signIn('서버의 공용 비밀번호 설정을 확인하세요.')
+  statusLine('공동 기록에 연결할 수 없습니다.','',true)
+  app.innerHTML='<main class="frame"><div class="panel stack"><h2>운영진 공동 기록</h2><p>'+(e.message==='401'?'공용 비밀번호로 로그인하세요.':'연결을 확인한 뒤 다시 시도하세요. 기존 기록은 변경되지 않았습니다.')+'</p><div class="wrap">'+btn('다시 시도','bootLeague()','primary')+'<a href="https://volvoseokwon-alt.github.io/jangyupingpong/league/" class="rulelink">개인용 프로그램 열기</a></div></div></main>'
+ }
+}
+if(typeof window.addEventListener==='function'){
+ window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}})
+ window.addEventListener('focus',()=>pollCloud())
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollCloud()})
+ setInterval(()=>pollCloud(),20000)
+}
+
 function toast(msg){let el=$('#toast');el.hidden=false;el.textContent=msg;clearTimeout(timer);timer=setTimeout(()=>el.hidden=true,3100)}
 function closeDlg(){dlg.close();dlg.innerHTML=''}
 function modal(title,html){dlg.innerHTML='<div><div class="between dialoghead"><h2>'+title+'</h2>'+ib('x','닫기','closeDlg()','plain')+'</div>'+html+'</div>';if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 dlg.addEventListener('click',e=>{if(e.target===dlg)closeDlg()})
 function render(){sync();let scroll=$('#list')?.scrollTop||0
-app.innerHTML='<header class="top"><div class="frame flex"><div class="brand"><svg viewBox="0 0 42 42"><g transform="rotate(43 21 21)"><rect x="17" y="24" width="8" height="18" rx="3" fill="#152960"/><ellipse cx="21" cy="16" rx="14" ry="16" fill="#245ce9"/><path d="M9 24h24" stroke="white" stroke-width="2.5"/></g><circle cx="35" cy="32" r="5" fill="#ff6542"/></svg>장유탁구장</div><nav>'+['리그 준비','예선 경기','본선 대진','회원 관리'].map((label,i)=>btn(I(['home','game','cup','user'][i])+label,'go('+i+')',page===i?'active':'')).join('')+'</nav><div class="actions flex"><span class="save flex">'+I('cloud')+(saved?'자동 저장':'저장 불가')+'</span>'+btn(I('add')+'새 리그','newLeague()')+btn('저장·백업','menu()','soft')+'</div></div></header><main class="frame">'+(!saved?'<p class="note warn">기기 저장이 차단됐습니다. 닫기 전에 더보기에서 백업하세요.</p>':'')+([setup,prelim,finals,members,viewPlan][page]())+'</main>'
+app.innerHTML='<header class="top"><div class="frame flex"><div class="brand"><svg viewBox="0 0 42 42"><g transform="rotate(43 21 21)"><rect x="17" y="24" width="8" height="18" rx="3" fill="#152960"/><ellipse cx="21" cy="16" rx="14" ry="16" fill="#245ce9"/><path d="M9 24h24" stroke="white" stroke-width="2.5"/></g><circle cx="35" cy="32" r="5" fill="#ff6542"/></svg>장유탁구장</div><nav>'+['리그 준비','예선 경기','본선 대진','회원 관리'].map((label,i)=>btn(I(['home','game','cup','user'][i])+label,'go('+i+')',page===i?'active':'')).join('')+'</nav><div class="actions flex"><span class="save flex">'+I('cloud')+(saved?'자동 저장':'저장 불가')+'</span>'+btn(I('add')+'새 리그','newLeague()')+btn('저장·백업','menu()','soft')+'</div></div></header><main class="frame">'+(!saved?'<p class="note warn">임시 저장을 사용할 수 없습니다. 서버 저장 완료를 확인하고 창을 닫으세요.</p>':'')+([setup,prelim,finals,members,viewPlan][page]())+'</main>'
 if($('#list')){listRender();$('#list').scrollTop=scroll}if(page===2&&L.ko||page===4&&document.querySelector('#treeCanvas'))fitTree()}
 function commit(msg){save();closeDlg();render();if(msg)toast(msg)}
 function go(p){page=p;filter=filterG='';closeDlg();render();window.scrollTo(0,0)}
 function clearResults(){L.scores={};L.ko=null;L.lot={};L.manual={};cur=0}
 function editOk(){if(playing()&&!confirm('배정을 변경하면 이 종목의 예선과 본선 결과가 초기화됩니다. 계속할까요?'))return false;clearResults();return true}
 function mode(m){if(m===state.mode)return;const previous=L.att;state.mode=m;sync();if(!L.att.length&&!L.entries.length)L.att=previous.slice();cur=0;filter=filterG='';commit()}
-function newLeague(){if(!confirm('회원 명단만 유지하고 개인전과 단체전의 배정 및 경기 결과를 모두 비울까요? 기존 기록은 저장·백업에서 먼저 백업할 수 있습니다.'))return;state.leagues=formats.map(()=>blank());state.date=wed();cur=0;save();go(0)}
+function newLeague(){if(dirty||sending)return toast("저장 완료 후 다시 시도하세요.");if(!confirm('운영진 공동 기록에서 회원 명단만 유지하고 개인전과 단체전의 배정 및 경기 결과를 모두 비울까요? 기존 기록은 저장·백업의 지난 리그에 자동 보관됩니다.'))return;archiveNext=true;state.leagues=formats.map(()=>blank());state.date=wed();cur=0;save();go(0)}
 function setN(n){if(L.entries.some(e=>e.t>n)){if(!confirm('줄어드는 조의 배정이 풀립니다. 참석 명단을 유지하고 조 수를 줄일까요?')||!editOk())return render();L.entries=L.entries.filter(e=>e.t<=n)}if(L.byes.some(s=>+s.split('-')[0]>n))L.byes=[];L.n=n;commit()}
 function setK(k){if(L.ko&&!confirm('본선 대진과 본선 결과를 지우고 진출 수를 바꿀까요?'))return render();L.ko=null;L.k=k;L.byes=[];commit()}
 function koSelect(){return '<select aria-label="본선 진출 수" onchange="setK(+this.value)">'+nums(2,Math.max(32,L.k,L.entries.length)).map(n=>opt(n,n===2?'결승 (2'+unit+')':n+'강',L.k)).join('')+'</select>'}
@@ -278,11 +455,11 @@ function delMember(id){
    if(!valid(next))return toast('기록을 확인해 주세요. 회원은 삭제되지 않았습니다.')
    state=next;sync();filter=filterG=''
    commit(m.name+' 회원을 명단에서 삭제했습니다.')
-   
+   pushCloud()
  }
 }
-function menu(){modal('저장·백업 및 인쇄','<div class="stack"><p>회원 명단과 경기 기록은 이 브라우저에만 자동 저장됩니다. 전체 백업 저장을 누르면 파일로 보관할 수 있습니다.</p><p>운영진 공동 기록으로 옮기려면 백업 파일을 저장한 뒤 운영진용 사이트의 저장·백업에서 불러오세요. 기존 공동 기록은 교체됩니다.</p>'+btn('전체 백업 저장','backup()','primary')+btn('백업 불러오기',"document.getElementById('file').click()")+'<input type="file" accept=".json" id="file" hidden onchange="restore(this)">'+btn(I('print')+'현재 화면 인쇄','closeDlg();window.print()')+'</div>')}
-function backup(){let a=document.createElement('a');a.download='수요리그_'+state.date+'_'+new Date().toLocaleTimeString('en-GB',{hour12:false}).replace(/:/g,'')+'.json' ;a.href=URL.createObjectURL(new Blob([JSON.stringify({type:key,state})],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);closeDlg()}
+function menu(){modal('저장·백업 및 인쇄','<div class="stack"><p>회원 명단과 개인전·단체전 기록은 서버에 자동 저장됩니다. 상단에 저장 완료가 표시되면 다른 기기에서도 이어갈 수 있습니다.</p><p>전체 백업 저장을 누르면 이 기기에 별도 파일이 저장됩니다.</p>'+btn('지난 리그','archives()')+btn('전체 백업 저장','backup()','primary')+(localItem(key)?btn('이 기기의 이전 기록으로 교체','importLegacy()'):'')+btn('백업 불러오기',"document.getElementById('file').click()")+'<input type="file" accept=".json" id="file" hidden onchange="restore(this)">'+btn(I('print')+'현재 화면 인쇄','closeDlg();window.print()')+btn('잠그기 · 로그아웃','lockLeague()','danger')+'</div>')}
+function backup(snapshot=state){let a=document.createElement('a');a.download='수요리그_'+snapshot.date+'_'+new Date().toLocaleTimeString('en-GB',{hour12:false}).replace(/:/g,'')+'.json' ;a.href=URL.createObjectURL(new Blob([JSON.stringify({type:key,state:snapshot})],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);closeDlg()}
 function valid(s){const id=x=>typeof x==='string'&&/^[a-z0-9]{1,32}$/.test(x),unique=a=>new Set(a).size===a.length
 if(!Array.isArray(s.members)||!Array.isArray(s.leagues)||!Number.isInteger(s.mode)||s.mode<0||s.mode>=s.leagues.length||!/^\d{4}-\d\d-\d\d$/.test(s.date)||![2,formats.length].includes(s.leagues.length)||!unique(s.members.map(m=>m.id))||!s.members.every(m=>id(m.id)&&typeof m.name==='string'&&levels.includes(m.g)&&typeof m.r==='string'))return false
 return s.leagues.every((l,i)=>{let ids=l.entries.map(e=>e.id)
@@ -300,9 +477,10 @@ async function restore(el){
    const b=JSON.parse(await file.text())
    if(b.type!==key||!valid(b.state))throw Error()
    if(!dlg.open||$('#file')!==el)return
-   modal('백업 불러오기','<div class="stack"><strong>'+esc(b.state.date)+' · 회원 '+b.state.members.length+'명</strong><p>현재 브라우저의 회원 명단과 개인전·단체전 기록 전체를 이 파일로 교체합니다. 기존 기록과 합쳐지지 않습니다.</p><div class="flex">'+btn('취소','menu()','grow')+'<button class="grow primary" id="applyBackup">교체하기</button></div></div>')
+   modal('백업 불러오기','<div class="stack"><strong>'+esc(b.state.date)+' · 회원 '+b.state.members.length+'명</strong><p>현재 운영진 공동 저장소의 회원 명단과 개인전·단체전 기록 전체를 이 파일로 교체합니다. 기존 기록과 합쳐지지 않습니다.</p><div class="flex">'+btn('취소','menu()','grow')+'<button class="grow primary" id="applyBackup">교체하기</button></div></div>')
    $('#applyBackup').onclick=()=>{
-     state=b.state;sync();cur=0;save();go(0);toast('백업을 불러왔습니다.');
+     if(dirty||sending)return toast("저장 완료 후 다시 시도하세요.")
+     archiveNext=true;state=b.state;sync();cur=0;save();go(0);toast('백업을 불러왔습니다.');pushCloud()
    }
  }catch{el.value='';toast('수요리그 백업 파일을 확인하세요.')}
 }
@@ -834,5 +1012,5 @@ function treeView(rounds,preview=false){
   (champion&&third.length?'<div class="thirdPlace"><strong>'+(third.length===2?'공동 3위':'3위')+'</strong>'+third.map(id=>'<div>'+bracketPlayer(entry(id))+'</div>').join('')+'</div>':'')+'</div>'
 }
 
-render()
+bootLeague()
 </script></body></html>
