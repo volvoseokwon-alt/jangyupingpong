@@ -83,6 +83,11 @@ body:has(.treeFrame) main.frame{max-width:1660px;width:96%}
 .removeConfirm{background:#b8243d;color:white;border-color:transparent}.removeConfirm:hover{background:#941a30;color:white}
 @media(max-width:960px){.top>.frame{flex-wrap:wrap;height:auto;padding-top:12px}nav{order:5;width:100%;justify-content:space-between;height:47px;margin:0}}
 @media(max-width:370px){.top .actions button{padding:0 6px}.top .actions .ico{display:none}.brand svg{width:25px}}
+.hero .formats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.hero .formats button{padding:0 12px;min-width:0}
+@media(max-width:1000px){.hero .formats button{padding:0 9px}.hero .settings{gap:10px}}
+@media(max-width:820px){.hero .settings{flex-wrap:wrap}.hero .settings .field:first-child{flex:1 0 100%;min-width:0}.hero .formats button{padding:0 3px;height:38px}}
+@media(max-width:365px){.hero .formats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
 <div class="sharedLink"><div class="frame"><span>개인용 · 이 브라우저에 저장됩니다.</span><a href="https://jangyu-wed-league.bold-hawk-5250.chatgpt.site/" target="_top">운영진 공동 기록 열기</a></div></div><div id="app"></div><dialog id="dlg"></dialog><div class="notice" role="status" hidden id="toast"></div>
 <script>
@@ -105,11 +110,25 @@ const btn=(label,action,cl='',extra='')=>'<button class="'+cl+'" onclick="'+acti
 const levels=[...nums(1,12).map(n=>n+'부'),'미분류'],grade=g=>'<span class="grade g'+(parseInt(g)||0)+'">'+esc(g)+'</span>'
 const uid=()=>Math.random().toString(36).slice(2,12),wed=()=>{let d=new Date();d.setDate(d.getDate()+(10-d.getDay())%7);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 const groupLabel=t=>String.fromCharCode(64+Number(t))+'조'
+// Indices 0 and 1 are also used in existing backups.
+const formats=[
+ {label:'개인전',min:1,max:1,games:1},
+ {label:'4단 1복',min:3,max:4,games:5},
+ {label:'2단 1복',min:2,max:3,games:3},
+ {label:'3단식',min:3,max:3,games:3}
+]
+const fitsTeam=(i,n)=>n>=formats[i].min&&n<=formats[i].max
+const sizeText=f=>(f.min===f.max?f.min:f.min+'~'+f.max)+'명'
 const blank=()=>({n:6,k:12,win:2,points:false,att:[],entries:[],scores:{},lot:{},ko:null,manual:{},byes:[]})
-let state={members:initial.map(([name,g,r],i)=>({id:'p'+i,name,g,r})),date:wed(),mode:0,leagues:[blank(),blank()]},page=0,cur=0,filter='',filterG='',timer,saved=true
+let state={members:initial.map(([name,g,r],i)=>({id:'p'+i,name,g,r})),date:wed(),mode:0,leagues:formats.map(()=>blank())},page=0,cur=0,filter='',filterG='',timer,saved=true
 try{let x=localStorage.getItem(key);if(x)state=JSON.parse(x)}catch{saved=false}
-let L,team,unit
-function sync(){for(const l of state.leagues){l.manual??={};l.byes??=[]}L=state.leagues[state.mode];team=!!state.mode;unit=team?'팀':'명'}
+let L,team,unit,format,targetWins
+function sync(){
+ while(state.leagues.length<formats.length)state.leagues.push(blank())
+ for(const l of state.leagues){l.manual??={};l.byes??=[]}
+ L=state.leagues[state.mode];format=formats[state.mode]
+ team=state.mode!==0;unit=team?'팀':'명';targetWins=(format.games+1)/2
+}
 sync()
 const person=id=>state.members.find(m=>m.id===id),entry=id=>L.entries.find(e=>e.id===id),table=t=>L.entries.filter(e=>e.t===t),tables=()=>nums(1,L.n).filter(t=>table(t).length),used=id=>L.entries.find(e=>e.ids.includes(id)),name=id=>esc(person(id)?.name),title=e=>team?esc(e.name):name(e.ids[0]),detail=e=>team?e.ids.map(name).join(' · '):esc(person(e.ids[0]).g),playing=()=>Object.keys(L.scores).length||Object.keys(L.manual).length||L.ko
 function save(){try{localStorage.setItem(key,JSON.stringify(state));saved=true}catch{saved=false}}
@@ -124,17 +143,17 @@ function commit(msg){save();closeDlg();render();if(msg)toast(msg)}
 function go(p){page=p;filter=filterG='';closeDlg();render();window.scrollTo(0,0)}
 function clearResults(){L.scores={};L.ko=null;L.lot={};L.manual={};cur=0}
 function editOk(){if(playing()&&!confirm('배정을 변경하면 이 종목의 예선과 본선 결과가 초기화됩니다. 계속할까요?'))return false;clearResults();return true}
-function mode(m){if(m===state.mode)return;state.mode=m;sync();if(!L.att.length&&!L.entries.length)L.att=state.leagues[1-m].att.slice();cur=0;filter=filterG='';commit()}
-function newLeague(){if(!confirm('회원 명단만 유지하고 개인전과 단체전의 배정 및 경기 결과를 모두 비울까요? 기존 기록은 저장·백업에서 먼저 백업할 수 있습니다.'))return;state.leagues=[blank(),blank()];state.date=wed();cur=0;save();go(0)}
+function mode(m){if(m===state.mode)return;const previous=L.att;state.mode=m;sync();if(!L.att.length&&!L.entries.length)L.att=previous.slice();cur=0;filter=filterG='';commit()}
+function newLeague(){if(!confirm('회원 명단만 유지하고 개인전과 단체전의 배정 및 경기 결과를 모두 비울까요? 기존 기록은 저장·백업에서 먼저 백업할 수 있습니다.'))return;state.leagues=formats.map(()=>blank());state.date=wed();cur=0;save();go(0)}
 function setN(n){if(L.entries.some(e=>e.t>n)){if(!confirm('줄어드는 조의 배정이 풀립니다. 참석 명단을 유지하고 조 수를 줄일까요?')||!editOk())return render();L.entries=L.entries.filter(e=>e.t<=n)}if(L.byes.some(s=>+s.split('-')[0]>n))L.byes=[];L.n=n;commit()}
 function setK(k){if(L.ko&&!confirm('본선 대진과 본선 결과를 지우고 진출 수를 바꿀까요?'))return render();L.ko=null;L.k=k;L.byes=[];commit()}
 function koSelect(){return '<select aria-label="본선 진출 수" onchange="setK(+this.value)">'+nums(2,Math.max(32,L.k,L.entries.length)).map(n=>opt(n,n===2?'결승 (2'+unit+')':n+'강',L.k)).join('')+'</select>'}
-function rules(){modal('경기 설정','<div class="stack"><label class="field">한 경기 세트 수<select id="win">'+opt(2,'3판 2선승',L.win)+opt(3,'5판 3선승',L.win)+'</select></label><label class="field">예선 순위 기준<select id="points">'+opt(0,team?'3승 조기 종료 · 승수제':'승수제',+L.points)+opt(1,team?'5경기 모두 진행 · 누적승점제':'누적승점제 · 세트당 1점',+L.points)+'</select></label><p>'+tieRule()+' <a class="rulelink" href="https://volvoseokwon-alt.github.io/jangyupingpong/" target="_blank" rel="noopener">장유 경기원칙 보기</a></p>'+(team?'<p>한 팀은 3명 또는 4명으로 구성합니다. 본선은 3승을 먼저 거둔 팀이 이깁니다.</p>':'')+btn('설정 저장','applyRules()','primary')+'</div>')}
+function rules(){modal('경기 설정','<div class="stack"><label class="field">한 경기 세트 수<select id="win">'+opt(2,'3판 2선승',L.win)+opt(3,'5판 3선승',L.win)+'</select></label><label class="field">예선 순위 기준<select id="points">'+opt(0,team?targetWins+'승 조기 종료 · 승수제':'승수제',+L.points)+opt(1,team?format.games+'경기 모두 진행 · 누적승점제':'누적승점제 · 세트당 1점',+L.points)+'</select></label><p>'+tieRule()+' <a class="rulelink" href="https://volvoseokwon-alt.github.io/jangyupingpong/" target="_blank" rel="noopener">장유 경기원칙 보기</a></p>'+(team?'<p>'+format.label+'은 팀당 '+sizeText(format)+'입니다. 본선은 '+targetWins+'승을 먼저 거둔 팀이 이깁니다.</p>':'')+btn('설정 저장','applyRules()','primary')+'</div>')}
 function applyRules(){let w=+$('#win').value,p=!!+$('#points').value;if((w!==L.win||p!==L.points)&&!editOk())return;L.win=w;L.points=p;commit()}
 function setup(){const date=new Date(state.date+'T12:00:00').toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'short'})
-return '<div class="hero">'+art+'<div class="headline flex"><h1>수요리그</h1><label class="date">'+I('game')+esc(date)+I('down')+'<input type="date" aria-label="리그 날짜" value="'+esc(state.date)+'" onchange="if(this.value){state.date=this.value;commit()}"></label></div><div class="flex settings"><div class="field">경기 방식<div class="tabs">'+btn(I('one')+'개인전','mode(0)',!team?'active':'')+btn(I('user')+'4단 1복','mode(1)',team?'active':'')+'</div></div><label class="field">조 수<select onchange="setN(+this.value)">'+nums(1,16).map(n=>opt(n,n+'개 조',L.n)).join('')+'</select></label><label class="field">본선 진출'+koSelect()+'</label>'+btn(I('settings')+'경기 설정','rules()','gear')+'</div></div>'+
+return '<div class="hero">'+art+'<div class="headline flex"><h1>수요리그</h1><label class="date">'+I('game')+esc(date)+I('down')+'<input type="date" aria-label="리그 날짜" value="'+esc(state.date)+'" onchange="if(this.value){state.date=this.value;commit()}"></label></div><div class="flex settings"><div class="field">경기 방식<div class="tabs formats" role="group" aria-label="경기 방식">'+formats.map((f,i)=>btn(f.label,'mode('+i+')',state.mode===i?'active':'','aria-pressed="'+(state.mode===i)+'"')).join('')+'</div></div><label class="field">조 수<select onchange="setN(+this.value)">'+nums(1,16).map(n=>opt(n,n+'개 조',L.n)).join('')+'</select></label><label class="field">본선 진출'+koSelect()+'</label>'+btn(I('settings')+'경기 설정','rules()','gear')+'</div></div>'+
 '<div class="layout"><aside class="side"><div><div class="between"><h2>참석자 선택 <span class="count">'+L.att.length+' / '+state.members.length+'명</span></h2>'+ib('add','회원 추가','memberForm()','soft small')+'</div>'+searchBox()+'<div class="between">'+btn('전체 선택','attendance(true)','plain blue small')+btn('선택 해제','attendance(false)','plain muted small')+'</div></div><div class="list" id="list"></div></aside>'+
-'<div class="board"><div class="between boardHead"><div class="flex"><h2>조 배정</h2><span class="meta">'+(team?'팀당 3~4명':'개인전')+' · '+(L.win*2-1)+'판 '+L.win+'선승</span></div><div class="flex">'+btn(I('reset')+'초기화','resetTables()','small')+btn(I('shuffle')+'자동 배정','autoDialog()','soft small')+'</div></div>'+byeLine()+'<div class="courts">'+nums(1,L.n).map(court).join('')+'</div>'+
+'<div class="board"><div class="between boardHead"><div class="flex"><h2>조 배정</h2><span class="meta">'+(team?'팀당 '+sizeText(format)+' · '+(L.points?format.games+'경기':targetWins+'승 선착'):'개인전')+' · '+(L.win*2-1)+'판 '+L.win+'선승</span></div><div class="flex">'+btn(I('reset')+'초기화','resetTables()','small')+btn(I('shuffle')+'자동 배정','autoDialog()','soft small')+'</div></div>'+byeLine()+'<div class="courts">'+nums(1,L.n).map(court).join('')+'</div>'+
 '<div class="panel foot"><div class="flex"><strong>배정 <span class="blue">'+L.entries.flatMap(e=>e.ids).length+'명</span></strong><i class="sep"></i><small>미배정 '+(L.att.length-L.entries.flatMap(e=>e.ids).length)+'명</small></div>'+btn(I('play')+(playing()?'예선 계속':'예선 시작'),'start()','primary')+'</div></div></div>'}
 function courtTeam(t,e){
  const edit="picker("+t+",'"+e.id+"')",remove="drop('"+e.id+"')"
@@ -158,10 +177,10 @@ modal(groupLabel(t)+' · '+(team?id?'팀 수정':'팀 추가':'선수 선택'),(
 drawPick()}
 function drawPick(){let {ids,t,id}=draft;let pool=sorted($('#q').value).filter(m=>{let u=used(m.id);return (!u||(team?u.id===id:u.t===t))&&($('#only').value==='all'||L.att.includes(m.id)||ids.includes(m.id))}).sort((a,b)=>+L.att.includes(b.id)-+L.att.includes(a.id))
 $('#pool').innerHTML=pool.map(m=>row(m,ids.includes(m.id),"pick('"+m.id+"')",L.att.includes(m.id)?'참석':'')).join('')||'<p class="empty">배정 가능한 회원이 없습니다.</p>'
-$('#chosen').innerHTML=ids.map(i=>btn(name(i)+I('x'),"pick('"+i+"')",'chip')).join('');$('#chosen').style.marginBottom='10px';$('#number').textContent=ids.length+(team?'명 선택 · 팀당 3~4명':'명 선택');$('#hint').textContent=''}
-function pick(id){let a=draft.ids;if(a.includes(id))a.splice(a.indexOf(id),1);else if(team&&a.length===4)return $('#hint').textContent='한 팀에 최대 4명까지 선택할 수 있습니다. 기존 선수를 먼저 해제하세요.';else a.push(id);drawPick()}
+$('#chosen').innerHTML=ids.map(i=>btn(name(i)+I('x'),"pick('"+i+"')",'chip')).join('');$('#chosen').style.marginBottom='10px';$('#number').textContent=ids.length+(team?'명 선택 · 팀당 '+sizeText(format):'명 선택');$('#hint').textContent=''}
+function pick(id){let a=draft.ids;if(a.includes(id))a.splice(a.indexOf(id),1);else if(team&&a.length>=format.max)return $('#hint').textContent='한 팀에 최대 '+format.max+'명까지 선택할 수 있습니다. 기존 선수를 먼저 해제하세요.';else a.push(id);drawPick()}
 function applyPick(){let {ids,t,id}=draft,txt=$('#teamname')?.value.trim(),fail=s=>$('#hint').textContent=s
-if(team&&![3,4].includes(ids.length))return fail('한 팀에 3명 또는 4명을 선택하세요.')
+if(team&&!fitsTeam(state.mode,ids.length))return fail(format.label+'은 팀당 '+sizeText(format)+'을 선택하세요.')
 if(team&&(!txt||L.entries.some(e=>e.id!==id&&e.name===txt)))return fail('중복되지 않는 팀 이름을 입력하세요.')
 if(!team&&!ids.length&&!table(t).length)return fail('선수를 선택하세요.')
 if(!team&&ids.join()===table(t).map(e=>e.ids[0]).join())return closeDlg()
@@ -171,13 +190,15 @@ if(team){let obj={t:+$('#target').value,id:id||uid(),ids,name:txt};if(id)Object.
 else L.entries=L.entries.filter(e=>e.t!==t).concat(ids.map(i=>({t,id:uid(),ids:[i]})))
 commit()}
 function teamCounts(n){
-  if(n<3)return []
-  if(n===5)return [1]
-  return nums(Math.ceil(n/4),Math.floor(n/3))
+  const most=Math.floor(n/format.min)
+  if(!most)return []
+  const options=nums(Math.min(most,Math.ceil(n/format.max)),most)
+  return state.mode===2?options.reverse():options
 }
 function splitLabel(count){
-  const used=Math.min(L.att.length,count*4),fours=used-3*count,threes=count-fours
-  return count+'팀 · '+[fours?'4인 '+fours+'팀':'',threes?'3인 '+threes+'팀':''].filter(Boolean).join(' + ')
+  const used=Math.min(L.att.length,count*format.max)
+  const base=Math.floor(used/count),larger=used%count
+  return count+'팀 · '+(larger?(base+1)+'인 '+larger+'팀 + ':'')+base+'인 '+(count-larger)+'팀'
 }
 function tableOptions(n){
   let k=Math.min(L.n,Math.max(1,Math.floor(n/2)))
@@ -185,14 +206,15 @@ function tableOptions(n){
 }
 function autoDialog(){
   let options=teamCounts(L.att.length),n=team?options[0]:L.att.length
-  if(!n)return toast(team?'참석자를 3명 이상 선택하세요.':'참석자를 먼저 선택하세요.')
+  if(!n)return toast(team?'참석자를 '+format.min+'명 이상 선택하세요.':'참석자를 먼저 선택하세요.')
   let groups=team?'<label class="field">팀 구성<select id="teamCount" onchange="updateTableOptions()">'+options.map(c=>opt(c,splitLabel(c),n)).join('')+'</select></label>':''
-  modal('자동 배정','<div class="stack"><p>참석자 '+L.att.length+'명'+(team&&L.att.length===5?' 중 4명으로 한 팀을 구성합니다. 남은 한 명은 미배정으로 표시합니다.':'')+'</p>'+groups+'<label class="field">사용할 조 수<select id="howmany">'+tableOptions(n)+'</select></label><label class="field">배정 방식<select id="method"><option>부수 균형 배정</option><option>무작위 배정</option></select></label>'+(L.entries.length?'<p class="note warn">기존 배정과 경기 결과를 모두 교체합니다.</p>':'')+btn('자동 배정 확정','autoFill()','primary')+'</div>')
+  const spare=Math.max(0,L.att.length-n*format.max)
+  modal('자동 배정','<div class="stack"><p>참석자 '+L.att.length+'명'+(spare?' 중 '+(L.att.length-spare)+'명을 배정합니다. 남은 '+spare+'명은 미배정으로 표시합니다.':'')+'</p>'+groups+'<label class="field">사용할 조 수<select id="howmany">'+tableOptions(n)+'</select></label><label class="field">배정 방식<select id="method"><option>부수 균형 배정</option><option>무작위 배정</option></select></label>'+(L.entries.length?'<p class="note warn">기존 배정과 경기 결과를 모두 교체합니다.</p>':'')+btn('자동 배정 확정','autoFill()','primary')+'</div>')
 }
 function updateTableOptions(){$('#howmany').innerHTML=tableOptions(+$('#teamCount').value)}
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function snake(i,n){return Math.floor(i/n)%2?n-1-i%n:i%n}
-function autoFill(){let n=+$('#howmany').value,balance=!$('#method').selectedIndex,a=shuffle([...L.att]),size=team?4:1,count=team?(+$('#teamCount')?.value||teamCounts(a.length)[0]):a.length
+function autoFill(){let n=+$('#howmany').value,balance=!$('#method').selectedIndex,a=shuffle([...L.att]),size=format.max,count=team?(+$('#teamCount')?.value||teamCounts(a.length)[0]):a.length
 a=a.slice(0,count*size);if(balance)a.sort((x,y)=>(parseInt(person(x).g)||99)-(parseInt(person(y).g)||99))
 clearResults();L.entries=nums(1,count).map(i=>({t:snake(i-1,n)+1,id:uid(),name:i+'팀',ids:[]}));a.forEach((id,i)=>L.entries[snake(i,count)].ids.push(id));commit('자동 배정했습니다.')}
 function members(){return '<div class="stack"><div class="between"><h2>회원 관리 <span class="count">'+state.members.length+'명</span></h2>'+btn(I('add')+'회원 추가','memberForm()','primary')+'</div><div class="panel"><p>김해부수 기준입니다. 회원을 누르면 이름과 부수를 수정하거나 삭제할 수 있습니다.</p>'+searchBox()+'<div class="members" id="list"></div></div></div>'}
@@ -203,16 +225,16 @@ function deletionPlan(id){
  const next=JSON.parse(JSON.stringify(state)),changes=[]
  next.members=next.members.filter(m=>m.id!==id)
  next.leagues.forEach((l,mode)=>{
-   const label=mode?'단체전':'개인전',e=l.entries.find(e=>e.ids.includes(id))
+   const label=formats[mode].label,e=l.entries.find(e=>e.ids.includes(id))
    if(l.att.includes(id)&&!e)changes.push(label+' 참석자에서 제외됩니다.')
    l.att=l.att.filter(x=>x!==id)
    if(!e)return
-   if(mode&&e.ids.length===4){
+   if(mode&&fitsTeam(mode,e.ids.length-1)){
      e.ids=e.ids.filter(x=>x!==id)
-     changes.push(groupLabel(e.t)+' '+e.name+'은 3명으로 유지되며 경기 기록도 남습니다.')
+     changes.push(label+' '+groupLabel(e.t)+' '+e.name+'은 '+e.ids.length+'명으로 유지되며 경기 기록도 남습니다.')
      return
    }
-   changes.push(mode?groupLabel(e.t)+' '+e.name+'은 2명만 남아 해체됩니다. 두 명은 미배정으로 돌아갑니다.':'개인전 '+groupLabel(e.t)+' 배정에서 제외됩니다.')
+   changes.push(mode?label+' '+groupLabel(e.t)+' '+e.name+'은 최소 인원 미달로 해체됩니다. 남은 '+(e.ids.length-1)+'명은 미배정으로 돌아갑니다.':'개인전 '+groupLabel(e.t)+' 배정에서 제외됩니다.')
    l.entries=l.entries.filter(x=>x.id!==e.id)
    const old=l.scores
    l.scores={}
@@ -262,15 +284,15 @@ function delMember(id){
 function menu(){modal('저장·백업 및 인쇄','<div class="stack"><p>회원 명단과 경기 기록은 이 브라우저에만 자동 저장됩니다. 전체 백업 저장을 누르면 파일로 보관할 수 있습니다.</p><p>운영진 공동 기록으로 옮기려면 백업 파일을 저장한 뒤 운영진용 사이트의 저장·백업에서 불러오세요. 기존 공동 기록은 교체됩니다.</p>'+btn('전체 백업 저장','backup()','primary')+btn('백업 불러오기',"document.getElementById('file').click()")+'<input type="file" accept=".json" id="file" hidden onchange="restore(this)">'+btn(I('print')+'현재 화면 인쇄','closeDlg();window.print()')+'</div>')}
 function backup(){let a=document.createElement('a');a.download='수요리그_'+state.date+'_'+new Date().toLocaleTimeString('en-GB',{hour12:false}).replace(/:/g,'')+'.json' ;a.href=URL.createObjectURL(new Blob([JSON.stringify({type:key,state})],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);closeDlg()}
 function valid(s){const id=x=>typeof x==='string'&&/^[a-z0-9]{1,32}$/.test(x),unique=a=>new Set(a).size===a.length
-if(!Array.isArray(s.members)||!Array.isArray(s.leagues)||![0,1].includes(s.mode)||!/^\d{4}-\d\d-\d\d$/.test(s.date)||s.leagues.length!==2||!unique(s.members.map(m=>m.id))||!s.members.every(m=>id(m.id)&&typeof m.name==='string'&&levels.includes(m.g)&&typeof m.r==='string'))return false
+if(!Array.isArray(s.members)||!Array.isArray(s.leagues)||!Number.isInteger(s.mode)||s.mode<0||s.mode>=s.leagues.length||!/^\d{4}-\d\d-\d\d$/.test(s.date)||![2,formats.length].includes(s.leagues.length)||!unique(s.members.map(m=>m.id))||!s.members.every(m=>id(m.id)&&typeof m.name==='string'&&levels.includes(m.g)&&typeof m.r==='string'))return false
 return s.leagues.every((l,i)=>{let ids=l.entries.map(e=>e.id)
 let sane=x=>x&&typeof x==='object'&&!Array.isArray(x)
-let scoresOk=(x,summary=false)=>sane(x)&&Object.values(x).every(series=>!Array.isArray(series)?summary&&validSummary(series,l):series.length>0&&series.length<=(i?5:1)&&series.every(pair=>Array.isArray(pair)&&pair.length===2&&pair.every(n=>Number.isInteger(n)&&n>=0)&&Math.max(...pair)===l.win&&pair[0]!==pair[1]))
+let scoresOk=(x,summary=false)=>sane(x)&&Object.values(x).every(series=>!Array.isArray(series)?summary&&validSummary(series,l,i):series.length>0&&series.length<=formats[i].games&&series.every(pair=>Array.isArray(pair)&&pair.length===2&&pair.every(n=>Number.isInteger(n)&&n>=0)&&Math.max(...pair)===l.win&&pair[0]!==pair[1]))
 if(l.ko?.winners!==undefined&&(!sane(l.ko.winners)||!Object.entries(l.ko.winners).every(([k,id])=>/^k_\d+_\d+$/.test(k)&&ids.includes(id))))return false
-if(!scoresOk(l.scores,i===1)||!sane(l.lot)||!Object.values(l.lot).every(a=>Array.isArray(a)&&a.every(v=>ids.includes(v)))||typeof l.points!=='boolean'||!Array.isArray(l.att)||l.entries.some(e=>!Array.isArray(e.ids)||(i&&typeof e.name!=='string'))||l.ko&&(!sane(l.ko)||!Array.isArray(l.ko.seeds)||!scoresOk(l.ko.scores)))return false
+if(!scoresOk(l.scores,i>0)||!sane(l.lot)||!Object.values(l.lot).every(a=>Array.isArray(a)&&a.every(v=>ids.includes(v)))||typeof l.points!=='boolean'||!Array.isArray(l.att)||l.entries.some(e=>!Array.isArray(e.ids)||(i&&typeof e.name!=='string'))||l.ko&&(!sane(l.ko)||!Array.isArray(l.ko.seeds)||!scoresOk(l.ko.scores)))return false
 if(l.manual!==undefined&&(!sane(l.manual)||!Object.entries(l.manual).every(([t,order])=>Array.isArray(order)&&order.length&&unique(order)&&order.every(x=>l.entries.some(e=>e.id===x&&String(e.t)===t)))))return false
 if(l.byes!==undefined&&(!Array.isArray(l.byes)||!unique(l.byes)||!l.byes.every(s=>typeof s==='string'&&/^[1-9][0-9]*-[1-9][0-9]*$/.test(s))))return false
-return Number.isInteger(l.n)&&l.n>=1&&l.n<=16&&Number.isInteger(l.k)&&l.k>=2&&l.k<=Math.max(32,s.members.length+256)&&[2,3].includes(l.win)&&unique(l.att)&&l.att.every(a=>s.members.some(m=>m.id===a))&&unique(ids)&&unique(l.entries.flatMap(e=>e.ids))&&l.entries.every(e=>id(e.id)&&Number.isInteger(e.t)&&e.t>0&&e.t<=l.n&&(i?[3,4].includes(e.ids.length):e.ids.length===1)&&e.ids.every(a=>l.att.includes(a)))&&l.lot&&l.scores&&(!l.ko||l.ko.seeds.length===l.k&&unique(l.ko.seeds)&&l.ko.seeds.every(x=>ids.includes(x))&&l.ko.scores)})}
+return Number.isInteger(l.n)&&l.n>=1&&l.n<=16&&Number.isInteger(l.k)&&l.k>=2&&l.k<=Math.max(32,s.members.length+256)&&[2,3].includes(l.win)&&unique(l.att)&&l.att.every(a=>s.members.some(m=>m.id===a))&&unique(ids)&&unique(l.entries.flatMap(e=>e.ids))&&l.entries.every(e=>id(e.id)&&Number.isInteger(e.t)&&e.t>0&&e.t<=l.n&&fitsTeam(i,e.ids.length)&&e.ids.every(a=>l.att.includes(a)))&&l.lot&&l.scores&&(!l.ko||l.ko.seeds.length===l.k&&unique(l.ko.seeds)&&l.ko.seeds.every(x=>ids.includes(x))&&l.ko.scores)})}
 async function restore(el){
  const file=el.files[0]
  if(!file)return
@@ -287,14 +309,22 @@ async function restore(el){
 
 
 
-function start(){if(!L.entries.length)return toast('선수 또는 팀을 먼저 배정하세요.');let spare=L.att.length-L.entries.flatMap(e=>e.ids).length;if(spare&&!confirm('미배정 '+spare+'명을 제외하고 예선을 진행할까요?'))return;cur=tables()[0];go(1)}
+function start(){
+ if(!L.entries.length)return toast('선수 또는 팀을 먼저 배정하세요.')
+ const spare=L.att.length-L.entries.flatMap(e=>e.ids).length
+ if(spare){
+   const left=L.att.filter(id=>!used(id)).map(name).join(' · ')
+   return modal('미배정 참석자 확인','<div class="stack"><p>'+left+'</p><p>미배정 '+spare+'명을 제외하고 예선을 진행할까요?</p><div class="flex">'+btn('배정으로 돌아가기','closeDlg()','grow')+btn('예선 진행','cur=tables()[0];go(1)','primary grow')+'</div></div>')
+ }
+ cur=tables()[0];go(1)
+}
 function matches(t){return pairings(table(t).map(e=>e.id))}
 function pairings(a){let out=[];if(a.length%2)a.push(null)
 for(let r=1;r<a.length;r++){for(let j=0;j<a.length/2;j++){let x=a[j],y=a[a.length-j-1];if(x&&y)out.push({a:x,b:y,r,key:'p_'+x+'_'+y})}a.splice(1,0,a.pop())}return out}
 function result(score,full=false){
 if(team&&score&&!Array.isArray(score))return {...score,done:true,win:score.a>score.b?0:1}
-let a=0,b=0,f=0,g=0;for(let pair of score||[]){if(!pair)break;let [x,y]=pair;a+=+(x>y);b+=+(y>x);f+=x;g+=y;if(!full&&(a===3||b===3))break}
-let done=team?(full?a+b===5:a===3||b===3):a+b===1
+let a=0,b=0,f=0,g=0;for(let pair of score||[]){if(!pair)break;let [x,y]=pair;a+=+(x>y);b+=+(y>x);f+=x;g+=y;if(!full&&(a===targetWins||b===targetWins))break}
+let done=team?(full?a+b===format.games:a===targetWins||b===targetWins):a+b===1
 return {a:team?a:f,b:team?b:g,f,g,done,win:a>b?0:1}}
 function read(m){return result(L.scores[m.key],L.points&&team)}
 function ratio(f,g){return g?f/g:f?Infinity:0}
@@ -568,25 +598,25 @@ function tieRule(){
   return '2'+unit+' 동률은 승자승입니다. 3'+unit+' 이상 동률이면 동률자끼리 치른 경기만 비교합니다. '+basis+' 득실차(득−실)가 큰 순으로 정하고, 같으면 득실률(실÷득)이 높은 순으로 정합니다. 두 값이 모두 같으면 추첨합니다.'
 }
 function ruleInfo(){
-  const text=L.points?(team?'5경기를 모두 치르고':'모든 경기에서')+' 이긴 세트마다 1점씩 합산합니다. 승패는 승점에 더하지 않습니다.':team?'3승을 먼저 거두면 팀 경기를 마치고, 이긴 팀 경기 수로 순위를 정합니다.':'승수가 많은 선수가 먼저 올라갑니다.'
+  const text=L.points?(team?format.games+'경기를 모두 치르고':'모든 경기에서')+' 이긴 세트마다 1점씩 합산합니다. 승패는 승점에 더하지 않습니다.':team?targetWins+'승을 먼저 거두면 팀 경기를 마치고, 이긴 팀 경기 수로 순위를 정합니다.':'승수가 많은 선수가 먼저 올라갑니다.'
   return '<p>'+text+' '+tieRule()+' <a class="rulelink" href="https://volvoseokwon-alt.github.io/jangyupingpong/" target="_blank" rel="noopener">경기원칙 보기</a></p>'
 }
 function byeLine(){
  if(!byeCount())return '<div class="byeline noprint">'+planButton()+'</div>'
  return '<div class="byeline noprint">'+planButton()+byeButton('small')+'<span>'+ (L.byes.length?L.byes.map(byeLabel).join(' · '):'조별 순위와 조 이름순으로 '+byeCount()+unit+' 자동 배정')+'</span></div>'
 }
-function subhead(title){return '<div class="between wrap"><div><h2>'+title+'</h2><p>'+esc(state.date)+' · '+(team?'4단 1복':'개인전')+(page===2?'':' · '+(L.win*2-1)+'판 '+L.win+'선승')+'</p></div><div class="flex noprint">'+koSelect()+ib('print','인쇄','window.print()')+'</div></div>'}
-function empty(){return '<div class="panel empty"><h2>먼저 조를 배정하세요.</h2><p>리그 준비에서 개인전 또는 4단 1복을 선택할 수 있습니다.</p>'+btn('리그 준비','go(0)','primary')+'</div>'}
+function subhead(title){return '<div class="between wrap"><div><h2>'+title+'</h2><p>'+esc(state.date)+' · '+format.label+(page===2?'':' · '+(L.win*2-1)+'판 '+L.win+'선승')+'</p></div><div class="flex noprint">'+koSelect()+ib('print','인쇄','window.print()')+'</div></div>'}
+function empty(){return '<div class="panel empty"><h2>먼저 조를 배정하세요.</h2><p>리그 준비에서 경기 방식을 선택하고 참가자를 배정하세요.</p>'+btn('리그 준비','go(0)','primary')+'</div>'}
 function drawLot(){if(L.ko)return toast('본선이 이미 시작됐습니다.');L.lot[cur]=shuffle(table(cur).map(e=>e.id));commit('동률 순위를 추첨했습니다.')}
 function prelim(){let {ts,ms,count,ready,seeds,tied}=overview();if(!ts.length)return empty();if(!ts.includes(cur))cur=ts[0]
 let rank=standings(cur),games=matches(cur),showGames=team&&!L.points&&rank.some(p=>p.missing),end=games.every(m=>read(m).done),complete=ts.filter(doneAt).length
 return '<div class="stack">'+subhead('예선 경기')+'<div class="panel stack"><div class="between wrap"><strong>'+complete+' / '+ts.length+'개 조 순위 확정</strong>'+planButton()+btn(L.ko?'본선 대진 보기':'본선 진출자 확인','go(2)','primary')+'</div><div class="progress"><i style="width:'+(complete/ts.length*100)+'%"></i></div><div class="pillRow">'+ts.map(t=>btn(groupLabel(t)+' '+(doneAt(t)?I('ok'):''),'cur='+t+';render()',cur===t?'primary':'')).join('')+'</div></div>'+
 '<div class="schedule">'+(L.manual[cur]?manualSummary(cur,rank,seeds,ready&&!tied):'<div class="panel stack"><div class="between wrap"><h3>'+groupLabel(cur)+' 순위</h3>'+rankButton()+'</div><p>'+(L.points?'누적승점제':'승수제')+' · '+games.filter(m=>read(m).done).length+' / '+games.length+'경기 완료</p><table class="standings"><thead><tr><th>순위</th><th>'+(team?'팀':'선수')+'</th><th>승</th><th>패</th><th>'+(showGames?'경기':'세트')+' 득/실</th><th>'+(L.points?'승점':'승률')+'</th></tr></thead><tbody>'+rank.map(p=>'<tr class="'+(ready&&!tied&&L.entries.length>=L.k&&seeds.includes(p.id)?'promote':'')+'"><td>'+(p.draw?'추첨':p.place)+'</td><td>'+title(p.e)+(team?'<p>'+detail(p.e)+'</p>':'')+(p.reason?'<div class="rankingInfo">'+p.reason+'</div>':'')+'</td><td>'+p.w+'</td><td>'+p.l+'</td><td>'+(showGames?p.gameFor+' / '+p.gameAgainst:p.f+' / '+p.g)+'</td><td>'+(L.points?p.f:p.w+p.l?Math.round(p.w/(p.w+p.l)*100)+'%':'–')+'</td></tr>').join('')+'</tbody></table>'+tieActions(rank)+(rank.some(x=>x.draw)?btn('동률 추첨','drawLot()','soft'):rank.some(x=>x.tied)?'<p>동률 추첨 결과가 반영되었습니다.</p>':'')+ruleInfo()+'</div>'+
 '<div class="panel"><div class="between line"><h3>'+groupLabel(cur)+' 경기 순서</h3><small>'+games.length+'경기</small></div>'+(games.map((m,i)=>{let z=read(m);return (i===0||games[i-1].r!==m.r?'<p style="margin-top:12px">'+m.r+'라운드</p>':'')+'<div class="match"><strong class="'+(z.done&&!z.win?'won':'')+'">'+title(entry(m.a))+'</strong>'+btn(z.done?z.a+' : '+z.b:L.scores[m.key]?'입력 중':team?'최종 결과':'점수 입력','scoreOpen('+i+')',z.done?'soft':'')+'<strong class="'+(z.done&&z.win?'won':'')+'">'+title(entry(m.b))+'</strong></div>'}).join('')||'<p class="empty">단독 배정으로 예선 없이 순위를 받습니다.</p>')+'</div>')+'</div></div>'}
-function validSummary(s,l){
+function validSummary(s,l,i){
  if(!s||typeof s!=='object')return false
  const {a,b,f,g}=s,w=l.win
- if(![a,b].every(x=>Number.isInteger(x)&&x>=0)||(l.points?a+b!==5:Math.max(a,b)!==3||a===b))return false
+ if(![a,b].every(x=>Number.isInteger(x)&&x>=0)||(l.points?a+b!==formats[i].games:Math.max(a,b)!==(formats[i].games+1)/2||a===b))return false
  if(f===null&&g===null)return !l.points
  const ok=(total,x,y)=>Number.isInteger(total)&&total>=x*w&&total<=x*w+y*(w-1)
  return ok(f,a,b)&&ok(g,b,a)
@@ -606,9 +636,9 @@ function scoreDetail(e){return team?e.ids.map(id=>name(id)+' '+esc(person(id).g)
 function scoreDraw(){
  const {m,scores}=editing,a=entry(m.a),b=entry(m.b),w=L.win
  const z=team?scores:result(scores),old=L.scores[m.key]
- const choices=team?nums(0,2).flatMap(i=>{let n=L.points?5-i:3;return [[n,i],[i,n]]}):nums(0,w-1).flatMap(i=>[[w,i],[i,w]])
+ const choices=team?nums(0,targetWins-1).flatMap(i=>{let n=L.points?format.games-i:targetWins;return [[n,i],[i,n]]}):nums(0,w-1).flatMap(i=>[[w,i],[i,w]])
  const done=team?!!scores:z.done
- const guide=!team?'왼쪽과 오른쪽 순서로 세트 점수를 선택하세요.':L.points?'5경기 최종 스코어를 선택하고 승점 계산에 필요한 양 팀의 세트 합계를 입력하세요.':'최종 스코어를 선택하세요. 3팀 이상 동률도 자동으로 계산합니다.'
+ const guide=!team?'왼쪽과 오른쪽 순서로 세트 점수를 선택하세요.':L.points?format.games+'경기 최종 스코어를 선택하고 승점 계산에 필요한 양 팀의 세트 합계를 입력하세요.':'최종 스코어를 선택하세요. 3팀 이상 동률도 자동으로 계산합니다.'
  modal(groupLabel(cur)+(team?' · 팀 최종 결과':' · 경기 결과'),'<div class="stack"><div class="match"><strong>'+title(a)+'<p>'+scoreDetail(a)+'</p></strong><h2>'+(done?z.a+' : '+z.b:'VS')+'</h2><strong>'+title(b)+'<p>'+scoreDetail(b)+'</p></strong></div><p class="center">'+guide+'</p>'+
  (team&&old&&!read(m).done?'<p class="note warn">기존 중간 기록은 '+read(m).a+' : '+read(m).b+'입니다. 저장하면 최종 결과로 교체됩니다.</p>':'')+
  '<div class="scorebox">'+choices.map(([x,y])=>btn(x+' : '+y,'setScore('+x+','+y+')',done&&z.a===x&&z.b===y?'primary':'','aria-pressed="'+(done&&z.a===x&&z.b===y)+'"')).join('')+'</div>'+
@@ -791,7 +821,7 @@ function treeView(rounds,preview=false){
     return '<div class="medal '+(first?'champ':'runner')+'" style="'+pos((W-medW)/2,mid+(first?-finalY:finalY),medW,medH)+'"><strong>'+(first?I('cup')+'우승':'준우승')+'</strong><div>'+(id?bracketPlayer(entry(id)):'')+'</div></div>'
   }
   const paths='<svg width="'+W+'" height="'+H+'" aria-hidden="true" class="treeLines"><g stroke="#98a8c2" stroke-width="1.6">'+links.join('')+'</g><g stroke="#2357df" stroke-width="2.6">'+hot.join('')+'</g></svg>'
-  const titleText=(preview?'예선 순위별 대진 · ':'장유 수요리그 · ')+(state.mode?'4단 1복':'개인전')+' '+(L.k===2?'결승':L.k+'강')
+  const titleText=(preview?'예선 순위별 대진 · ':'장유 수요리그 · ')+format.label+' '+(L.k===2?'결승':L.k+'강')
   const third=rounds.at(-2)?.filter(m=>!m.bye&&m.winner).map(m=>m.a===m.winner?m.b:m.a)||[]
   return '<div class="treeFrame '+(team?'teamTree':'')+'" style="--paperZoom:'+printScale+';--paperW:'+W*printScale+'px;--paperH:'+H*printScale+'px"><div class="treeBanner"><strong>'+titleText+'</strong></div>'+
   '<div id="treeView" tabindex="0" aria-label="본선 대진표"><div id="treeSurface"><div id="treeCanvas" data-w="'+W+'" data-h="'+H+'" style="width:'+W+'px;height:'+H+'px">'+paths+labels.join('')+items.join('')+medal(true,champion)+medal(false,champion?second:null)+'</div></div></div>'+
