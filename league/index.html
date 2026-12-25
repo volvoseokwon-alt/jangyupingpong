@@ -71,6 +71,9 @@ body:has(.treeFrame) main.frame{max-width:1660px;width:96%}
  .treeBanner strong{padding:3px 32px 6px;font-size:17px}.thirdPlace{padding:4px;font-size:13px}
 }
 .sharedLink{background:#eef3ff;color:#134aca;border-bottom:1px solid #dce6fa}.sharedLink>.frame{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0}.sharedLink span{font-size:14px}.sharedLink a{font-weight:700;font-size:14px;white-space:nowrap;color:#123eac;padding:4px 0;text-decoration:underline;text-underline-offset:3px}@media print{.sharedLink{display:none}}.fixtureList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:12px;align-items:start}.planPair{display:grid;grid-template-columns:auto 1fr auto 1fr;align-items:center;gap:6px;text-align:center;font-weight:600;font-size:14px;padding:11px 0;border-bottom:1px solid var(--line)}.planPair b{color:var(--blue);background:#edf3ff;border-radius:6px;padding:4px 6px;font-size:13px}.planByes{font-size:15px;padding:10px 14px;color:#204399;background:#e7efff;border-radius:9px}.planByes b{margin-right:12px}.treeSlot.future{background:#f3f6fa;color:#5a6d87;font-size:14px}.treeSlot.planned{background:white}.treeSlot:disabled.future{color:#5a6d87}@media print{.fixtureList{display:none}.planByes{padding:3px;font-size:13px}body:has(.planByes) #treeSurface{zoom:.9}}
+.removeConfirm{background:#b8243d;color:white;border-color:transparent}.removeConfirm:hover{background:#941a30;color:white}
+@media(max-width:960px){.top>.frame{flex-wrap:wrap;height:auto;padding-top:12px}nav{order:5;width:100%;justify-content:space-between;height:47px;margin:0}}
+@media(max-width:370px){.top .actions button{padding:0 6px}.top .actions .ico{display:none}.brand svg{width:25px}}
 </style></head><body>
 <div class="sharedLink"><div class="frame"><span>개인용 · 이 브라우저에 저장됩니다.</span><a href="https://jangyu-wed-league.bold-hawk-5250.chatgpt.site/" target="_top">운영진 공동 기록 열기</a></div></div><div id="app"></div><dialog id="dlg"></dialog><div class="notice" role="status" hidden id="toast"></div>
 <script>
@@ -105,14 +108,14 @@ function closeDlg(){dlg.close();dlg.innerHTML=''}
 function modal(title,html){dlg.innerHTML='<div><div class="between dialoghead"><h2>'+title+'</h2>'+ib('x','닫기','closeDlg()','plain')+'</div>'+html+'</div>';if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 dlg.addEventListener('click',e=>{if(e.target===dlg)closeDlg()})
 function render(){sync();let scroll=$('#list')?.scrollTop||0
-app.innerHTML='<header class="top"><div class="frame flex"><div class="brand"><svg viewBox="0 0 42 42"><g transform="rotate(43 21 21)"><rect x="17" y="24" width="8" height="18" rx="3" fill="#152960"/><ellipse cx="21" cy="16" rx="14" ry="16" fill="#245ce9"/><path d="M9 24h24" stroke="white" stroke-width="2.5"/></g><circle cx="35" cy="32" r="5" fill="#ff6542"/></svg>장유탁구장</div><nav>'+['리그 준비','예선 경기','본선 대진','회원 관리'].map((label,i)=>btn(I(['home','game','cup','user'][i])+label,'go('+i+')',page===i?'active':'')).join('')+'</nav><div class="actions flex"><span class="save flex">'+I('cloud')+(saved?'자동 저장':'저장 불가')+'</span>'+btn(I('add')+'새 리그','newLeague()')+ib('more','백업 및 인쇄','menu()','plain')+'</div></div></header><main class="frame">'+(!saved?'<p class="note warn">기기 저장이 차단됐습니다. 닫기 전에 더보기에서 백업하세요.</p>':'')+([setup,prelim,finals,members,viewPlan][page]())+'</main>'
+app.innerHTML='<header class="top"><div class="frame flex"><div class="brand"><svg viewBox="0 0 42 42"><g transform="rotate(43 21 21)"><rect x="17" y="24" width="8" height="18" rx="3" fill="#152960"/><ellipse cx="21" cy="16" rx="14" ry="16" fill="#245ce9"/><path d="M9 24h24" stroke="white" stroke-width="2.5"/></g><circle cx="35" cy="32" r="5" fill="#ff6542"/></svg>장유탁구장</div><nav>'+['리그 준비','예선 경기','본선 대진','회원 관리'].map((label,i)=>btn(I(['home','game','cup','user'][i])+label,'go('+i+')',page===i?'active':'')).join('')+'</nav><div class="actions flex"><span class="save flex">'+I('cloud')+(saved?'자동 저장':'저장 불가')+'</span>'+btn(I('add')+'새 리그','newLeague()')+btn('저장·백업','menu()','soft')+'</div></div></header><main class="frame">'+(!saved?'<p class="note warn">기기 저장이 차단됐습니다. 닫기 전에 더보기에서 백업하세요.</p>':'')+([setup,prelim,finals,members,viewPlan][page]())+'</main>'
 if($('#list')){listRender();$('#list').scrollTop=scroll}if(page===2&&L.ko||page===4&&document.querySelector('#treeCanvas'))fitTree()}
 function commit(msg){save();closeDlg();render();if(msg)toast(msg)}
 function go(p){page=p;filter=filterG='';closeDlg();render();window.scrollTo(0,0)}
 function clearResults(){L.scores={};L.ko=null;L.lot={};L.manual={};cur=0}
 function editOk(){if(playing()&&!confirm('배정을 변경하면 이 종목의 예선과 본선 결과가 초기화됩니다. 계속할까요?'))return false;clearResults();return true}
 function mode(m){if(m===state.mode)return;state.mode=m;sync();if(!L.att.length&&!L.entries.length)L.att=state.leagues[1-m].att.slice();cur=0;filter=filterG='';commit()}
-function newLeague(){if(!confirm('회원 명단만 유지하고 개인전과 단체전의 배정 및 경기 결과를 모두 비울까요? 기존 기록은 더보기에서 먼저 백업할 수 있습니다.'))return;state.leagues=[blank(),blank()];state.date=wed();cur=0;save();go(0)}
+function newLeague(){if(!confirm('회원 명단만 유지하고 개인전과 단체전의 배정 및 경기 결과를 모두 비울까요? 기존 기록은 저장·백업에서 먼저 백업할 수 있습니다.'))return;state.leagues=[blank(),blank()];state.date=wed();cur=0;save();go(0)}
 function setN(n){if(L.entries.some(e=>e.t>n)){if(!confirm('줄어드는 탁의 배정이 풀립니다. 참석 명단을 유지하고 탁 수를 줄일까요?')||!editOk())return render();L.entries=L.entries.filter(e=>e.t<=n)}if(L.byes.some(s=>+s.split('-')[0]>n))L.byes=[];L.n=n;commit()}
 function setK(k){if(L.ko&&!confirm('본선 대진과 본선 결과를 지우고 진출 수를 바꿀까요?'))return render();L.ko=null;L.k=k;L.byes=[];commit()}
 function koSelect(){return '<select aria-label="본선 진출 수" onchange="setK(+this.value)">'+nums(2,Math.max(32,L.k,L.entries.length)).map(n=>opt(n,n===2?'결승 (2'+unit+')':n+'강',L.k)).join('')+'</select>'}
@@ -186,12 +189,68 @@ function members(){return '<div class="stack"><div class="between"><h2>회원 �
 function memberForm(id){let m=person(id)||{name:'',g:'미분류',r:''};modal(id?'회원 수정':'회원 추가','<div class="stack"><label class="field">이름<input id="mn" placeholder="이름 입력" maxlength="15" value="'+esc(m.name)+'"></label><label class="field">김해부수<select id="mg">'+levels.map(g=>opt(g,g,m.g)).join('')+'</select></label><label class="field">경남부수 (선택)<input id="mr" maxlength="20" placeholder="예) 남자 5부" value="'+esc(m.r)+'"></label><p class="danger" id="hint"></p><div class="between">'+(id?btn('회원 삭제',"delMember('"+id+"')",'danger'):'')+btn('저장',"saveMember('"+(id||'')+"')",'primary grow')+'</div></div>')}
 function saveMember(id){let name=$('#mn').value.trim(),g=$('#mg').value,r=$('#mr').value.trim();if(!name||state.members.some(m=>m.name===name&&m.id!==id))return $('#hint').textContent='이름을 입력하세요. 동명이인은 구분할 문자를 붙여 주세요.'
 if(id)Object.assign(person(id),{name,g,r});else{let i=uid();state.members.push({name,g,r,id:i});if(page===0)L.att.push(i)}filter=filterG='';commit(id?'수정했습니다.':page===0?'회원과 참석자에 추가했습니다.':'회원을 추가했습니다.')}
-function delMember(id){let impacted=state.leagues.filter(l=>l.entries.some(e=>e.ids.includes(id)))
-if(!confirm(person(id).name+' 회원을 삭제할까요?'+(impacted.length?' 이 회원이 배정된 종목의 해당 선수 또는 팀이 빠지고 그 종목의 모든 경기 결과가 지워집니다.':'')))return
-for(let l of state.leagues){l.att=l.att.filter(i=>i!==id);if(impacted.includes(l)){l.entries=l.entries.filter(e=>!e.ids.includes(id));l.scores={};l.ko=null;l.lot={};l.manual={}}}
-state.members=state.members.filter(m=>m.id!==id);commit()}
-function menu(){modal('리그 데이터','<div class="stack"><p>이 브라우저에 자동 저장합니다. 다른 기기에서 이어서 진행하려면 백업 파일을 옮겨 불러오세요.</p>'+btn('전체 백업 저장','backup()','primary')+btn('백업 불러오기',"document.getElementById('file').click()")+'<input type="file" accept=".json" id="file" hidden onchange="restore(this)">'+btn(I('print')+'현재 화면 인쇄','closeDlg();window.print()')+'</div>')}
-function backup(){let a=document.createElement('a');a.download='수요리그_'+state.date+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({type:key,state})],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);closeDlg()}
+function deletionPlan(id){
+ const next=JSON.parse(JSON.stringify(state)),changes=[]
+ next.members=next.members.filter(m=>m.id!==id)
+ next.leagues.forEach((l,mode)=>{
+   const label=mode?'단체전':'개인전',e=l.entries.find(e=>e.ids.includes(id))
+   if(l.att.includes(id)&&!e)changes.push(label+' 참석자에서 제외됩니다.')
+   l.att=l.att.filter(x=>x!==id)
+   if(!e)return
+   if(mode&&e.ids.length===4){
+     e.ids=e.ids.filter(x=>x!==id)
+     changes.push(e.t+'탁 '+e.name+'은 3명으로 유지되며 경기 기록도 남습니다.')
+     return
+   }
+   changes.push(mode?e.t+'탁 '+e.name+'은 2명만 남아 해체됩니다. 두 명은 미배정으로 돌아갑니다.':'개인전 '+e.t+'탁 배정에서 제외됩니다.')
+   l.entries=l.entries.filter(x=>x.id!==e.id)
+   const old=l.scores
+   l.scores={}
+   for(const t of new Set(l.entries.map(x=>x.t))){
+     for(const m of pairings(l.entries.filter(x=>x.t===t).map(x=>x.id))){
+       const rev=old['p_'+m.b+'_'+m.a]
+       if(old[m.key])l.scores[m.key]=old[m.key]
+       else if(rev)l.scores[m.key]=rev.map(([a,b])=>[b,a])
+     }
+   }
+   const lost=Object.keys(old).length-Object.keys(l.scores).length
+   if(lost)changes.push(label+' 예선에서 해당 '+(mode?'팀':'선수')+'의 경기 기록 '+lost+'건이 삭제됩니다.')
+   for(const field of [l.manual,l.lot]){
+     if(field[e.t]?.includes(e.id)){
+       field[e.t]=field[e.t].filter(x=>x!==e.id)
+       if(!field[e.t].length)delete field[e.t]
+       if(field===l.manual)changes.push(label+' '+e.t+'탁에서 직접 입력한 순위가 한 칸씩 당겨집니다.')
+     }
+   }
+   if(l.ko?.seeds.includes(e.id)){
+     l.ko=null
+     changes.push(label+' 본선 진출자가 빠져 해당 종목의 본선 대진과 결과가 초기화됩니다.')
+   }
+ })
+ return {next,changes}
+}
+function delMember(id){
+ const m=person(id)
+ if(!m)return
+ const draft=['#mn','#mg','#mr'].map(s=>$(s).value)
+ const {changes}=deletionPlan(id)
+ modal('회원 삭제 확인','<div class="stack"><div class="flex"><strong>'+esc(m.name)+'</strong>'+grade(m.g)+'</div><p>회원 명단에서 삭제할까요? 삭제 후에는 되돌릴 수 없습니다.</p>'+changes.map(x=>'<p class="danger">'+esc(x)+'</p>').join('')+'<div class="flex"><button class="grow" id="cancelDelete">취소</button><button class="grow removeConfirm" id="removeMember">삭제하기</button></div></div>')
+ $('#cancelDelete').onclick=()=>{
+   memberForm(id)
+   ;['#mn','#mg','#mr'].forEach((s,i)=>$(s).value=draft[i])
+ }
+ $('#cancelDelete').focus()
+ $('#removeMember').onclick=()=>{
+   if(!person(id))return
+   const {next}=deletionPlan(id)
+   if(!valid(next))return toast('기록을 확인해 주세요. 회원은 삭제되지 않았습니다.')
+   state=next;sync();filter=filterG=''
+   commit(m.name+' 회원을 명단에서 삭제했습니다.')
+   
+ }
+}
+function menu(){modal('저장·백업 및 인쇄','<div class="stack"><p>회원 명단과 경기 기록은 이 브라우저에만 자동 저장됩니다. 전체 백업 저장을 누르면 파일로 보관할 수 있습니다.</p><p>운영진 공동 기록으로 옮기려면 백업 파일을 저장한 뒤 운영진용 사이트의 저장·백업에서 불러오세요. 기존 공동 기록은 교체됩니다.</p>'+btn('전체 백업 저장','backup()','primary')+btn('백업 불러오기',"document.getElementById('file').click()")+'<input type="file" accept=".json" id="file" hidden onchange="restore(this)">'+btn(I('print')+'현재 화면 인쇄','closeDlg();window.print()')+'</div>')}
+function backup(){let a=document.createElement('a');a.download='수요리그_'+state.date+'_'+new Date().toLocaleTimeString('en-GB',{hour12:false}).replace(/:/g,'')+'.json' ;a.href=URL.createObjectURL(new Blob([JSON.stringify({type:key,state})],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);closeDlg()}
 function valid(s){const id=x=>typeof x==='string'&&/^[a-z0-9]{1,32}$/.test(x),unique=a=>new Set(a).size===a.length
 if(!Array.isArray(s.members)||!Array.isArray(s.leagues)||![0,1].includes(s.mode)||!/^\d{4}-\d\d-\d\d$/.test(s.date)||s.leagues.length!==2||!unique(s.members.map(m=>m.id))||!s.members.every(m=>id(m.id)&&typeof m.name==='string'&&levels.includes(m.g)&&typeof m.r==='string'))return false
 return s.leagues.every((l,i)=>{let ids=l.entries.map(e=>e.id)
@@ -202,11 +261,25 @@ if(!scoresOk(l.scores)||!sane(l.lot)||!Object.values(l.lot).every(a=>Array.isArr
 if(l.manual!==undefined&&(!sane(l.manual)||!Object.entries(l.manual).every(([t,order])=>Array.isArray(order)&&order.length&&unique(order)&&order.every(x=>l.entries.some(e=>e.id===x&&String(e.t)===t)))))return false
 if(l.byes!==undefined&&(!Array.isArray(l.byes)||!unique(l.byes)||!l.byes.every(s=>typeof s==='string'&&/^[1-9][0-9]*-[1-9][0-9]*$/.test(s))))return false
 return Number.isInteger(l.n)&&l.n>=1&&l.n<=16&&Number.isInteger(l.k)&&l.k>=2&&l.k<=Math.max(32,s.members.length+256)&&[2,3].includes(l.win)&&unique(l.att)&&l.att.every(a=>s.members.some(m=>m.id===a))&&unique(ids)&&unique(l.entries.flatMap(e=>e.ids))&&l.entries.every(e=>id(e.id)&&Number.isInteger(e.t)&&e.t>0&&e.t<=l.n&&(i?[3,4].includes(e.ids.length):e.ids.length===1)&&e.ids.every(a=>l.att.includes(a)))&&l.lot&&l.scores&&(!l.ko||l.ko.seeds.length===l.k&&unique(l.ko.seeds)&&l.ko.seeds.every(x=>ids.includes(x))&&l.ko.scores)})}
-async function restore(el){try{let b=JSON.parse(await el.files[0].text());if(b.type!==key||!valid(b.state))throw Error();if(!confirm('현재 명단과 모든 기록을 백업 내용으로 교체할까요?'))return;state=b.state;cur=0;save();go(0);toast('백업을 불러왔습니다.')}catch{$('#file').value='';alert('수요리그 백업 파일을 확인하세요.')}}
+async function restore(el){
+ const file=el.files[0]
+ if(!file)return
+ try{
+   const b=JSON.parse(await file.text())
+   if(b.type!==key||!valid(b.state))throw Error()
+   if(!dlg.open||$('#file')!==el)return
+   modal('백업 불러오기','<div class="stack"><strong>'+esc(b.state.date)+' · 회원 '+b.state.members.length+'명</strong><p>현재 브라우저의 회원 명단과 개인전·단체전 기록 전체를 이 파일로 교체합니다. 기존 기록과 합쳐지지 않습니다.</p><div class="flex">'+btn('취소','menu()','grow')+'<button class="grow primary" id="applyBackup">교체하기</button></div></div>')
+   $('#applyBackup').onclick=()=>{
+     state=b.state;sync();cur=0;save();go(0);toast('백업을 불러왔습니다.');
+   }
+ }catch{el.value='';toast('수요리그 백업 파일을 확인하세요.')}
+}
+
 
 
 function start(){if(!L.entries.length)return toast('선수 또는 팀을 먼저 배정하세요.');let spare=L.att.length-L.entries.flatMap(e=>e.ids).length;if(spare&&!confirm('미배정 '+spare+'명을 제외하고 예선을 진행할까요?'))return;cur=tables()[0];go(1)}
-function matches(t){let a=table(t).map(e=>e.id),out=[];if(a.length%2)a.push(null)
+function matches(t){return pairings(table(t).map(e=>e.id))}
+function pairings(a){let out=[];if(a.length%2)a.push(null)
 for(let r=1;r<a.length;r++){for(let j=0;j<a.length/2;j++){let x=a[j],y=a[a.length-j-1];if(x&&y)out.push({a:x,b:y,r,key:'p_'+x+'_'+y})}a.splice(1,0,a.pop())}return out}
 function result(score,full=false){let a=0,b=0,f=0,g=0;for(let pair of score||[]){if(!pair)break;let [x,y]=pair;a+=+(x>y);b+=+(y>x);f+=x;g+=y;if(!full&&(a===3||b===3))break}
 let done=team?(full?a+b===5:a===3||b===3):a+b===1
