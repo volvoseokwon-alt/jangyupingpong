@@ -239,23 +239,49 @@ function signIn(message=''){
  if(setupCode){
   const form=$('#signIn')
   form.querySelector('h1').textContent='공용 비밀번호 만들기'
-  form.querySelector('p').textContent='처음 한 번만 설정하면 됩니다. 10자 이상으로 정하고, 리그를 함께 운영할 분에게만 알려 주세요.'
+  form.querySelector('p').textContent='함께 운영할 분에게만 알려 주세요. 같은 숫자가 반복되거나 연속된 번호는 피하세요.'
   $('#password').autocomplete='new-password'
   form.querySelector('button').insertAdjacentHTML('beforebegin','<label class="field">비밀번호 확인<input type="password" id="again" autocomplete="new-password" required maxlength="256" style="height:48px"></label>')
   form.querySelector('button').textContent='비밀번호 설정하고 시작'
  }
+ const form=$('#signIn')
+ const field=$('#password')
+ const mode=document.createElement('button')
+ mode.type='button'
+ mode.className='plain'
+ mode.style.color='var(--blue)'
+ form.querySelector('button').after(mode)
+ let numeric=true
+ function showMode(){
+  for(const input of form.querySelectorAll('input')){
+   input.value=''
+   input.inputMode=numeric?'numeric':'text'
+   input.maxLength=numeric?4:256
+   input.placeholder=numeric?'숫자 4자리':'10자 이상'
+  }
+  field.parentElement.firstChild.textContent=numeric?'공용 비밀번호 · 숫자 4자리':'공용 비밀번호 · 10자 이상'
+  mode.textContent=numeric?'긴 비밀번호 사용':'숫자 4자리 사용'
+ }
+ mode.onclick=()=>{
+  numeric=!numeric
+  showMode()
+  $('#loginError').textContent=''
+  field.focus()
+ }
+ showMode()
  $('#signIn').onsubmit=async e=>{
   e.preventDefault()
   const submit=e.target.querySelector('button')
   const pw=$('#password').value
-  if(setupCode&&pw.trim().length<10){$('#loginError').textContent='비밀번호는 10자 이상으로 정해 주세요.';return}
+  if(numeric&&!/^[0-9]{4}$/.test(pw)){$('#loginError').textContent='숫자 4자리를 입력하세요.';return}
+  if(!numeric&&setupCode&&pw.trim().length<10){$('#loginError').textContent='비밀번호는 10자 이상으로 정해 주세요.';return}
   if(setupCode&&pw!==$('#again').value){$('#loginError').textContent='비밀번호가 일치하지 않습니다.';return}
-  submit.disabled=true
+  mode.disabled=submit.disabled=true
   try{await session({password:pw,setup:setupCode});setupCode='';$('#password').value='';await bootLeague()}
   catch(err){
    if(err.message==='409'||err.message==='403'){setupCode='';return signIn(err.message==='409'?'이미 설정했습니다. 공용 비밀번호로 로그인하세요.':'설정 링크를 확인하세요.')}
-   $('#loginError').textContent=err.message==='428'?'운영자가 아직 비밀번호를 설정하지 않았습니다.':err.message==='401'?'비밀번호를 확인하세요.':err.message==='429'?'잠시 후 다시 시도하세요.':err.message==='503'?'Netlify에서 공용 비밀번호를 먼저 설정해 주세요.':'연결을 확인한 후 다시 시도하세요.'
-   submit.disabled=false
+   $('#loginError').textContent=err.message==='428'?'운영자가 아직 비밀번호를 설정하지 않았습니다.':err.message==='401'?'비밀번호를 확인하세요.':err.message==='429'?'시도 횟수가 많습니다. 5분 후 다시 시도하세요.':err.message==='503'?'Netlify에서 공용 비밀번호를 먼저 설정해 주세요.':'연결을 확인한 후 다시 시도하세요.'
+   mode.disabled=submit.disabled=false
   }
  }
 }
