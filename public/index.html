@@ -229,18 +229,32 @@ async function session(data){
  const r=await fetch('/api/session',{method:'POST',headers:{'Content-Type':'application/json','X-League-Write':'1'},body:JSON.stringify(data),cache:'no-store',signal:AbortSignal.timeout(12000)})
  if(!r.ok)throw Error(String(r.status))
 }
+let setupCode=new URLSearchParams(location.hash.slice(1)).get('setup')||''
+if(setupCode)history.replaceState(null,'',location.pathname)
 function signIn(message=''){
  readyCloud=false
  closeDlg()
  $('#syncLine').innerHTML=''
  app.innerHTML='<main class="frame" style="max-width:440px;padding:10vh 0"><form class="panel stack" id="signIn" style="padding:26px;gap:20px"><div class="flex">'+tableIcon+'<strong style="color:var(--blue)">장유탁구장</strong></div><h1 style="margin:0;font-size:26px">수요리그 공동 기록</h1><p>공용 비밀번호를 입력하면 경기 기록을 보고 수정할 수 있습니다.</p><label class="field">공용 비밀번호<input type="password" id="password" autocomplete="current-password" required maxlength="256" style="height:48px"></label><button class="primary" style="height:48px">리그 열기</button><p class="danger" id="loginError" role="alert">'+esc(message)+'</p></form></main>'
+ if(setupCode){
+  const form=$('#signIn')
+  form.querySelector('h1').textContent='공용 비밀번호 만들기'
+  form.querySelector('p').textContent='처음 한 번만 설정하면 됩니다. 10자 이상으로 정하고, 리그를 함께 운영할 분에게만 알려 주세요.'
+  $('#password').autocomplete='new-password'
+  form.querySelector('button').insertAdjacentHTML('beforebegin','<label class="field">비밀번호 확인<input type="password" id="again" autocomplete="new-password" required maxlength="256" style="height:48px"></label>')
+  form.querySelector('button').textContent='비밀번호 설정하고 시작'
+ }
  $('#signIn').onsubmit=async e=>{
   e.preventDefault()
   const submit=e.target.querySelector('button')
+  const pw=$('#password').value
+  if(setupCode&&pw.trim().length<10){$('#loginError').textContent='비밀번호는 10자 이상으로 정해 주세요.';return}
+  if(setupCode&&pw!==$('#again').value){$('#loginError').textContent='비밀번호가 일치하지 않습니다.';return}
   submit.disabled=true
-  try{await session({password:$('#password').value});$('#password').value='';await bootLeague()}
+  try{await session({password:pw,setup:setupCode});setupCode='';$('#password').value='';await bootLeague()}
   catch(err){
-   $('#loginError').textContent=err.message==='401'?'비밀번호를 확인하세요.':err.message==='429'?'잠시 후 다시 시도하세요.':err.message==='503'?'Netlify에서 공용 비밀번호를 먼저 설정해 주세요.':'연결을 확인한 후 다시 시도하세요.'
+   if(err.message==='409'||err.message==='403'){setupCode='';return signIn(err.message==='409'?'이미 설정했습니다. 공용 비밀번호로 로그인하세요.':'설정 링크를 확인하세요.')}
+   $('#loginError').textContent=err.message==='428'?'운영자가 아직 비밀번호를 설정하지 않았습니다.':err.message==='401'?'비밀번호를 확인하세요.':err.message==='429'?'잠시 후 다시 시도하세요.':err.message==='503'?'Netlify에서 공용 비밀번호를 먼저 설정해 주세요.':'연결을 확인한 후 다시 시도하세요.'
    submit.disabled=false
   }
  }
