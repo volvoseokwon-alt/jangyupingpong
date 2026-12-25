@@ -43,7 +43,11 @@ body:has(.treeFrame) main.frame{max-width:1660px;width:96%}
 .right .slotNo{border:0;border-left:1px solid #d6dfed}
 .advanced .slotNo{background:#d6e5ff;color:#1d4cbd}
 .slotBody{min-width:0;flex:1;display:grid;place-items:center;padding:0 3px;overflow-wrap:anywhere;white-space:normal;line-height:1.2}
-.treeSlot .grade{font-size:13px;padding:1px 5px}.treeSlot .bracketPlayer{gap:5px}
+.treeFrame .bracketPlayer{gap:6px;font-size:24px;line-height:1.16;font-weight:750;letter-spacing:-.035em}
+.treeFrame .bracketPlayer .grade{font-size:15px;padding:1px 5px;line-height:1.45}
+.treeFrame .playerName{min-width:0;overflow-wrap:anywhere;word-break:break-all;white-space:normal}
+.treeFrame .champ .bracketPlayer{font-size:26px}
+.treeFrame .thirdPlace>div{max-width:100%;overflow-wrap:anywhere}
 .tick{position:absolute;top:1px;right:1px;display:grid;background:#215bd4;border-radius:50%;height:13px;width:13px;place-items:center;color:white}
 .right .tick{right:auto;left:1px}
 .tick .ico{height:10px;width:10px;stroke-width:3}
@@ -51,9 +55,14 @@ body:has(.treeFrame) main.frame{max-width:1660px;width:96%}
 .medal>strong{display:flex;align-items:center;justify-content:center;gap:6px;height:31px;background:#c52d48;color:#fff;font-size:16px;letter-spacing:.12em}
 .medal>div{flex:1;display:grid;place-content:center;min-width:0;font-weight:700;font-size:17px;line-height:1.2;padding:3px;overflow-wrap:anywhere}
 .runner{border-color:#d4949e}.runner>strong{background:#f9e1e5;color:#8d2840}
-.teamTree .lineup{gap:4px;font-size:13px;width:100%;line-height:1.35;letter-spacing:-.035em}
-.teamTree .lineup>span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
-.teamTree .slotBody{grid-template-columns:100%;font-size:15px}
+.teamTree .lineup{gap:5px 6px;font-size:20px;font-weight:700;width:100%;line-height:1.2;letter-spacing:-.035em;color:inherit}
+.teamTree .lineup>span{display:flex;align-items:center;justify-content:center;gap:4px;min-width:0}
+.teamTree .lineup b{font-size:15px;font-weight:600;color:#52647d;flex:none}
+.teamTree .slotBody{grid-template-columns:100%;font-size:15px;align-content:center}
+.teamTree .thirdPlace>div{min-width:min(100%,220px);flex:0 1 auto}
+.teamTree .thirdPlace .lineup{column-gap:12px}
+.teamTree .medal>div,.teamTree .slotBody{overflow-wrap:anywhere}
+@media print{.treeFrame .thirdPlace .bracketPlayer,.teamTree .thirdPlace .lineup{font-size:17px}.teamTree .thirdPlace .lineup b{font-size:13px}}
 .teamTree .medal>div{display:flex;flex-direction:column;justify-content:center}
 .thirdPlace{padding:12px 14px;gap:18px;border-top:1px solid #dae3ef;display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
 .thirdPlace strong{color:#96512a}.thirdPlace>div{text-align:center;font-weight:600}
@@ -667,8 +676,8 @@ return out}
 function makeKO(){let o=overview();if(o.tied||!o.ready||o.seeds.length!==L.k)return;let plan=seedPlan(o);if(!plan)return byeOpen();L.ko={seeds:plan,scores:{}};commit('본선 대진을 확정했습니다.')}
 function undoKO(){if(!confirm('본선 대진과 결과만 초기화할까요?'))return;L.ko=null;commit()}
 function bracketPlayer(e){
-  if(!team)return '<span class="bracketPlayer">'+title(e)+' '+grade(person(e.ids[0]).g)+'</span>'
-  return title(e)+'<span class="lineup">'+e.ids.map(id=>'<span>'+name(id)+' <b>'+esc(person(id).g)+'</b></span>').join('')+'</span>'
+  if(!team)return '<span class="bracketPlayer"><span class="playerName">'+title(e)+'</span>'+grade(person(e.ids[0]).g)+'</span>'
+  return title(e)+'<span class="lineup">'+e.ids.map(id=>'<span><span class="playerName">'+name(id)+'</span><b>'+esc(person(id).g)+'</b></span>').join('')+'</span>'
 }
 function finals(){if(!L.entries.length)return '<div class="stack">'+planButton()+empty()+'</div>'
 let html='<div class="stack">'+subhead('본선 대진'),{ts,rows,ms,count,ready,tied,seeds}=overview(),size=2**Math.ceil(Math.log2(L.k))
@@ -708,23 +717,34 @@ function fitTree(){
   const box=$('#treeView'),canvas=$('#treeCanvas'),surface=$('#treeSurface')
   if(!box||!canvas||!surface)return
   const w=+canvas.dataset.w,h=+canvas.dataset.h
-  const scale=Math.min(1.06,Math.max(fullTree?0:0.88,box.clientWidth/w))
+  const minimum=page===4 ? 0.88:1
+  const scale=Math.min(1.06,Math.max(fullTree?0:minimum,box.clientWidth/w))
   surface.style.width=(scale*w)+'px'
   surface.style.height=(scale*h)+'px'
   canvas.style.transform='scale('+scale+')'
   $('#treeFit').textContent=fullTree?'원래 크기':'한눈에 보기'
-  $('#treeFit').hidden=box.clientWidth>=w*.88
+  $('#treeFit').hidden=box.clientWidth>=w*minimum
 }
 function switchTree(){fullTree=!fullTree;fitTree();$('#treeView').scrollTo(0,0)}
 if(typeof window.addEventListener==='function')window.addEventListener('resize',fitTree)
 function treeView(rounds,preview=false){
   const team=!!state.mode&&!preview
   const depth=rounds.length,half=rounds[0].length,final=rounds.at(-1)[0]
-  const outer=team?226:148,inner=team?207:119,cardH=team?90:42
-  const gap=team?32:26,centerGap=44,pad=18
+  // Size the name cells from the finalists only. Preview cells contain group labels.
+  const entrants=preview?[]:rounds[0].flatMap(m=>[m.a,m.b]).filter(Boolean).map(entry).filter(Boolean)
+  const players=entrants.flatMap(e=>e.ids.map(person))
+  const longest=Math.max(3,...players.map(p=>Array.from(p.name).length))
+  const extraGrade=players.some(p=>p.g==='미분류')?16:players.some(p=>p.g.length>2)?10:0
+  const cellChars=Math.min(longest,5),lines=Math.ceil(longest/cellChars)
+  const extraWidth=(cellChars-3)*(team?20:24)+extraGrade
+  const extraHeight=team?(lines-1)*48+(entrants.some(e=>e.name.length>11)?20:0):(lines-1)*31
+  const inner=preview?119:team?216+2*extraWidth:142+extraWidth
+  const outer=preview?148:inner+26,cardH=preview?42:(team?102:54)+extraHeight
+  const gap=preview?26:22,centerGap=44,pad=18
   const sideW=outer+(depth-1)*(inner+gap),W=(sideW+pad)*2+centerGap
-  const step=Math.max(team?108:62,(team?530:410)/half),top=49,H=half*step+top+17,mid=top+half*step/2
-  const finalY=team?156:103,medW=team?234:175,medH=team?128:79
+  const finalY=(team?156:103)+extraHeight,medW=preview?175:inner+34,medH=preview?79:(team?140:91)+extraHeight
+  const step=Math.max(cardH+(preview?20:16),Math.max(team?530:410,2*finalY+medH+32)/half)
+  const top=49,H=half*step+top+17,mid=top+half*step/2
   const printScale=Math.min(1020/W,608/H)
   let links=[],hot=[],items=[],labels=[],number=0
   const axis=(r,i)=>top+(i+.5)*step*2**r
