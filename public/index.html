@@ -88,6 +88,21 @@ body:has(.treeFrame) main.frame{max-width:1660px;width:96%}
 @media(max-width:1000px){.hero .formats button{padding:0 9px}.hero .settings{gap:10px}}
 @media(max-width:820px){.hero .settings{flex-wrap:wrap}.hero .settings .field:first-child{flex:1 0 100%;min-width:0}.hero .formats button{padding:0 3px;height:38px}}
 @media(max-width:365px){.hero .formats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.divisionList{display:flex;align-items:flex-start;gap:9px;overflow:auto;max-height:70vh;max-height:70dvh;padding:2px 0 10px;scroll-snap-type:x proximity}
+.division{flex:1 0 116px;min-width:0;border-radius:12px;border:1px solid var(--line);scroll-snap-align:start}
+.divisionList[data-single=true] .division{max-width:380px}
+.division h3{display:flex;align-items:center;justify-content:space-between;gap:2px;padding:10px 8px;background:#f6f8fc;border-bottom:1px solid var(--line);border-radius:11px 11px 0 0;position:sticky;top:0;z-index:1;margin:0;font-size:14px;font-variant-numeric:tabular-nums}
+.division h3 .grade{font-size:14px;padding:3px 6px}
+.division button{border:none;border-radius:0;width:100%;height:auto;min-height:58px;justify-content:space-between;text-align:left;gap:3px;padding:8px 10px;line-height:1.4;white-space:normal;overflow-wrap:anywhere;font-size:16px}
+.division button+button{border-top:1px solid #edf0f5}
+.division button:last-child{border-radius:0 0 11px 11px}
+.division button:is(:hover,:focus-visible){background:#eef3ff;color:var(--blue)}
+.division small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:2px}
+.division .ico{width:14px;height:14px;color:#8391a9}
+.swipeNote{display:none}
+@media(max-width:1240px){.swipeNote{display:block}.division{flex-basis:130px}}
+@media print{.divisionList{overflow:visible;max-height:none;flex-wrap:wrap}.division h3{position:static}.division .ico,.swipeNote{display:none}}
 </style></head><body>
 <div id="syncLine" role="status" aria-live="polite"></div><div id="app"></div><dialog id="dlg"></dialog><div class="notice" role="status" hidden id="toast"></div>
 <script>
@@ -395,9 +410,9 @@ function toast(msg){let el=$('#toast');el.hidden=false;el.textContent=msg;clearT
 function closeDlg(){dlg.close();dlg.innerHTML=''}
 function modal(title,html){dlg.innerHTML='<div><div class="between dialoghead"><h2>'+title+'</h2>'+ib('x','닫기','closeDlg()','plain')+'</div>'+html+'</div>';if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 dlg.addEventListener('click',e=>{if(e.target===dlg)closeDlg()})
-function render(){sync();let scroll=$('#list')?.scrollTop||0
+function render(){sync();let scroll=$('#list')?.scrollTop||0,left=$('#list')?.scrollLeft||0
 app.innerHTML='<header class="top"><div class="frame flex"><nav>'+['리그 준비','예선 경기','본선 대진','회원 관리'].map((label,i)=>btn(I(['home','game','cup','user'][i])+label,'go('+i+')',page===i?'active':'')).join('')+'</nav><div class="actions flex"><span class="save flex">'+I('cloud')+(saved?'자동 저장':'저장 불가')+'</span>'+btn(I('add')+'새 리그','newLeague()')+btn('저장·백업','menu()','soft')+'</div></div></header><main class="frame">'+(!saved?'<p class="note warn">임시 저장을 사용할 수 없습니다. 서버 저장 완료를 확인하고 창을 닫으세요.</p>':'')+([setup,prelim,finals,members,viewPlan][page]())+'</main>'
-if($('#list')){listRender();$('#list').scrollTop=scroll}if(page===2&&L.ko||page===4&&document.querySelector('#treeCanvas'))fitTree()}
+if($('#list')){listRender();$('#list').scrollTop=scroll;if(page===3)$('#list').scrollLeft=left}if(page===2&&L.ko||page===4&&document.querySelector('#treeCanvas'))fitTree()}
 function commit(msg){save();closeDlg();render();if(msg)toast(msg)}
 function go(p){page=p;filter=filterG='';closeDlg();render();window.scrollTo(0,0)}
 function clearResults(){L.scores={};L.ko=null;L.lot={};L.manual={};cur=0}
@@ -419,10 +434,26 @@ function courtTeam(t,e){
  return '<div class="teamBlock flex"><p class="grow">'+detail(e)+'</p><div class="flex noprint">'+ib('edit','팀 수정',edit,'plain blue')+ib('x','팀 배정 해제',remove,'plain')+'</div></div>'
 }
 function court(t){let q=table(t);return '<section class="court"><div class="between"><h3 class="flex">'+tableIcon+groupLabel(t)+'</h3>'+(team?'':'<small>'+q.length+unit+'</small>')+'</div>'+(team?q.map(e=>courtTeam(t,e)).join(''):q.length?'<div class="chips">'+q.map(e=>btn(title(e)+' '+detail(e).replace('부','')+I('x'),"drop('"+e.id+"')",'chip','title="조에서 제외"')).join('')+'</div>':'')+btn(I('add')+(team?'팀 추가':'선수 선택'),'picker('+t+')','plus')+'</section>'}
-function searchBox(){return '<div class="tools flex"><div class="search">'+I('search')+'<input type="search" aria-label="이름 검색" placeholder="이름 검색" value="'+esc(filter)+'" oninput="filter=this.value;listRender()"></div><select aria-label="부수 필터" onchange="filterG=this.value;listRender()">'+opt('','전체 부수',filterG)+levels.filter(g=>state.members.some(m=>m.g===g)).map(g=>opt(g,g,filterG)).join('')+'</select></div>'}
+function searchBox(){return '<div class="tools flex"><div class="search">'+I('search')+'<input type="search" aria-label="이름 검색" placeholder="이름 검색" value="'+esc(filter)+'" oninput="filter=this.value;listRender()"></div><select aria-label="부수 필터" onchange="filterG=this.value;listRender()">'+opt('','전체 부수',filterG)+levels.filter(g=>state.members.some(m=>m.g===g)).map(g=>opt(g,page===3?g+' ('+state.members.filter(m=>m.g===g).length+'명)':g,filterG)).join('')+'</select></div>'}
 const sorted=(q='',g='')=>state.members.filter(m=>m.name.includes(q.trim())&&(!g||m.g===g)).sort((a,b)=>(parseInt(a.g)||99)-(parseInt(b.g)||99)||a.name.localeCompare(b.name,'ko'))
 function row(m,on,act,info=''){return btn('<span class="check '+(on?'on':'')+'">'+(on?I('ok'):'')+'</span>'+esc(m.name)+grade(m.g)+'<small>'+info+'</small>',act,'member '+(on?'checked':''),'aria-pressed="'+on+'"')}
-function listRender(){let a=sorted(filter,filterG);$('#list').innerHTML=a.map(m=>page===3?btn(grade(m.g)+'<div class="grow">'+esc(m.name)+'<p>'+esc(m.r||'경남 미등록')+'</p></div>'+I('edit'),"memberForm('"+m.id+"')"):row(m,L.att.includes(m.id),"toggle('"+m.id+"')",used(m.id)?groupLabel(used(m.id).t):'')).join('')||'<p class="empty">해당 회원이 없습니다.</p>'}
+function listRender(){
+ const a=sorted(filter,filterG),list=$('#list')
+ if(page===3){
+  const groups=levels.map(g=>{
+   const group=a.filter(m=>m.g===g)
+   if(!group.length)return ''
+   const total=state.members.filter(m=>m.g===g).length
+   const count=group.length===total?total+'명':group.length+' / '+total+'명'
+   return '<section class="division"><h3>'+grade(g)+'<span>'+count+'</span></h3>'+
+    group.map(m=>btn('<span class="grow">'+esc(m.name)+'<small>'+esc(m.r||'경남 미등록')+'</small></span>'+I('edit'),"memberForm('"+m.id+"')")).join('')+'</section>'
+  }).filter(Boolean)
+  list.dataset.single=String(groups.length===1)
+  list.innerHTML=groups.join('')||'<p class="empty">해당 회원이 없습니다.</p>'
+  list.scrollLeft=list.scrollTop=0
+  return
+ }
+ list.innerHTML=a.map(m=>row(m,L.att.includes(m.id),"toggle('"+m.id+"')",used(m.id)?groupLabel(used(m.id).t):'')).join('')||'<p class="empty">해당 회원이 없습니다.</p>'}
 function toggle(id){if(used(id))return toast('먼저 해당 조의 배정을 해제하세요.');if(L.att.includes(id))L.att=L.att.filter(x=>x!==id);else L.att.push(id);commit()}
 function attendance(add){let ids=sorted(filter,filterG).map(m=>m.id);L.att=add?[...new Set(L.att.concat(ids))]:L.att.filter(id=>!ids.includes(id)||used(id));commit(!add&&L.entries.length?'배정된 선수는 선택을 유지합니다.':'')}
 function drop(id){if(team&&!confirm('팀을 해체하고 팀원 모두를 미배정으로 돌릴까요?'))return;if(!editOk())return;L.entries=L.entries.filter(e=>e.id!==id);commit()}
@@ -476,7 +507,7 @@ function snake(i,n){return Math.floor(i/n)%2?n-1-i%n:i%n}
 function autoFill(){let n=+$('#howmany').value,balance=!$('#method').selectedIndex,a=shuffle([...L.att]),size=format.max,count=team?(+$('#teamCount')?.value||teamCounts(a.length)[0]):a.length
 a=a.slice(0,count*size);if(balance)a.sort((x,y)=>(parseInt(person(x).g)||99)-(parseInt(person(y).g)||99))
 clearResults();L.entries=nums(1,count).map(i=>({t:snake(i-1,n)+1,id:uid(),name:i+'팀',ids:[]}));a.forEach((id,i)=>L.entries[snake(i,count)].ids.push(id));commit('자동 배정했습니다.')}
-function members(){return '<div class="stack"><div class="between"><h2>회원 관리 <span class="count">'+state.members.length+'명</span></h2>'+btn(I('add')+'회원 추가','memberForm()','primary')+'</div><div class="panel"><p>김해부수 기준입니다. 회원을 누르면 이름과 부수를 수정하거나 삭제할 수 있습니다.</p>'+searchBox()+'<div class="members" id="list"></div></div></div>'}
+function members(){return '<div class="stack"><div class="between"><h2>회원 관리 <span class="count">'+state.members.length+'명</span></h2>'+btn(I('add')+'회원 추가','memberForm()','primary')+'</div><div class="panel"><p>김해부수별 명단입니다. 이름을 누르면 수정하거나 삭제할 수 있습니다.<span class="swipeNote"> 좌우로 밀어 다른 부수를 확인하세요.</span></p>'+searchBox()+'<div class="divisionList" id="list" tabindex="0" role="region" aria-label="김해부수별 회원 명단"></div></div></div>'}
 function memberForm(id){let m=person(id)||{name:'',g:'미분류',r:''};modal(id?'회원 수정':'회원 추가','<div class="stack"><label class="field">이름<input id="mn" placeholder="이름 입력" maxlength="15" value="'+esc(m.name)+'"></label><label class="field">김해부수<select id="mg">'+levels.map(g=>opt(g,g,m.g)).join('')+'</select></label><label class="field">경남부수 (선택)<input id="mr" maxlength="20" placeholder="예) 남자 5부" value="'+esc(m.r)+'"></label><p class="danger" id="hint"></p><div class="between">'+(id?btn('회원 삭제',"delMember('"+id+"')",'danger'):'')+btn('저장',"saveMember('"+(id||'')+"')",'primary grow')+'</div></div>')}
 function saveMember(id){let name=$('#mn').value.trim(),g=$('#mg').value,r=$('#mr').value.trim();if(!name||state.members.some(m=>m.name===name&&m.id!==id))return $('#hint').textContent='이름을 입력하세요. 동명이인은 구분할 문자를 붙여 주세요.'
 if(id)Object.assign(person(id),{name,g,r});else{let i=uid();state.members.push({name,g,r,id:i});if(page===0)L.att.push(i)}filter=filterG='';commit(id?'수정했습니다.':page===0?'회원과 참석자에 추가했습니다.':'회원을 추가했습니다.')}
