@@ -285,6 +285,48 @@ function signIn(message=''){
   }
  }
 }
+function changePassword(){
+ const field=(title,id,old=false)=>'<label class="field">'+title+'<input id="'+id+'" type="password" required maxlength="256" autocomplete="'+(old?'current-password':'new-password')+'"></label>'
+ modal('공용 비밀번호 변경','<form id="changeForm" class="stack"><p>변경하면 다른 기기에서는 새 비밀번호로 다시 로그인해야 합니다.</p>'+
+ field('현재 비밀번호','oldPass',true)+'<label class="field">새 비밀번호 형식<select id="passType"><option value="pin">숫자 4자리</option><option value="long">긴 비밀번호 · 10자 이상</option></select></label>'+
+ field('새 비밀번호','newPass')+field('새 비밀번호 확인','repeatPass')+
+ '<div class="danger" role="alert" id="changeError"></div><div class="flex"><button type="button" onclick="menu()">취소</button><button class="primary grow" type="submit">변경하기</button></div></form>')
+ const form=$('#changeForm'),type=$('#passType'),error=$('#changeError')
+ type.onchange=()=>{
+  const pin=type.value==='pin'
+  for(const input of [$('#newPass'),$('#repeatPass')]){
+   input.value=''
+   input.inputMode=pin?'numeric':'text'
+   input.maxLength=pin?4:256
+   input.placeholder=pin?'숫자 4자리':'10자 이상'
+  }
+  error.textContent=''
+ }
+ type.onchange()
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  const password=$('#oldPass').value,newPassword=$('#newPass').value
+  if(type.value==='pin'&&!/^[0-9]{4}$/.test(newPassword))return error.textContent='숫자 4자리를 입력하세요.'
+  if(type.value==='long'&&newPassword.trim().length<10)return error.textContent='10자 이상 입력하세요.'
+  if(newPassword!==$('#repeatPass').value)return error.textContent='새 비밀번호가 일치하지 않습니다.'
+  if(newPassword===password)return error.textContent='현재와 다른 비밀번호를 입력하세요.'
+  if(dirty||sending)return error.textContent='경기 기록을 저장한 후 다시 시도하세요.'
+  const controls=dlg.querySelectorAll('button,input,select')
+  controls.forEach(el=>el.disabled=true)
+  error.textContent=''
+  dlg.oncancel=e=>e.preventDefault()
+  try{
+   await session({password,newPassword})
+   closeDlg()
+   toast('공용 비밀번호를 변경했습니다.')
+  }catch(err){
+   error.textContent=({'400':'새 비밀번호 형식을 확인하세요.','401':'현재 비밀번호가 맞지 않습니다.','403':'로그인이 만료됐습니다. 다시 로그인하세요.','409':'다른 기기에서 먼저 변경했습니다. 다시 로그인하세요.','423':'Netlify에서 관리하는 비밀번호입니다.','429':'입력 횟수가 많습니다. 5분 후 다시 시도하세요.'})[err.message]||'변경 여부를 확인할 수 없습니다. 다시 로그인해 주세요.'
+  }finally{
+   dlg.oncancel=null
+   controls.forEach(el=>el.disabled=false)
+  }
+ }
+}
 async function lockLeague(){
  if(dirty||sending)return toast('저장 완료 후 잠글 수 있습니다.')
  try{await session({logout:true});eraseDraft();location.replace('/')}
@@ -498,7 +540,7 @@ function delMember(id){
    pushCloud()
  }
 }
-function menu(){modal('저장·백업 및 인쇄','<div class="stack"><p>회원 명단과 개인전·단체전 기록은 서버에 자동 저장됩니다. 상단에 저장 완료가 표시되면 다른 기기에서도 이어갈 수 있습니다.</p><p>전체 백업 저장을 누르면 이 기기에 별도 파일이 저장됩니다.</p>'+btn('지난 리그','archives()')+btn('전체 백업 저장','backup()','primary')+(localItem(key)?btn('이 기기의 이전 기록으로 교체','importLegacy()'):'')+btn('백업 불러오기',"document.getElementById('file').click()")+'<input type="file" accept=".json" id="file" hidden onchange="restore(this)">'+btn(I('print')+'현재 화면 인쇄','closeDlg();window.print()')+btn('잠그기 · 로그아웃','lockLeague()','danger')+'</div>')}
+function menu(){modal('저장·백업 및 인쇄','<div class="stack"><p>회원 명단과 개인전·단체전 기록은 서버에 자동 저장됩니다. 상단에 저장 완료가 표시되면 다른 기기에서도 이어갈 수 있습니다.</p><p>전체 백업 저장을 누르면 이 기기에 별도 파일이 저장됩니다.</p>'+btn('지난 리그','archives()')+btn('전체 백업 저장','backup()','primary')+(localItem(key)?btn('이 기기의 이전 기록으로 교체','importLegacy()'):'')+btn('백업 불러오기',"document.getElementById('file').click()")+'<input type="file" accept=".json" id="file" hidden onchange="restore(this)">'+btn(I('print')+'현재 화면 인쇄','closeDlg();window.print()')+btn('공용 비밀번호 변경','changePassword()','soft')+btn('잠그기 · 로그아웃','lockLeague()','danger')+'</div>')}
 function backup(snapshot=state){let a=document.createElement('a');a.download='수요리그_'+snapshot.date+'_'+new Date().toLocaleTimeString('en-GB',{hour12:false}).replace(/:/g,'')+'.json' ;a.href=URL.createObjectURL(new Blob([JSON.stringify({type:key,state:snapshot})],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);closeDlg()}
 function valid(s){const id=x=>typeof x==='string'&&/^[a-z0-9]{1,32}$/.test(x),unique=a=>new Set(a).size===a.length
 if(!Array.isArray(s.members)||!Array.isArray(s.leagues)||!Number.isInteger(s.mode)||s.mode<0||s.mode>=s.leagues.length||!/^\d{4}-\d\d-\d\d$/.test(s.date)||![2,formats.length].includes(s.leagues.length)||!unique(s.members.map(m=>m.id))||!s.members.every(m=>id(m.id)&&typeof m.name==='string'&&levels.includes(m.g)&&typeof m.r==='string'))return false
