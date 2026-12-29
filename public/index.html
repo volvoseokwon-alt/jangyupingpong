@@ -177,6 +177,14 @@ body.projecting{overflow:hidden}
 #awardMain:not(:has(.awardRow:not([hidden]))),#awardEvents:empty{display:none}
 @media(max-width:650px){.awards{align-items:flex-start}.awardLines{display:grid;gap:4px}.stack>.between:has(button[onclick="awardList()"])>.flex{flex-wrap:wrap}}
 #groupSheets{display:none}
+.playerChip{display:inline-flex;align-items:center;gap:0;padding:0;border-radius:9px;overflow:hidden;user-select:none;-webkit-user-select:none}
+.playerChip button{min-height:32px;height:auto;border:0;background:transparent;color:inherit;font-size:15px;white-space:normal;overflow-wrap:anywhere}
+.playerChip .playerMove,.playerChip>span{padding:5px 4px 5px 8px;min-width:0}
+.playerMove{touch-action:none;cursor:grab}
+.playerChip .playerMove:hover{background:#d9e6ff}
+.playerChip .playerRemove{flex:none;width:26px;padding:0;align-self:stretch}
+.playerChip .playerRemove:hover{background:#ffe0de;color:#aa2020}
+.playerChip+.playerChip{margin:0}
 @media print{
  @page groupPaper{size:A4 portrait;margin:9mm}
  body:has(#groupSheets){page:groupPaper;margin:0!important;padding:0!important;background:white;min-height:0;height:auto;overflow:visible}
@@ -742,21 +750,21 @@ return '<div class="hero">'+art+'<div class="headline flex"><h1>수요리그</h1
 '<div class="layout"><aside class="side"><div><div class="between"><h2>참석자 선택 <span class="count">'+L.att.length+' / '+state.members.length+'명</span></h2>'+ib('add','회원 추가','memberForm()','soft small')+'</div>'+basisControl()+searchBox()+'<div class="between">'+btn('전체 선택','attendance(true)','plain blue small')+btn('선택 해제','attendance(false)','plain muted small')+'</div></div><div class="list" id="list"></div></aside>'+
 '<div class="board"><div class="between boardHead"><div class="flex"><h2>조 배정</h2><span class="meta">'+(team?'팀당 '+sizeText(format)+' · '+(L.points?format.games+'경기':targetWins+'승 선착'):'개인전')+' · '+(L.win*2-1)+'판 '+L.win+'선승</span></div><div class="flex">'+btn(I('reset')+'초기화','resetTables()','small')+btn(I('shuffle')+'자동 배정','autoDialog()','soft small')+'</div></div>'+byeLine()+'<div class="courts">'+nums(1,L.n).map(court).join('')+'</div>'+
 '<div class="panel foot"><div class="flex"><strong>배정 <span class="blue">'+L.entries.flatMap(e=>e.ids).length+'명</span></strong><i class="sep"></i><small>미배정 '+(L.att.length-L.entries.flatMap(e=>e.ids).length)+'명</small></div>'+btn(I('play')+(playing()?'예선 계속':'예선 시작'),'start()','primary')+'</div></div></div>'}
-function moveTeam(id,to){
+function moveEntry(id,to){
  const e=entry(id)
- if(!team||!e||!Number.isInteger(to)||to<1||to>L.n||e.t===to)return
+ if(!e||!Number.isInteger(to)||to<1||to>L.n||e.t===to)return
  if(!editOk())return
  const from=e.t
  e.t=to
  L.entries=L.entries.filter(x=>x!==e).concat(e)
- commit(groupLabel(from)+'에서 '+groupLabel(to)+'로 팀을 이동했습니다.')
+ commit(groupLabel(from)+'에서 '+groupLabel(to)+'로 '+(team?'팀을':'선수를')+' 이동했습니다.')
 }
 function pickGroup(id){
  const e=entry(id)
  if(!e)return
- modal('팀 이동','<div class="stack"><p>'+groupLabel(e.t)+' · '+detail(e)+'</p><strong>이동할 조를 선택하세요.</strong><div class="flex wrap">'+nums(1,L.n).filter(t=>t!==e.t).map(t=>btn(groupLabel(t),"moveTeam('"+id+"',"+t+")","soft")).join('')+'</div></div>')
+ modal(team?'팀 이동':'선수 이동','<div class="stack"><p>'+groupLabel(e.t)+' · '+(team?'':title(e)+' ')+detail(e)+'</p><strong>이동할 조를 선택하세요.</strong><div class="flex wrap">'+nums(1,L.n).filter(t=>t!==e.t).map(t=>btn(groupLabel(t),"moveEntry('"+id+"',"+t+")","soft")).join('')+'</div></div>')
 }
-function beginTeamDrag(ev,id){
+function beginEntryDrag(ev,id){
  if(!ev.isPrimary||ev.button!==0||L.n<2||ev.target.closest('button:not(.moveGrip)'))return
  const source=ev.currentTarget,handle=ev.target.closest('.moveGrip')||source
  if(ev.pointerType==='touch'&&handle===source)return
@@ -784,7 +792,7 @@ function beginTeamDrag(ev,id){
    if(Math.hypot(x-ev.clientX,y-ev.clientY)<7)return
    ghost=document.createElement('div')
    ghost.className='teamGhost'
-   ghost.textContent=source.querySelector('p').textContent
+   ghost.textContent=source.querySelector('p,.playerMove').textContent
    document.body.append(ghost)
    source.classList.add('draggingTeam')
    frame=requestAnimationFrame(scroll)
@@ -809,7 +817,7 @@ function beginTeamDrag(ev,id){
    handle.addEventListener('click',stop,{capture:true,once:true})
    function stop(click){click.stopImmediatePropagation();click.preventDefault()}
    setTimeout(()=>handle.removeEventListener('click',stop,true),400)
-   if(target&&source.isConnected)moveTeam(id,+target.dataset.group)
+   if(target&&source.isConnected)moveEntry(id,+target.dataset.group)
   }
  }
  handle.setPointerCapture(pid)
@@ -821,9 +829,15 @@ function beginTeamDrag(ev,id){
 function courtTeam(t,e){
  const edit="picker("+t+",'"+e.id+"')",remove="drop('"+e.id+"')"
  const grip=L.n>1?btn('⠿',"pickGroup('"+e.id+"')",'moveGrip noprint','title="끌어서 이동하거나 눌러서 조 선택" aria-label="'+esc(e.name)+' 이동"'):''
- return '<div class="teamBlock flex" onpointerdown="beginTeamDrag(event,&quot;'+e.id+'&quot;)">'+grip+'<p class="grow">'+detail(e)+'</p><div class="flex noprint">'+ib('edit','팀 수정',edit,'plain blue')+ib('x','팀 배정 해제',remove,'plain')+'</div></div>'
+ return '<div class="teamBlock flex" onpointerdown="beginEntryDrag(event,&quot;'+e.id+'&quot;)">'+grip+'<p class="grow">'+detail(e)+'</p><div class="flex noprint">'+ib('edit','팀 수정',edit,'plain blue')+ib('x','팀 배정 해제',remove,'plain')+'</div></div>'
 }
-function court(t){let q=table(t);return '<section class="court" data-group="'+t+'"><div class="between"><h3 class="flex">'+tableIcon+groupLabel(t)+'</h3>'+(team?'':'<small>'+q.length+unit+'</small>')+'</div>'+(team?q.map(e=>courtTeam(t,e)).join(''):q.length?'<div class="chips">'+q.map(e=>btn(title(e)+' '+detail(e)+I('x'),"drop('"+e.id+"')",'chip','title="조에서 제외"')).join('')+'</div>':'')+btn(I('add')+(team?'팀 추가':'선수 선택'),'picker('+t+')','plus')+'</section>'}
+function courtPlayer(e){
+ const label=title(e)+' '+detail(e)
+ const move=L.n>1?btn(label,"pickGroup('"+e.id+"')",'moveGrip playerMove','title="끌어서 이동하거나 눌러서 조 선택"'):'<span>'+label+'</span>'
+ const remove=ib('x',title(e)+' 배정 해제',"drop('"+e.id+"')",'playerRemove noprint')
+ return '<span class="chip playerChip" onpointerdown="beginEntryDrag(event,&quot;'+e.id+'&quot;)">'+move+remove+'</span>'
+}
+function court(t){let q=table(t);return '<section class="court" data-group="'+t+'"><div class="between"><h3 class="flex">'+tableIcon+groupLabel(t)+'</h3>'+(team?'':'<small>'+q.length+unit+'</small>')+'</div>'+(team?q.map(e=>courtTeam(t,e)).join(''):q.length?'<div class="chips">'+q.map(courtPlayer).join('')+'</div>':'')+btn(I('add')+(team?'팀 추가':'선수 선택'),'picker('+t+')','plus')+'</section>'}
 let regional=false
 const regionalGrade=m=>m.r.trim().replace(/^(남자|여자)\s*(\d+)\s*부$/, '$1 $2부')||'미등록'
 const leagueGrade=m=>state.gradeBasis==='r'?regionalGrade(m):m.g
