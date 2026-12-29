@@ -160,6 +160,22 @@ body.projecting{overflow:hidden}
  #displayBoard{height:auto}
  .projecting #displayBoard{height:100dvh}
 }
+.hero .settings{flex-wrap:wrap}
+.hero .gear[onclick="editAwards()"]{font-size:14px}
+ .awards{background:#e3efff;border-color:#a4c8ff}
+.awards strong{background:#2252bd;color:white}
+.awardLines{display:flex;flex-wrap:wrap;gap:.12em 1em;font-weight:700;min-width:0;overflow-wrap:anywhere}
+.awardLines b{color:#174595;margin-right:.18em}
+.awardRow{padding:12px 0;border-top:1px solid #dbe3f0;line-height:1.65;overflow-wrap:anywhere}
+.awardItems{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0}
+.awardItems label{display:flex;align-items:center;gap:4px;cursor:pointer;padding:6px 9px;border:1px solid #dbe3f0;border-radius:8px;font-size:15px}
+.awardItems label:has(:checked){background:#e5efff;color:#164acc;border-color:#5684ec}
+.awardItems input[type=checkbox]{width:17px;height:17px;margin:0;accent-color:#2353ce}
+.awardEditor input[type=number]{width:80px}
+.awardSave{position:sticky;bottom:0;background:white;padding:8px 0}
+#awardError{color:#bb263b}
+#awardMain:not(:has(.awardRow:not([hidden]))),#awardEvents:empty{display:none}
+@media(max-width:650px){.awards{align-items:flex-start}.awardLines{display:grid;gap:4px}.stack>.between:has(button[onclick="awardList()"])>.flex{flex-wrap:wrap}}
 </style></head><body>
 <div id="syncLine" role="status" aria-live="polite"></div><div id="app"></div><dialog id="dlg"></dialog><div class="notice" role="status" hidden id="toast"></div>
 <script>
@@ -467,6 +483,78 @@ function toast(msg){let el=$('#toast');el.hidden=false;el.textContent=msg;clearT
 function closeDlg(){dlg.close();dlg.innerHTML=''}
 function modal(title,html){dlg.innerHTML='<div><div class="between dialoghead"><h2>'+title+'</h2>'+ib('x','닫기','closeDlg()','plain')+'</div>'+html+'</div>';if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 dlg.addEventListener('click',e=>{if(e.target===dlg)closeDlg()})
+const awardNames=['우승','준우승','공동 3위','8강 탈락'],awardOptions=['롯상','양말','수건','헤어밴드']
+const awardLimit=()=>L.k>4?4:L.k>2?3:2
+function awardRows(){
+ const a=L.awards
+ if(!a)return []
+ return a.main.slice(0,awardLimit()).map((items,i)=>({label:awardNames[i],items,i})).concat(a.events.map(({rank,items})=>({label:'예선 각 조 '+rank+'위',rank,items})))
+}
+function awardNotice(){
+ const rows=awardRows()
+ if(!rows.length)return ''
+ return '<div class="bulletin awards"><strong>상품 안내</strong><div class="awardLines">'+rows.map(r=>'<div><b>'+r.label+'</b> '+r.items.map(esc).join(' + ')+'</div>').join('')+'</div></div>'
+}
+function awardFields(label,items=[]){
+ return '<div class="awardRow">'+label+'<div class="awardItems">'+awardOptions.map(x=>'<label><input type="checkbox" value="'+x+'" '+(items.includes(x)?'checked':'')+'>'+x+'</label>').join('')+'</div><input type="text" aria-label="상품 직접 입력" maxlength="60" placeholder="직접 입력 (예: 상품권 1만원)" value="'+esc(items.filter(x=>!awardOptions.includes(x)).join(' + '))+'"></div>'
+}
+function addAwardEvent(rank,items){
+ const used=[...document.querySelectorAll('#awardEvents input[type=number]')].map(x=>+x.value)
+ if(used.length>=32)return
+ if(!rank)rank=nums(1,33).find(i=>!used.includes(i))
+ $('#awardEvents').insertAdjacentHTML('beforeend',awardFields('<div class="between"><label>각 조 <input type="number" min="1" max="600" aria-label="예선 순위" value="'+rank+'"> 위</label>'+btn('삭제','this.closest(&quot;.awardRow&quot;).remove()','plain danger small')+'</div>',items))
+}
+function awardDepth(){
+ const depth=+$('#awardDepth').value
+ document.querySelectorAll('#awardMain .awardRow').forEach((e,i)=>e.hidden=i>=depth)
+}
+function editAwards(){
+ const a=L.awards||{main:[],events:[]}
+ modal('상품 설정 · '+format.label,'<div class="stack awardEditor"><p>상품을 여러 개 고를 수 있고 예선과 본선에서 중복 수령할 수 있습니다. 저장하면 공지에 자동 반영됩니다.</p>'+
+ '<label class="field">본선 상품 지급 범위<select id="awardDepth" onchange="awardDepth()">'+['없음','우승만','준우승까지','공동 3위까지','8강까지'].slice(0,awardLimit()+1).map((x,i)=>opt(i,x,Math.min(a.main.length,awardLimit()))).join('')+'</select></label>'+
+ '<div id="awardMain">'+awardNames.map((x,i)=>awardFields('<b>'+x+'</b>',a.main[i])).join('')+'</div>'+
+ '<div class="between"><h3>예선 이벤트</h3>'+btn('+ 순위 추가','addAwardEvent();document.querySelector(&quot;#awardEvents .awardRow:last-child&quot;).scrollIntoView()','small soft')+'</div><div id="awardEvents"></div>'+
+ '<div class="awardSave"><p id="awardError" role="alert"></p>'+btn('저장하고 공지에 반영','saveAwards()','primary wide')+'</div></div>')
+ awardDepth()
+ a.events.forEach(e=>addAwardEvent(e.rank,e.items))
+}
+function saveAwards(){
+ const readItems=row=>[...new Set([...row.querySelectorAll('input:checked')].map(x=>x.value).concat(row.querySelector('input[type=text]').value.trim()).filter(Boolean))]
+ const main=[...document.querySelectorAll('#awardMain .awardRow:not([hidden])')].map(readItems)
+ const events=[...document.querySelectorAll('#awardEvents .awardRow')].map(row=>({rank:+row.querySelector('input[type=number]').value,items:readItems(row)}))
+ const fail=msg=>$('#awardError').textContent=msg
+ if(events.some(e=>!Number.isInteger(e.rank)||e.rank<1||e.rank>600))return fail('예선 순위를 1~600 사이의 정수로 입력하세요.')
+ if(new Set(events.map(e=>e.rank)).size!==events.length)return fail('같은 순위의 상품은 한 칸에서 함께 선택하세요.')
+ if(main.some(a=>!a.length)||events.some(e=>!e.items.length))return fail('지급할 순위마다 상품을 선택하거나 직접 입력하세요.')
+ L.awards={main,events:events.sort((a,b)=>a.rank-b.rank)}
+ commit('상품 설정을 공지에 반영했습니다.')
+}
+function awardList(){
+ const rounds=L.ko?bracket():[]
+ const who=id=>{const e=entry(id);return team?title(e)+' · '+e.ids.map(name).join(', '):title(e)}
+ const groups=tables().map(t=>({t,rows:standings(t),ready:!!L.manual[t]||matches(t).every(m=>read(m).done)}))
+ modal('상품 수령 명단','<div class="stack"><p>확정된 결과에 따라 표시합니다. 중복 수령자는 해당 순위마다 표시됩니다.</p>'+awardRows().map(({label,items,i,rank})=>{
+   let names=[]
+   if(rank){
+    for(const {t,rows,ready} of groups){
+     const p=rows.find(x=>x.place===rank)
+     if(rows.length>=rank)names.push(groupLabel(t)+' · '+(ready&&p&&!p.draw?who(p.id):'순위 대기'))
+    }
+   }else{
+    for(const m of rounds.at(-Math.max(1,i))||[]){
+     if(m.bye)continue
+     names.push(m.winner?who(i===0?m.winner:m.winner===m.a?m.b:m.a):'경기 대기')
+    }
+   }
+   return '<section class="awardRow"><b>'+label+'</b> · '+items.map(esc).join(' + ')+'<div>'+(names.join('<br>')||(rank&&groups.length?'해당 순위 없음':'대진 대기'))+'</div></section>'
+ }).join('')+btn('상품 설정','editAwards()','soft')+'</div>')
+}
+const awardButton=()=>btn('상품 설정','editAwards()','soft small')+(awardRows().length?btn('수령 명단','awardList()','small'):'')
+function validAwards(a){
+ const items=x=>Array.isArray(x)&&x.length>=1&&x.length<=5&&x.every(v=>typeof v==='string'&&v.trim()&&v.length<=60)
+ return a&&Array.isArray(a.main)&&a.main.length<=4&&a.main.every(items)&&Array.isArray(a.events)&&a.events.length<=32&&a.events.every(e=>e&&Number.isInteger(e.rank)&&e.rank>0&&e.rank<=600&&items(e.items))
+}
+
 const firstNotice=`1. 단식3판,복식 단판
 2. 승패 결정시 복식 진행안함
 3. 4번 단식 복식불가
@@ -474,7 +562,7 @@ const firstNotice=`1. 단식3판,복식 단판
 const noticeText=()=>state.announcement??firstNotice
 let presenting=false,showBoardGrades=true,boardSize=0,fitTicket
 function editAnnouncement(){
- modal('공지사항 수정','<form id="noticeEditor" class="stack"><label class="field">공지 내용<textarea id="noticeInput" rows="8" maxlength="3000" placeholder="전달할 내용을 입력하세요."></textarea></label><p>줄바꿈이 화면에 반영됩니다. 내용을 비우고 저장하면 공지가 사라집니다.</p><div class="between"><button type="button" onclick="closeDlg()">취소</button><button type="submit" class="primary grow">공지 저장</button></div></form>')
+ modal('공지사항 수정','<form id="noticeEditor" class="stack"><label class="field">공지 내용<textarea id="noticeInput" rows="8" maxlength="3000" placeholder="전달할 내용을 입력하세요."></textarea></label><p>줄바꿈이 화면에 반영됩니다. 상품 안내는 상품 설정에서 자동으로 반영됩니다.</p><div class="between"><button type="button" onclick="closeDlg()">취소</button><button type="submit" class="primary grow">공지 저장</button></div></form>')
  const field=$('#noticeInput')
  field.value=noticeText()
  $('#noticeEditor').onsubmit=e=>{
@@ -495,7 +583,7 @@ function noticePage(){
  const split=lines.length>=4&&lines.every(x=>x.length<=30)
  const info=esc(state.date)+' · '+format.label+' · '+basisName()
  return '<div class="noticePage"><div class="between wrap noticeTools"><h2>공지사항 · 조 편성</h2><div class="flex wrap">'+
- btn(I('edit')+'공지 수정','editAnnouncement()','soft')+btn('조 편성 수정','go(0)')+
+ awardButton()+btn(I('edit')+'공지 수정','editAnnouncement()','soft')+btn('조 편성 수정','go(0)')+
  btn('전체화면','projectBoard()','primary','id="projectBtn"')+'</div></div>'+
  '<section id="displayBoard"><div class="screenBar"><strong>수요리그</strong><span>'+info+'</span><div class="flex">'+
  btn(showBoardGrades?'부수 숨기기':'부수 보기','showBoardGrades=!showBoardGrades;render()','small')+
@@ -503,7 +591,7 @@ function noticePage(){
  btn('종료','endBoard()','small closeBoard')+'</div></div>'+
  '<div id="displayContent">'+(noticeText()?'<div class="bulletin"><strong>공지사항</strong><div class="boardLines'+(split?' split':'')+'">'+lines.map(x=>'<div>'+esc(x||' ')+'</div>').join('')+'</div></div>':
  '<button class="emptyNotice" onclick="editAnnouncement()">+ 공지 작성</button>')+
- '<div id="displayGroups">'+nums(1,L.n).map(boardGroup).join('')+'</div></div></section></div>'
+ awardNotice()+'<div id="displayGroups">'+nums(1,L.n).map(boardGroup).join('')+'</div></div></section></div>'
 }
 function scheduleBoard(){
  if(page!==5)return
@@ -565,14 +653,14 @@ function go(p){if(presenting&&p!==5)endBoard();if(p===3&&page!==3)regional=false
 function clearResults(){L.scores={};L.ko=null;L.lot={};L.manual={};cur=0}
 function editOk(){if(playing()&&!confirm('배정을 변경하면 이 종목의 예선과 본선 결과가 초기화됩니다. 계속할까요?'))return false;clearResults();return true}
 function mode(m){if(m===state.mode)return;const previous=L.att;state.mode=m;sync();if(!L.att.length&&!L.entries.length)L.att=previous.slice();cur=0;filter=filterG='';commit()}
-function newLeague(){if(dirty||sending)return toast("저장 완료 후 다시 시도하세요.");if(!confirm('운영진 공동 기록에서 회원 명단만 유지하고 공지사항과 개인전과 단체전의 배정 및 경기 결과를 모두 비울까요? 기존 기록은 저장·백업의 지난 리그에 자동 보관됩니다.'))return;archiveNext=true;state.announcement='';state.gradeBasis='g';state.leagues=formats.map(()=>blank());state.date=wed();cur=0;save();go(0)}
+function newLeague(){if(dirty||sending)return toast("저장 완료 후 다시 시도하세요.");if(!confirm('운영진 공동 기록에서 회원 명단만 유지하고 공지사항, 상품 설정 및 개인전과 단체전의 배정 및 경기 결과를 모두 비울까요? 기존 기록은 저장·백업의 지난 리그에 자동 보관됩니다.'))return;archiveNext=true;state.announcement='';state.gradeBasis='g';state.leagues=formats.map(()=>blank());state.date=wed();cur=0;save();go(0)}
 function setN(n){if(L.entries.some(e=>e.t>n)){if(!confirm('줄어드는 조의 배정이 풀립니다. 참석 명단을 유지하고 조 수를 줄일까요?')||!editOk())return render();L.entries=L.entries.filter(e=>e.t<=n)}if(L.byes.some(s=>+s.split('-')[0]>n))L.byes=[];L.n=n;commit()}
 function setK(k){if(L.ko&&!confirm('본선 대진과 본선 결과를 지우고 진출 수를 바꿀까요?'))return render();L.ko=null;L.k=k;L.byes=[];commit()}
 function koSelect(){return '<select aria-label="본선 진출 수" onchange="setK(+this.value)">'+nums(2,Math.max(32,L.k,L.entries.length)).map(n=>opt(n,n===2?'결승 (2'+unit+')':n+'강',L.k)).join('')+'</select>'}
 function rules(){modal('경기 설정','<div class="stack"><label class="field">한 경기 세트 수<select id="win">'+opt(2,'3판 2선승',L.win)+opt(3,'5판 3선승',L.win)+'</select></label><label class="field">예선 순위 기준<select id="points">'+opt(0,team?targetWins+'승 조기 종료 · 승수제':'승수제',+L.points)+opt(1,team?format.games+'경기 모두 진행 · 누적승점제':'누적승점제 · 세트 승−패',+L.points)+'</select></label><p>'+pointsRule()+' '+tieRule()+' <a class="rulelink" href="https://volvoseokwon-alt.github.io/jangyupingpong/" target="_blank" rel="noopener">장유 경기원칙 보기</a></p>'+(team?'<p>'+format.label+'은 팀당 '+sizeText(format)+'입니다. 본선은 '+targetWins+'승을 먼저 거둔 팀이 이깁니다.</p>':'')+btn('설정 저장','applyRules()','primary')+'</div>')}
 function applyRules(){let w=+$('#win').value,p=!!+$('#points').value;if((w!==L.win||p!==L.points)&&!editOk())return;L.win=w;L.points=p;commit()}
 function setup(){const date=new Date(state.date+'T12:00:00').toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'short'})
-return '<div class="hero">'+art+'<div class="headline flex"><h1>수요리그</h1><label class="date">'+I('game')+esc(date)+I('down')+'<input type="date" aria-label="리그 날짜" value="'+esc(state.date)+'" onchange="if(this.value){state.date=this.value;commit()}"></label></div><div class="flex settings"><div class="field">경기 방식<div class="tabs formats" role="group" aria-label="경기 방식">'+formats.map((f,i)=>btn(f.label,'mode('+i+')',state.mode===i?'active':'','aria-pressed="'+(state.mode===i)+'"')).join('')+'</div></div><label class="field">조 수<select onchange="setN(+this.value)">'+nums(1,16).map(n=>opt(n,n+'개 조',L.n)).join('')+'</select></label><label class="field">본선 진출'+koSelect()+'</label>'+btn(I('settings')+'경기 설정','rules()','gear')+'</div></div>'+
+return '<div class="hero">'+art+'<div class="headline flex"><h1>수요리그</h1><label class="date">'+I('game')+esc(date)+I('down')+'<input type="date" aria-label="리그 날짜" value="'+esc(state.date)+'" onchange="if(this.value){state.date=this.value;commit()}"></label></div><div class="flex settings"><div class="field">경기 방식<div class="tabs formats" role="group" aria-label="경기 방식">'+formats.map((f,i)=>btn(f.label,'mode('+i+')',state.mode===i?'active':'','aria-pressed="'+(state.mode===i)+'"')).join('')+'</div></div><label class="field">조 수<select onchange="setN(+this.value)">'+nums(1,16).map(n=>opt(n,n+'개 조',L.n)).join('')+'</select></label><label class="field">본선 진출'+koSelect()+'</label>'+btn(I('settings')+'경기 설정','rules()','gear')+btn('상품 설정','editAwards()','gear')+'</div></div>'+
 '<div class="layout"><aside class="side"><div><div class="between"><h2>참석자 선택 <span class="count">'+L.att.length+' / '+state.members.length+'명</span></h2>'+ib('add','회원 추가','memberForm()','soft small')+'</div>'+basisControl()+searchBox()+'<div class="between">'+btn('전체 선택','attendance(true)','plain blue small')+btn('선택 해제','attendance(false)','plain muted small')+'</div></div><div class="list" id="list"></div></aside>'+
 '<div class="board"><div class="between boardHead"><div class="flex"><h2>조 배정</h2><span class="meta">'+(team?'팀당 '+sizeText(format)+' · '+(L.points?format.games+'경기':targetWins+'승 선착'):'개인전')+' · '+(L.win*2-1)+'판 '+L.win+'선승</span></div><div class="flex">'+btn(I('reset')+'초기화','resetTables()','small')+btn(I('shuffle')+'자동 배정','autoDialog()','soft small')+'</div></div>'+byeLine()+'<div class="courts">'+nums(1,L.n).map(court).join('')+'</div>'+
 '<div class="panel foot"><div class="flex"><strong>배정 <span class="blue">'+L.entries.flatMap(e=>e.ids).length+'명</span></strong><i class="sep"></i><small>미배정 '+(L.att.length-L.entries.flatMap(e=>e.ids).length)+'명</small></div>'+btn(I('play')+(playing()?'예선 계속':'예선 시작'),'start()','primary')+'</div></div></div>'}
@@ -795,6 +883,7 @@ function valid(s){const id=x=>typeof x==='string'&&/^[a-z0-9]{1,32}$/.test(x),un
 if(s.announcement!==undefined&&(typeof s.announcement!=='string'||s.announcement.length>3000))return false
 if((s.gradeBasis!==undefined&&!['g','r'].includes(s.gradeBasis))||!Array.isArray(s.members)||!Array.isArray(s.leagues)||!Number.isInteger(s.mode)||s.mode<0||s.mode>=s.leagues.length||!/^\d{4}-\d\d-\d\d$/.test(s.date)||![2,formats.length].includes(s.leagues.length)||!unique(s.members.map(m=>m.id))||!s.members.every(m=>id(m.id)&&typeof m.name==='string'&&levels.includes(m.g)&&typeof m.r==='string'))return false
 return s.leagues.every((l,i)=>{let ids=l.entries.map(e=>e.id)
+if(l.awards!==undefined&&!validAwards(l.awards))return false
 let sane=x=>x&&typeof x==='object'&&!Array.isArray(x)
 let scoresOk=(x,summary=false)=>sane(x)&&Object.values(x).every(series=>!Array.isArray(series)?summary&&validSummary(series,l,i):series.length>0&&series.length<=formats[i].games&&series.every(pair=>Array.isArray(pair)&&pair.length===2&&pair.every(n=>Number.isInteger(n)&&n>=0)&&Math.max(...pair)===l.win&&pair[0]!==pair[1]))
 if(l.ko?.winners!==undefined&&(!sane(l.ko.winners)||!Object.entries(l.ko.winners).every(([k,id])=>/^k_\d+_\d+$/.test(k)&&ids.includes(id))))return false
@@ -1126,7 +1215,7 @@ function byeLine(){
  if(!byeCount())return '<div class="byeline noprint">'+boardBtn+planButton()+'</div>'
  return '<div class="byeline noprint">'+boardBtn+planButton()+byeButton('small')+'<span>'+ (L.byes.length?L.byes.map(byeLabel).join(' · '):'조별 순위와 조 이름순으로 '+byeCount()+unit+' 자동 배정')+'</span></div>'
 }
-function subhead(title){return '<div class="between wrap"><div><h2>'+title+'</h2><p>'+esc(state.date)+' · '+format.label+' · '+basisName()+(page===2?'':' · '+(L.win*2-1)+'판 '+L.win+'선승')+'</p></div><div class="flex noprint">'+koSelect()+ib('print','인쇄','window.print()')+'</div></div>'}
+function subhead(title){return '<div class="between wrap"><div><h2>'+title+'</h2><p>'+esc(state.date)+' · '+format.label+' · '+basisName()+(page===2?'':' · '+(L.win*2-1)+'판 '+L.win+'선승')+'</p></div><div class="flex noprint">'+(awardRows().length?btn('수령 명단','awardList()','small'):'')+koSelect()+ib('print','인쇄','window.print()')+'</div></div>'}
 function empty(){return '<div class="panel empty"><h2>먼저 조를 배정하세요.</h2><p>리그 준비에서 경기 방식을 선택하고 참가자를 배정하세요.</p>'+btn('리그 준비','go(0)','primary')+'</div>'}
 function drawLot(){if(L.ko)return toast('본선이 이미 시작됐습니다.');L.lot[cur]=shuffle(table(cur).map(e=>e.id));commit('동률 순위를 추첨했습니다.')}
 function prelim(){let {ts,ms,count,ready,seeds,tied}=overview();if(!ts.length)return empty();if(!ts.includes(cur))cur=ts[0]
