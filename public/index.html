@@ -565,11 +565,11 @@ function validAwards(a){
  return a&&Array.isArray(a.main)&&a.main.length<=4&&a.main.every(items)&&Array.isArray(a.events)&&a.events.length<=32&&a.events.every(e=>e&&Number.isInteger(e.rank)&&e.rank>0&&e.rank<=600&&items(e.items))
 }
 
-const firstNotice=`1. 단식3판,복식 단판
-2. 승패 결정시 복식 진행안함
-3. 4번 단식 복식불가
-4. 상위 2팀 본선진출`
-const noticeText=()=>state.announcement??firstNotice
+const firstNotice=`• 단식3판,복식 단판
+• 승패 결정시 복식 진행안함
+• 4번 단식 복식불가
+• 상위 2팀 본선진출`
+const noticeText=()=>(state.announcement??firstNotice).replace(/^[ \t]*\d+[.)](?!\d)[ \t]*/gm,'• ')
 let presenting=false,showBoardGrades=true,boardSize=0,fitTicket
 const noticeGames=['단판','3판','3판 2승','5판','5판 3승','7판','7판 4승']
 function noticeParts(raw){
@@ -578,7 +578,7 @@ function noticeParts(raw){
  const display=x=>x==='1판'?'단판':(x||'').replace('선승','승').replace(/판(?=[234]승)/,'판 ')
  const rule=new RegExp('^(?:단식'+duration+')?(?:,?복식'+duration+')?$')
  for(const line of raw.split('\n')){
-  const v=line.replace(/^\s*\d+[.)]\s*/,'').replace(/\s/g,'')
+  const v=line.replace(/^\s*(?:•|\d+[.)](?!\d))\s*/,'').replace(/\s/g,'')
   let m=rule.exec(v)
   if(m&&(m[1]||m[2])&&!values.single&&!values.double){
    values.single=display(m[1]);values.double=display(m[2])
@@ -629,7 +629,7 @@ function editAnnouncement(){
    finish&&(finish==='play'?'승패 결정 후에도 복식 진행':'승패 결정 시 복식 진행 안 함'),
    block&&(block==='free'?'복식 출전 제한 없음':block+'번 단식 복식 불가'),
    advance&&(advance==='all'?'전원 본선 진출':'상위 '+advance+kind+' 본선 진출')].filter(Boolean)
-  field.value=[...lines.map((v,i)=>(i+1)+'. '+v),extra].filter(Boolean).join('\n')
+  field.value=[...lines.map(v=>'• '+v),extra].filter(Boolean).join('\n')
   updateUnits()
   field.setCustomValidity('')
  }
