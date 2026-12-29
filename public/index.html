@@ -114,13 +114,59 @@ body:has(.treeFrame) main.frame{max-width:1660px;width:96%}
 .gradeTabs.leagueBasis button{flex:1;padding:0 5px}
 .side .tools select{max-width:48%}
 .teamBlock p{word-break:keep-all;overflow-wrap:anywhere}
+#noticeInput{width:100%;font:inherit;line-height:1.65;resize:vertical;color:#15233c;border:1px solid #b9c6dc;border-radius:10px;padding:12px;min-height:145px;max-height:53dvh}
+main.frame:has(.noticePage){max-width:none;width:97%;padding:12px 0}
+.noticeTools{margin:0 2px 12px}
+#displayBoard{display:flex;flex-direction:column;background:#e3eaf4;color:#0a1830;border-radius:16px;overflow:hidden;height:calc(100dvh - 206px);min-height:420px}
+.screenBar{display:flex;align-items:center;gap:18px;padding:8px 18px;background:#102951;color:white;font-size:clamp(16px,1.45vw,30px);font-weight:600}
+.screenBar strong{font-size:1.26em;letter-spacing:-.05em}
+.screenBar .flex{margin-left:auto;gap:6px}
+.screenBar button{background:#213e69;border-color:#527099;color:white;min-width:35px}
+.screenBar button:hover{background:#32568c}
+.screenBar .closeBoard,.projecting .emptyNotice{display:none}
+#displayContent{flex:1;min-height:0;overflow:auto;padding:clamp(8px,1vw,20px);line-height:1.24;font-weight:750;overflow-wrap:anywhere;letter-spacing:-.04em}
+.bulletin{display:flex;gap:.65em;align-items:center;background:#fff3be;color:#191f2c;border:1px solid #eac85f;border-radius:12px;padding:.38em .6em;margin-bottom:.42em}
+.bulletin strong{background:#ffcf35;border-radius:8px;white-space:nowrap;font-size:.85em;padding:.32em .58em}
+.boardLines{flex:1;min-width:0;white-space:pre-wrap;font-size:1.12em;font-weight:800;line-height:1.42}
+.boardLines.split{columns:2;column-gap:1em;column-rule:2px solid #ead18a}
+.boardLines>div{break-inside:avoid}
+#displayGroups{display:grid;grid-template-columns:repeat(var(--columns,3),minmax(0,1fr));gap:clamp(7px,.8vw,18px)}
+.boardGroup{min-width:0;border-radius:11px;overflow:hidden;background:white;box-shadow:0 1px 3px #1c345c21}
+.boardGroup h3{margin:0;text-align:center;background:#194cb5;color:white;font-size:1.14em;font-weight:850;line-height:1.38}
+.boardSingles,.boardTeams{padding:.15em .45em}
+.boardSingles{display:flex;justify-content:space-evenly;flex-wrap:wrap;gap:.18em .48em;padding:.35em}
+.boardName{display:inline-flex;align-items:baseline;gap:.16em;max-width:100%;padding:.05em 0;font-weight:800}
+.boardName small{font-size:.66em;font-weight:700;color:#334e78;letter-spacing:-.04em}
+.boardTeam{display:grid;grid-template-columns:22% 1fr;align-items:center;gap:.2em;padding:.2em 0}
+.boardTeam+.boardTeam{border-top:2px solid #dbe3ef}
+.boardTeam>b{font-size:.84em;color:#1649ae}
+.boardTeam>div{display:flex;flex-wrap:wrap;gap:.05em .45em;min-width:0}
+.boardNone{display:block;padding:.6em;font-size:.85em;color:#576b89;text-align:center}
+.emptyNotice{width:100%;margin-bottom:10px}
+body.projecting{overflow:hidden}
+.projecting #syncLine,.projecting .top,.projecting .noticeTools,.projecting #toast{display:none}
+.projecting #displayBoard{position:fixed;inset:0;z-index:9999;height:100dvh;min-height:0;border-radius:0}
+.projecting .closeBoard{display:inline-flex}
+@media(max-width:760px){
+ nav .ico{display:none}
+ nav button{font-size:clamp(11px,3.45vw,15px);padding:0 2px;white-space:nowrap}
+ .screenBar{gap:6px;flex-wrap:wrap;padding:8px 10px;font-size:14px}
+ .screenBar .flex{margin-left:0;width:100%;justify-content:flex-end}
+ .noticeTools button{font-size:14px;padding:0 9px}
+ .boardLines.split{columns:1}
+ .bulletin{display:block}
+ .bulletin strong{display:inline-block;margin-bottom:4px}
+ #displayGroups{grid-template-columns:1fr}
+ #displayBoard{height:auto}
+ .projecting #displayBoard{height:100dvh}
+}
 </style></head><body>
 <div id="syncLine" role="status" aria-live="polite"></div><div id="app"></div><dialog id="dlg"></dialog><div class="notice" role="status" hidden id="toast"></div>
 <script>
 const initial=[];
 
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg'), key='jangyuWednesday.v1',esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
-const icons={home:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',game:'M5 5h14a2 2 0 012 2v12H3V7a2 2 0 012-2M8 3v4m8-4v4M3 10h18M9 14v2m6-2v2',cup:'M6 3h12v6a6 6 0 01-12 0zM6 5H2v2q0 5 5 5m11-7h4v2q0 5-5 5m-5 3v5m-5 1h10',user:'M15 21v-2a6 5 0 00-12 0v2m10-14a4 4 0 11-8 0 4 4 0 018 0M16 4a3 3 0 010 6m1 4q5 0 5 6',one:'M19 21v-2a7 5 0 00-14 0v2m11-14a4 4 0 11-8 0 4 4 0 018 0',add:'M12 5v14M5 12h14',x:'M6 6l12 12M6 18 18 6',search:'M18 10.5a7.5 7.5 0 11-15 0 7.5 7.5 0 0115 0M16 16l5 5',down:'M6 9l6 6 6-6',ok:'M5 12l4 4 10-10',cloud:'M7 18H6a5 5 0 010-10 7 7 0 0113 2 4 4 0 01-1 8h-1m-8-4 2 2 4-5',edit:'M14 6l4 4M4 20l5-1L21 7l-4-4L5 15z',reset:'M4 10a8 8 0 11.5 6M4 4v6h6',shuffle:'M3 6h2q3 0 7 6t7 6h2m-3-3 3 3-3 3M3 18h2q2 0 4-3m6-6q2-3 4-3h2m-3-3 3 3-3 3',settings:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 11-4 0 2 2 0 014 0m6 10a2 2 0 11-4 0 2 2 0 014 0',more:'M5 12h.1m6.9 0h.1m6.9 0h.1',play:'M6 4l13 8-13 8z',print:'M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z'}
+const icons={announce:'M3 6h18v12H3zM7 10h10M7 14h6',home:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',game:'M5 5h14a2 2 0 012 2v12H3V7a2 2 0 012-2M8 3v4m8-4v4M3 10h18M9 14v2m6-2v2',cup:'M6 3h12v6a6 6 0 01-12 0zM6 5H2v2q0 5 5 5m11-7h4v2q0 5-5 5m-5 3v5m-5 1h10',user:'M15 21v-2a6 5 0 00-12 0v2m10-14a4 4 0 11-8 0 4 4 0 018 0M16 4a3 3 0 010 6m1 4q5 0 5 6',one:'M19 21v-2a7 5 0 00-14 0v2m11-14a4 4 0 11-8 0 4 4 0 018 0',add:'M12 5v14M5 12h14',x:'M6 6l12 12M6 18 18 6',search:'M18 10.5a7.5 7.5 0 11-15 0 7.5 7.5 0 0115 0M16 16l5 5',down:'M6 9l6 6 6-6',ok:'M5 12l4 4 10-10',cloud:'M7 18H6a5 5 0 010-10 7 7 0 0113 2 4 4 0 01-1 8h-1m-8-4 2 2 4-5',edit:'M14 6l4 4M4 20l5-1L21 7l-4-4L5 15z',reset:'M4 10a8 8 0 11.5 6M4 4v6h6',shuffle:'M3 6h2q3 0 7 6t7 6h2m-3-3 3 3-3 3M3 18h2q2 0 4-3m6-6q2-3 4-3h2m-3-3 3 3-3 3',settings:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 11-4 0 2 2 0 014 0m6 10a2 2 0 11-4 0 2 2 0 014 0',more:'M5 12h.1m6.9 0h.1m6.9 0h.1',play:'M6 4l13 8-13 8z',print:'M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z'}
 const I=n=>'<svg aria-hidden="true" viewBox="0 0 24 24" class="ico"><path '+(n=='more'?'style="stroke-width:4"':'')+' d="'+icons[n]+'"/></svg>'
 const tableIcon='<svg class="tableico" viewBox="0 0 32 26" fill="none"><path d="M5 4h22l4 15H1z" fill="#3264ea"/><path d="M16 4v15M2 12h28" stroke="white" stroke-width="1.6"/><path d="M2 11V8m28 3V8M5 19v5m22-5v5" stroke="#17388f" stroke-width="2.3"/><path d="M2 10h28" stroke="#122969" stroke-width="2"/></svg>'
 const art='<svg aria-hidden="true" class="heroArt" viewBox="0 0 600 210" preserveAspectRatio="xMaxYMid slice"><defs>'+
@@ -421,15 +467,105 @@ function toast(msg){let el=$('#toast');el.hidden=false;el.textContent=msg;clearT
 function closeDlg(){dlg.close();dlg.innerHTML=''}
 function modal(title,html){dlg.innerHTML='<div><div class="between dialoghead"><h2>'+title+'</h2>'+ib('x','닫기','closeDlg()','plain')+'</div>'+html+'</div>';if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
 dlg.addEventListener('click',e=>{if(e.target===dlg)closeDlg()})
+const firstNotice=`1. 단식3판,복식 단판
+2. 승패 결정시 복식 진행안함
+3. 4번 단식 복식불가
+4. 상위 2팀 본선진출`
+const noticeText=()=>state.announcement??firstNotice
+let presenting=false,showBoardGrades=true,boardSize=0,fitTicket
+function editAnnouncement(){
+ modal('공지사항 수정','<form id="noticeEditor" class="stack"><label class="field">공지 내용<textarea id="noticeInput" rows="8" maxlength="3000" placeholder="전달할 내용을 입력하세요."></textarea></label><p>줄바꿈이 화면에 반영됩니다. 내용을 비우고 저장하면 공지가 사라집니다.</p><div class="between"><button type="button" onclick="closeDlg()">취소</button><button type="submit" class="primary grow">공지 저장</button></div></form>')
+ const field=$('#noticeInput')
+ field.value=noticeText()
+ $('#noticeEditor').onsubmit=e=>{
+  e.preventDefault()
+  state.announcement=field.value.trim()
+  commit('공지 내용을 반영했습니다.')
+ }
+ field.focus()
+}
+function boardGroup(t){
+ const group=table(t)
+ const player=id=>'<span class="boardName">'+name(id)+(showBoardGrades?'<small>'+esc(leagueGrade(person(id)))+'</small>':'')+'</span>'
+ return '<section class="boardGroup"><h3>'+groupLabel(t)+'</h3><div class="'+(team?'boardTeams':'boardSingles')+'">'+
+ (group.length?group.map(e=>team?'<div class="boardTeam"><b>'+title(e)+'</b><div>'+e.ids.map(player).join('')+'</div></div>':player(e.ids[0])).join(''):'<span class="boardNone">배정 전</span>')+'</div></section>'
+}
+function noticePage(){
+ const lines=noticeText().split('\n')
+ const split=lines.length>=4&&lines.every(x=>x.length<=30)
+ const info=esc(state.date)+' · '+format.label+' · '+basisName()
+ return '<div class="noticePage"><div class="between wrap noticeTools"><h2>공지사항 · 조 편성</h2><div class="flex wrap">'+
+ btn(I('edit')+'공지 수정','editAnnouncement()','soft')+btn('조 편성 수정','go(0)')+
+ btn('전체화면','projectBoard()','primary','id="projectBtn"')+'</div></div>'+
+ '<section id="displayBoard"><div class="screenBar"><strong>수요리그</strong><span>'+info+'</span><div class="flex">'+
+ btn(showBoardGrades?'부수 숨기기':'부수 보기','showBoardGrades=!showBoardGrades;render()','small')+
+ btn('−','resizeBoard(-1)','small','aria-label="글자 작게"')+btn('자동','resizeBoard(0)','small')+btn('+','resizeBoard(1)','small','aria-label="글자 크게"')+
+ btn('종료','endBoard()','small closeBoard')+'</div></div>'+
+ '<div id="displayContent">'+(noticeText()?'<div class="bulletin"><strong>공지사항</strong><div class="boardLines'+(split?' split':'')+'">'+lines.map(x=>'<div>'+esc(x||' ')+'</div>').join('')+'</div></div>':
+ '<button class="emptyNotice" onclick="editAnnouncement()">+ 공지 작성</button>')+
+ '<div id="displayGroups">'+nums(1,L.n).map(boardGroup).join('')+'</div></div></section></div>'
+}
+function scheduleBoard(){
+ if(page!==5)return
+ cancelAnimationFrame(fitTicket)
+ fitTicket=requestAnimationFrame(fitBoard)
+}
+function fitBoard(){
+ const content=$('#displayContent'),groups=$('#displayGroups')
+ if(!content||!content.clientWidth)return
+ const wide=content.clientWidth>760
+ let best=0,cols=1
+ const sizes=wide?(team?[3,2,4,1,5,6]:[3,6,4,2,5,1,7,8]):[content.clientWidth>600?2:1]
+ for(const c of sizes){
+  if(c>L.n||c>Math.floor(content.clientWidth/(team?290:145))&&c>1)continue
+  groups.style.setProperty('--columns',c)
+  let low=wide?15:18,high=wide?Math.min(64,Math.round(content.clientWidth/26)):18
+  while(low<high){
+   const mid=Math.ceil((low+high)/2)
+   content.style.fontSize=mid+'px'
+   if(content.scrollHeight<=content.clientHeight+1&&content.scrollWidth<=content.clientWidth+1)low=mid
+   else high=mid-1
+  }
+  if(low>best){cols=c;best=low}
+ }
+ groups.style.setProperty('--columns',cols)
+ content.style.fontSize=Math.max(14,best+boardSize)+'px'
+}
+function resizeBoard(step){boardSize=step?Math.min(24,Math.max(-12,boardSize+2*step)):0;fitBoard()}
+async function projectBoard(){
+ presenting=true
+ document.body.classList.add('projecting')
+ $('#displayContent').scrollTop=0
+ scheduleBoard()
+ try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen?.()}catch{}
+ scheduleBoard()
+}
+function endBoard(){
+ presenting=false
+ document.body.classList.remove('projecting')
+ if(document.fullscreenElement===document.documentElement)document.exitFullscreen().catch(()=>{})
+ scheduleBoard()
+}
+document.addEventListener('fullscreenchange',()=>{
+ if(presenting&&!document.fullscreenElement)endBoard()
+ scheduleBoard()
+})
+window.addEventListener('keydown',e=>{
+ if(!presenting)return
+ if(e.key==='Escape')endBoard()
+ else if(!e.ctrlKey&&!e.metaKey&&['+','=','-','0'].includes(e.key))resizeBoard(e.key==='0'?0:e.key==='-'?-1:1)
+})
+window.addEventListener('resize',scheduleBoard)
+
 function render(){sync();let scroll=$('#list')?.scrollTop||0,left=$('#list')?.scrollLeft||0
-app.innerHTML='<header class="top"><div class="frame flex"><nav>'+['리그 준비','예선 경기','본선 대진','회원 관리'].map((label,i)=>btn(I(['home','game','cup','user'][i])+label,'go('+i+')',page===i?'active':'')).join('')+'</nav><div class="actions flex"><span class="save flex">'+I('cloud')+(saved?'자동 저장':'저장 불가')+'</span>'+btn(I('add')+'새 리그','newLeague()')+btn('저장·백업','menu()','soft')+'</div></div></header><main class="frame">'+(!saved?'<p class="note warn">임시 저장을 사용할 수 없습니다. 서버 저장 완료를 확인하고 창을 닫으세요.</p>':'')+([setup,prelim,finals,members,viewPlan][page]())+'</main>'
-if($('#list')){listRender();$('#list').scrollTop=scroll;if(page===3)$('#list').scrollLeft=left}if(page===2&&L.ko||page===4&&document.querySelector('#treeCanvas'))fitTree()}
+app.innerHTML='<header class="top"><div class="frame flex"><nav>'+btn(I('announce')+'공지사항','go(5)',page===5?'active':'')+['리그 준비','예선 경기','본선 대진','회원 관리'].map((label,i)=>btn(I(['home','game','cup','user'][i])+label,'go('+i+')',page===i?'active':'')).join('')+'</nav><div class="actions flex"><span class="save flex">'+I('cloud')+(saved?'자동 저장':'저장 불가')+'</span>'+btn(I('add')+'새 리그','newLeague()')+btn('저장·백업','menu()','soft')+'</div></div></header><main class="frame">'+(!saved?'<p class="note warn">임시 저장을 사용할 수 없습니다. 서버 저장 완료를 확인하고 창을 닫으세요.</p>':'')+([setup,prelim,finals,members,viewPlan,noticePage][page]())+'</main>'
+if(page===5)scheduleBoard();if($('#list')){listRender();$('#list').scrollTop=scroll;if(page===3)$('#list').scrollLeft=left}if(page===2&&L.ko||page===4&&document.querySelector('#treeCanvas'))fitTree()}
 function commit(msg){save();closeDlg();render();if(msg)toast(msg)}
-function go(p){if(p===3&&page!==3)regional=false;page=p;filter=filterG='';closeDlg();render();window.scrollTo(0,0)}
+function go(p){if(presenting&&p!==5)endBoard();if(p===3&&page!==3)regional=false;page=p;filter=filterG='';closeDlg();render();window.scrollTo(0,0)}
 function clearResults(){L.scores={};L.ko=null;L.lot={};L.manual={};cur=0}
 function editOk(){if(playing()&&!confirm('배정을 변경하면 이 종목의 예선과 본선 결과가 초기화됩니다. 계속할까요?'))return false;clearResults();return true}
 function mode(m){if(m===state.mode)return;const previous=L.att;state.mode=m;sync();if(!L.att.length&&!L.entries.length)L.att=previous.slice();cur=0;filter=filterG='';commit()}
-function newLeague(){if(dirty||sending)return toast("저장 완료 후 다시 시도하세요.");if(!confirm('운영진 공동 기록에서 회원 명단만 유지하고 개인전과 단체전의 배정 및 경기 결과를 모두 비울까요? 기존 기록은 저장·백업의 지난 리그에 자동 보관됩니다.'))return;archiveNext=true;state.gradeBasis='g';state.leagues=formats.map(()=>blank());state.date=wed();cur=0;save();go(0)}
+function newLeague(){if(dirty||sending)return toast("저장 완료 후 다시 시도하세요.");if(!confirm('운영진 공동 기록에서 회원 명단만 유지하고 공지사항과 개인전과 단체전의 배정 및 경기 결과를 모두 비울까요? 기존 기록은 저장·백업의 지난 리그에 자동 보관됩니다.'))return;archiveNext=true;state.announcement='';state.gradeBasis='g';state.leagues=formats.map(()=>blank());state.date=wed();cur=0;save();go(0)}
 function setN(n){if(L.entries.some(e=>e.t>n)){if(!confirm('줄어드는 조의 배정이 풀립니다. 참석 명단을 유지하고 조 수를 줄일까요?')||!editOk())return render();L.entries=L.entries.filter(e=>e.t<=n)}if(L.byes.some(s=>+s.split('-')[0]>n))L.byes=[];L.n=n;commit()}
 function setK(k){if(L.ko&&!confirm('본선 대진과 본선 결과를 지우고 진출 수를 바꿀까요?'))return render();L.ko=null;L.k=k;L.byes=[];commit()}
 function koSelect(){return '<select aria-label="본선 진출 수" onchange="setK(+this.value)">'+nums(2,Math.max(32,L.k,L.entries.length)).map(n=>opt(n,n===2?'결승 (2'+unit+')':n+'강',L.k)).join('')+'</select>'}
@@ -619,6 +755,7 @@ function delMember(id){
 function menu(){modal('저장·백업 및 인쇄','<div class="stack"><p>회원 명단과 개인전·단체전 기록은 서버에 자동 저장됩니다. 상단에 저장 완료가 표시되면 다른 기기에서도 이어갈 수 있습니다.</p><p>전체 백업 저장을 누르면 이 기기에 별도 파일이 저장됩니다.</p>'+btn('지난 리그','archives()')+btn('전체 백업 저장','backup()','primary')+(localItem(key)?btn('이 기기의 이전 기록으로 교체','importLegacy()'):'')+btn('백업 불러오기',"document.getElementById('file').click()")+'<input type="file" accept=".json" id="file" hidden onchange="restore(this)">'+btn(I('print')+'현재 화면 인쇄','closeDlg();window.print()')+btn('공용 비밀번호 변경','changePassword()','soft')+btn('잠그기 · 로그아웃','lockLeague()','danger')+'</div>')}
 function backup(snapshot=state){let a=document.createElement('a');a.download='수요리그_'+snapshot.date+'_'+new Date().toLocaleTimeString('en-GB',{hour12:false}).replace(/:/g,'')+'.json' ;a.href=URL.createObjectURL(new Blob([JSON.stringify({type:key,state:snapshot})],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);closeDlg()}
 function valid(s){const id=x=>typeof x==='string'&&/^[a-z0-9]{1,32}$/.test(x),unique=a=>new Set(a).size===a.length
+if(s.announcement!==undefined&&(typeof s.announcement!=='string'||s.announcement.length>3000))return false
 if((s.gradeBasis!==undefined&&!['g','r'].includes(s.gradeBasis))||!Array.isArray(s.members)||!Array.isArray(s.leagues)||!Number.isInteger(s.mode)||s.mode<0||s.mode>=s.leagues.length||!/^\d{4}-\d\d-\d\d$/.test(s.date)||![2,formats.length].includes(s.leagues.length)||!unique(s.members.map(m=>m.id))||!s.members.every(m=>id(m.id)&&typeof m.name==='string'&&levels.includes(m.g)&&typeof m.r==='string'))return false
 return s.leagues.every((l,i)=>{let ids=l.entries.map(e=>e.id)
 let sane=x=>x&&typeof x==='object'&&!Array.isArray(x)
@@ -948,8 +1085,9 @@ function ruleInfo(){
   return '<p>'+text+' '+tieRule()+' <a class="rulelink" href="https://volvoseokwon-alt.github.io/jangyupingpong/" target="_blank" rel="noopener">경기원칙 보기</a></p>'
 }
 function byeLine(){
- if(!byeCount())return '<div class="byeline noprint">'+planButton()+'</div>'
- return '<div class="byeline noprint">'+planButton()+byeButton('small')+'<span>'+ (L.byes.length?L.byes.map(byeLabel).join(' · '):'조별 순위와 조 이름순으로 '+byeCount()+unit+' 자동 배정')+'</span></div>'
+ const boardBtn=btn('공지 · 조 편성 보기','go(5)','soft small')
+ if(!byeCount())return '<div class="byeline noprint">'+boardBtn+planButton()+'</div>'
+ return '<div class="byeline noprint">'+boardBtn+planButton()+byeButton('small')+'<span>'+ (L.byes.length?L.byes.map(byeLabel).join(' · '):'조별 순위와 조 이름순으로 '+byeCount()+unit+' 자동 배정')+'</span></div>'
 }
 function subhead(title){return '<div class="between wrap"><div><h2>'+title+'</h2><p>'+esc(state.date)+' · '+format.label+' · '+basisName()+(page===2?'':' · '+(L.win*2-1)+'판 '+L.win+'선승')+'</p></div><div class="flex noprint">'+koSelect()+ib('print','인쇄','window.print()')+'</div></div>'}
 function empty(){return '<div class="panel empty"><h2>먼저 조를 배정하세요.</h2><p>리그 준비에서 경기 방식을 선택하고 참가자를 배정하세요.</p>'+btn('리그 준비','go(0)','primary')+'</div>'}
