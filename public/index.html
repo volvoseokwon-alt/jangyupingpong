@@ -1284,14 +1284,18 @@ function groupPrintButton(){
 }
 function groupSheet(t){
  const rows=table(t),n=rows.length
- const left=team?350:185,summary=90,col=(1000-left-summary*2)/n
+ const left=140,summary=90,col=(1000-left-summary*2)/n
  const top=97,h=345/n
  const text=(x,y,value,size,width,weight=600)=>{
   const fit=Math.min(size,width/Math.max(1,Array.from(value).reduce((w,c)=>w+(c.charCodeAt(0)>255?1:0.58),0)))
   return '<text x="'+x+'" y="'+(y+fit*.34)+'" font-size="'+fit+'" font-weight="'+weight+'">'+esc(value)+'</text>'
  }
- const caption=e=>team?e.name:person(e.ids[0]).name
- const gradeName=id=>person(id).name+' '+leagueGrade(person(id))
+ const caption=e=>{
+  const players=e.ids.map(person)
+  if(!team)return players[0].name
+  // Keep roster order when the strongest players share a grade.
+  return players.reduce((best,p)=>assignmentGrade(p)<assignmentGrade(best)?p:best).name
+ }
  let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 1004 445" text-anchor="middle" role="img" aria-label="'+groupLabel(t)+' 경기 기록표">'
  s+=text(42,23,groupLabel(t),33,82,800)+text(180,23,'수요리그 기록표',22,175)
  s+=text(800,23,state.date+'   ·   '+format.label+'   ·   '+basisName(),20,400)
@@ -1301,17 +1305,12 @@ function groupSheet(t){
  for(let i=0;i<=n;i++)d+='M'+(left+i*col)+' 48V442'
  for(let i=0;i<n;i++)d+='M0 '+(top+i*h)+'H1000'
  s+='<path d="'+d+'M910 48V442" stroke="black" stroke-width="1.6" fill="none"/>'
- s+=text(left/2,72,team?'팀 / 선수':'선수 / 부수',21,left-8)+text(865,72,'승/패',21,80)+text(955,72,'순위',21,80)
+ s+=text(left/2,72,team?'대표 선수':'선수',21,left-8)+text(865,72,'승/패',21,80)+text(955,72,'순위',21,80)
  rows.forEach((e,i)=>{
   const y=top+(i+.5)*h
-  s+=text(left+(i+.5)*col,72,caption(e),22,col-6)
-  if(!team)s+=text(left/2,y,gradeName(e.ids[0]),Math.min(23,h*.66),left-10)
-  else{
-   const lines=[caption(e)]
-   for(let k=0;k<e.ids.length;k+=3)lines.push(e.ids.slice(k,k+3).map(gradeName).join(' · '))
-   const step=Math.min(25,h/(lines.length+.15))
-   lines.forEach((v,j)=>s+=text(left/2,y+(j-(lines.length-1)/2)*step,v,Math.min(j?18:22,step*.83),left-12,j?500:800))
-  }
+  const label=caption(e)
+  s+=text(left+(i+.5)*col,72,label,24,col-6)
+  s+=text(left/2,y,label,Math.min(25,h*.66),left-10)
  })
  return s+'</svg>'
 }
