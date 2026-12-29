@@ -1285,7 +1285,10 @@ function groupPrintButton(){
 function groupSheet(t){
  const rows=table(t),n=rows.length
  const left=140,summary=90,col=(1000-left-summary*2)/n
- const top=97,h=345/n
+ const games=matches(t)
+ const cols=Math.min(games.length||1,n<=7?5:n<=9?6:7)
+ const lines=Math.ceil(games.length/cols),pitch=Math.min(n<=7?23:19,185/(lines||1))
+ const top=77,bottom=442-(lines?lines*pitch+8:0),h=(bottom-top)/n
  const text=(x,y,value,size,width,weight=600)=>{
   const fit=Math.min(size,width/Math.max(1,Array.from(value).reduce((w,c)=>w+(c.charCodeAt(0)>255?1:0.58),0)))
   return '<text x="'+x+'" y="'+(y+fit*.34)+'" font-size="'+fit+'" font-weight="'+weight+'">'+esc(value)+'</text>'
@@ -1297,22 +1300,33 @@ function groupSheet(t){
   return players.reduce((best,p)=>assignmentGrade(p)<assignmentGrade(best)?p:best).name
  }
  let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 1004 445" text-anchor="middle" role="img" aria-label="'+groupLabel(t)+' 경기 기록표">'
- s+=text(42,23,groupLabel(t),33,82,800)+text(180,23,'수요리그 기록표',22,175)
- s+=text(800,23,state.date+'   ·   '+format.label+'   ·   '+basisName(),20,400)
- s+='<path fill="#ededed" d="M0 48H1000V97H0Z"/>'
+ const labels=new Map(rows.map(e=>[e.id,caption(e)]))
+ s+=text(42,18,groupLabel(t),30,82,800)+text(180,18,'수요리그 기록표',22,175)
+ if(games.length)s+=text(445,18,'경기 순서  1 ~ '+games.length+'번',18,255)
+ s+=text(800,18,state.date+'   ·   '+format.label+'   ·   '+basisName(),20,400)
+ s+='<path fill="#ededed" d="M0 37H1000V77H0Z"/>'
  for(let i=0;i<n;i++)s+='<rect x="'+(left+i*col)+'" y="'+(top+i*h)+'" width="'+col+'" height="'+h+'" fill="#cfcfcf"/>'
- let d='M0 48H1000V442H0Z'
- for(let i=0;i<=n;i++)d+='M'+(left+i*col)+' 48V442'
+ let d='M0 37H1000V'+bottom+'H0Z'
+ for(let i=0;i<=n;i++)d+='M'+(left+i*col)+' 37V'+bottom
  for(let i=0;i<n;i++)d+='M0 '+(top+i*h)+'H1000'
- s+='<path d="'+d+'M910 48V442" stroke="black" stroke-width="1.6" fill="none"/>'
- s+=text(left/2,72,team?'대표 선수':'선수',21,left-8)+text(865,72,'승/패',21,80)+text(955,72,'순위',21,80)
+ s+='<path d="'+d+'M910 37V'+bottom+'" stroke="black" stroke-width="1.6" fill="none"/>'
+ s+=text(left/2,57,team?'대표 선수':'선수',21,left-8)+text(865,57,'승/패',21,80)+text(955,57,'순위',21,80)
  rows.forEach((e,i)=>{
   const y=top+(i+.5)*h
-  const label=caption(e)
-  s+=text(left+(i+.5)*col,72,label,24,col-6)
+  const label=labels.get(e.id)
+  s+=text(left+(i+.5)*col,57,label,24,col-6)
   s+=text(left/2,y,label,Math.min(25,h*.66),left-10)
  })
- return s+'</svg>'
+ const width=1000/cols,font=Math.min(17,pitch*.78)
+ s+='<g class="gameOrder">'
+ games.forEach((m,i)=>{
+  const row=Math.floor(i/cols),x=i%cols*width,y=bottom+8+(row+.5)*pitch
+  const tag=Math.max(26,font*2)
+  s+='<rect x="'+(x+1)+'" y="'+(y-pitch*.46)+'" width="'+tag+'" height="'+(pitch*.92)+'" fill="#e1e5eb"/>'
+  s+=text(x+1+tag/2,y,String(i+1),font,tag-2,800)
+  s+=text(x+(width+tag)/2,y,labels.get(m.a)+'–'+labels.get(m.b),font,width-tag-8,500)
+ })
+ return s+'</g></svg>'
 }
 function printGroups(){
  const ts=tables()
