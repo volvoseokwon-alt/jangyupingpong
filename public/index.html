@@ -114,7 +114,7 @@ body:has(.treeFrame) main.frame{max-width:1660px;width:96%}
 .gradeTabs.leagueBasis button{flex:1;padding:0 5px}
 .side .tools select{max-width:48%}
 .teamBlock p{word-break:keep-all;overflow-wrap:anywhere}
-#noticeInput{width:100%;font:inherit;line-height:1.65;resize:vertical;color:#15233c;border:1px solid #b9c6dc;border-radius:10px;padding:12px;min-height:145px;max-height:53dvh}
+#noticeChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#noticeChoices select{width:100%;min-width:0;padding-left:8px;font-size:15px}#noticeChoices .field{min-width:0}#noticeEditor p{font-size:14px}#noticeInput{width:100%;font:inherit;line-height:1.65;resize:vertical;color:#15233c;border:1px solid #b9c6dc;border-radius:10px;padding:12px;min-height:145px;max-height:53dvh}
 main.frame:has(.noticePage){max-width:none;width:97%;padding:12px 0}
 .noticeTools{margin:0 2px 12px}
 #displayBoard{display:flex;flex-direction:column;background:#e3eaf4;color:#0a1830;border-radius:16px;overflow:hidden;height:calc(100dvh - 206px);min-height:420px}
@@ -176,6 +176,16 @@ body.projecting{overflow:hidden}
 #awardError{color:#bb263b}
 #awardMain:not(:has(.awardRow:not([hidden]))),#awardEvents:empty{display:none}
 @media(max-width:650px){.awards{align-items:flex-start}.awardLines{display:grid;gap:4px}.stack>.between:has(button[onclick="awardList()"])>.flex{flex-wrap:wrap}}
+#groupSheets{display:none}
+@media print{
+ @page groupPaper{size:A4 portrait;margin:9mm}
+ body:has(#groupSheets){page:groupPaper;margin:0!important;padding:0!important;background:white;min-height:0;height:auto;overflow:visible}
+ body:has(#groupSheets)>:not(#groupSheets){display:none!important}
+ #groupSheets{display:block;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ #groupSheets>div{display:grid;grid-template-rows:repeat(3,89mm);gap:4mm;break-inside:avoid}
+ #groupSheets>div+div{break-before:page}
+ #groupSheets svg{display:block;width:100%;height:89mm;max-width:none;fill:black;stroke:none;font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;letter-spacing:normal}
+}
 </style></head><body>
 <div id="syncLine" role="status" aria-live="polite"></div><div id="app"></div><dialog id="dlg"></dialog><div class="notice" role="status" hidden id="toast"></div>
 <script>
@@ -561,16 +571,74 @@ const firstNotice=`1. 단식3판,복식 단판
 4. 상위 2팀 본선진출`
 const noticeText=()=>state.announcement??firstNotice
 let presenting=false,showBoardGrades=true,boardSize=0,fitTicket
+function noticeParts(raw){
+ const values={single:'',double:'',finish:'',block:'',advance:'',kind:team?'팀':'명'},extra=[]
+ const duration='(단판|1판|3판|5판|7판)'
+ const rule=new RegExp('^(?:단식'+duration+')?(?:,?복식'+duration+')?$')
+ for(const line of raw.split('\n')){
+  const v=line.replace(/^\s*\d+[.)]\s*/,'').replace(/\s/g,'')
+  let m=rule.exec(v)
+  if(m&&(m[1]||m[2])&&!values.single&&!values.double){
+   values.single=m[1]||'';values.double=m[2]||''
+  }else if((m=/^승패결정(?:시|후|후에도)복식(진행안함|미진행|진행|진행함)$/.exec(v))&&!values.finish){
+   values.finish=['미진행','진행안함'].includes(m[1])?'skip':'play'
+  }else if((m=/^([1-5])번단식(?:출전자)?복식(?:출전)?불가$/.exec(v))&&!values.block)values.block=m[1]
+  else if(v==='복식출전제한없음'&&!values.block)values.block='free'
+  else if((m=/^(?:각조|조별)?상위(\d+)(팀|명)본선진출$/.exec(v))&&+m[1]>0&&+m[1]<=600&&!values.advance){
+   values.advance=m[1];values.kind=m[2]
+  }else if((m=/^전원본선진출$/.exec(v))&&!values.advance)values.advance='all'
+  else extra.push(line)
+ }
+ return {values,extra:extra.join('\n').trim()}
+}
 function editAnnouncement(){
- modal('공지사항 수정','<form id="noticeEditor" class="stack"><label class="field">공지 내용<textarea id="noticeInput" rows="8" maxlength="3000" placeholder="전달할 내용을 입력하세요."></textarea></label><p>줄바꿈이 화면에 반영됩니다. 상품 안내는 상품 설정에서 자동으로 반영됩니다.</p><div class="between"><button type="button" onclick="closeDlg()">취소</button><button type="submit" class="primary grow">공지 저장</button></div></form>')
- const field=$('#noticeInput')
+ const {values}=noticeParts(noticeText())
+ const select=(key,label,choices)=>'<label class="field">'+label+'<select id="nc_'+key+'">'+choices.map(([v,s])=>opt(v,s,values[key])).join('')+'</select></label>'
+ const blank=['','표시 안 함'],games=[blank,...['단판','3판','5판','7판'].map(x=>[x,x])]
+ for(const k of ['single','double'])if(values[k]==='1판')values[k]='단판'
+ const ranks=nums(1,Math.max(12,Number(values.advance)||0,...tables().map(t=>table(t).length)))
+ modal('공지사항 수정','<form id="noticeEditor" class="stack"><div id="noticeChoices">'+
+ select('single','단식',games)+select('double','복식',games)+
+ select('finish','승패 결정 후 복식',[blank,['skip','진행 안 함'],['play','계속 진행']])+
+ select('block','복식 출전 제한',[blank,['free','제한 없음'],...nums(1,5).map(i=>[i,i+'번 단식 불가'])])+
+ select('advance','본선 진출',[blank,...ranks.map(i=>[i,'상위 '+i]),['all','전원']])+
+ select('kind','진출 단위',[['팀','팀'],['명','명']])+
+ '</div><p>선택하면 아래 공지에 반영됩니다. 경기 설정은 그대로 유지됩니다.</p>'+
+ '<label class="field">공지 내용 · 직접 입력<textarea id="noticeInput" rows="5" maxlength="3000" placeholder="공지 내용을 자유롭게 작성하거나 추가하세요."></textarea></label>'+
+ '<p>상품 안내는 상품 설정에서 자동으로 추가됩니다.</p><div class="between"><button type="button" onclick="closeDlg()">취소</button><button type="submit" class="primary grow">공지 저장</button></div></form>')
+ const field=$('#noticeInput'),control=k=>$('#nc_'+k)
  field.value=noticeText()
+ function updateUnits(){
+  control('kind').disabled=['','all'].includes(control('advance').value)
+ }
+ updateUnits()
+ field.oninput=()=>{
+  const parsed=noticeParts(field.value).values
+  for(const k of Object.keys(parsed)){
+   const value=parsed[k]==='1판'?'단판':parsed[k]
+   if(k==='advance'&&value&&!Array.from(control(k).options).some(o=>o.value===value))control(k).add(new Option('상위 '+value,value))
+   if(k!=='kind'||parsed.advance)control(k).value=value
+  }
+  updateUnits()
+ }
+ $('#noticeChoices').onchange=()=>{
+  const {extra}=noticeParts(field.value)
+  const {single,double,finish,block,advance,kind}=Object.fromEntries(Object.keys(values).map(k=>[k,control(k).value]))
+  const lines=[[single&&'단식 '+single,double&&'복식 '+double].filter(Boolean).join(', '),
+   finish&&(finish==='play'?'승패 결정 후에도 복식 진행':'승패 결정 시 복식 진행 안 함'),
+   block&&(block==='free'?'복식 출전 제한 없음':block+'번 단식 복식 불가'),
+   advance&&(advance==='all'?'전원 본선 진출':'상위 '+advance+kind+' 본선 진출')].filter(Boolean)
+  field.value=[...lines.map((v,i)=>(i+1)+'. '+v),extra].filter(Boolean).join('\n')
+  updateUnits()
+  field.setCustomValidity('')
+ }
  $('#noticeEditor').onsubmit=e=>{
   e.preventDefault()
+  if(field.value.length>3000){field.setCustomValidity('공지 내용을 3,000자 이내로 줄여 주세요.');field.reportValidity();return}
   state.announcement=field.value.trim()
   commit('공지 내용을 반영했습니다.')
  }
- field.focus()
+ field.addEventListener('input',()=>field.setCustomValidity(''))
 }
 function boardGroup(t){
  const group=table(t)
@@ -583,7 +651,7 @@ function noticePage(){
  const split=lines.length>=4&&lines.every(x=>x.length<=30)
  const info=esc(state.date)+' · '+format.label+' · '+basisName()
  return '<div class="noticePage"><div class="between wrap noticeTools"><h2>공지사항 · 조 편성</h2><div class="flex wrap">'+
- awardButton()+btn(I('edit')+'공지 수정','editAnnouncement()','soft')+btn('조 편성 수정','go(0)')+
+ awardButton()+btn(I('edit')+'공지 수정','editAnnouncement()','soft')+btn('조 편성 수정','go(0)')+groupPrintButton()+
  btn('전체화면','projectBoard()','primary','id="projectBtn"')+'</div></div>'+
  '<section id="displayBoard"><div class="screenBar"><strong>수요리그</strong><span>'+info+'</span><div class="flex">'+
  btn(showBoardGrades?'부수 숨기기':'부수 보기','showBoardGrades=!showBoardGrades;render()','small')+
@@ -1210,8 +1278,60 @@ function ruleInfo(){
   const text=L.points?pointsRule():team?targetWins+'승을 먼저 거두면 팀 경기를 마치고, 이긴 팀 경기 수로 순위를 정합니다.':'승수가 많은 선수가 먼저 올라갑니다.'
   return '<p>'+text+' '+tieRule()+' <a class="rulelink" href="https://volvoseokwon-alt.github.io/jangyupingpong/" target="_blank" rel="noopener">경기원칙 보기</a></p>'
 }
+function groupPrintButton(){
+ return btn(I('print')+'조 편성 인쇄','printGroups()','small noprint','title="A4 세로 한 장에 3개 조씩 인쇄"')
+}
+function groupSheet(t){
+ const rows=table(t),n=rows.length
+ const left=team?350:185,summary=90,col=(1000-left-summary*2)/n
+ const top=97,h=345/n
+ const text=(x,y,value,size,width,weight=600)=>{
+  const fit=Math.min(size,width/Math.max(1,Array.from(value).reduce((w,c)=>w+(c.charCodeAt(0)>255?1:0.58),0)))
+  return '<text x="'+x+'" y="'+(y+fit*.34)+'" font-size="'+fit+'" font-weight="'+weight+'">'+esc(value)+'</text>'
+ }
+ const caption=e=>team?e.name:person(e.ids[0]).name
+ const gradeName=id=>person(id).name+' '+leagueGrade(person(id))
+ let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 1004 445" text-anchor="middle" role="img" aria-label="'+groupLabel(t)+' 경기 기록표">'
+ s+=text(42,23,groupLabel(t),33,82,800)+text(180,23,'수요리그 기록표',22,175)
+ s+=text(800,23,state.date+'   ·   '+format.label+'   ·   '+basisName(),20,400)
+ s+='<path fill="#ededed" d="M0 48H1000V97H0Z"/>'
+ for(let i=0;i<n;i++)s+='<rect x="'+(left+i*col)+'" y="'+(top+i*h)+'" width="'+col+'" height="'+h+'" fill="#cfcfcf"/>'
+ let d='M0 48H1000V442H0Z'
+ for(let i=0;i<=n;i++)d+='M'+(left+i*col)+' 48V442'
+ for(let i=0;i<n;i++)d+='M0 '+(top+i*h)+'H1000'
+ s+='<path d="'+d+'M910 48V442" stroke="black" stroke-width="1.6" fill="none"/>'
+ s+=text(left/2,72,team?'팀 / 선수':'선수 / 부수',21,left-8)+text(865,72,'승/패',21,80)+text(955,72,'순위',21,80)
+ rows.forEach((e,i)=>{
+  const y=top+(i+.5)*h
+  s+=text(left+(i+.5)*col,72,caption(e),22,col-6)
+  if(!team)s+=text(left/2,y,gradeName(e.ids[0]),Math.min(23,h*.66),left-10)
+  else{
+   const lines=[caption(e)]
+   for(let k=0;k<e.ids.length;k+=3)lines.push(e.ids.slice(k,k+3).map(gradeName).join(' · '))
+   const step=Math.min(25,h/(lines.length+.15))
+   lines.forEach((v,j)=>s+=text(left/2,y+(j-(lines.length-1)/2)*step,v,Math.min(j?18:22,step*.83),left-12,j?500:800))
+  }
+ })
+ return s+'</svg>'
+}
+function printGroups(){
+ const ts=tables()
+ if(!ts.length)return toast('먼저 조를 배정하세요.')
+ document.getElementById('groupSheets')?.remove()
+ const root=document.createElement('div')
+ root.id='groupSheets'
+ for(let i=0;i<ts.length;i+=3){
+  const sheet=document.createElement('div')
+  sheet.innerHTML=ts.slice(i,i+3).map(groupSheet).join('')
+  root.append(sheet)
+ }
+ document.body.append(root)
+ window.addEventListener('afterprint',()=>root.remove(),{once:true})
+ window.print()
+}
+
 function byeLine(){
- const boardBtn=btn('공지 · 조 편성 보기','go(5)','soft small')
+ const boardBtn=btn('공지 · 조 편성 보기','go(5)','soft small')+groupPrintButton()
  if(!byeCount())return '<div class="byeline noprint">'+boardBtn+planButton()+'</div>'
  return '<div class="byeline noprint">'+boardBtn+planButton()+byeButton('small')+'<span>'+ (L.byes.length?L.byes.map(byeLabel).join(' · '):'조별 순위와 조 이름순으로 '+byeCount()+unit+' 자동 배정')+'</span></div>'
 }
