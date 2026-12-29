@@ -1,0 +1,8 @@
+{
+ "name":"jangyu-wed-league",
+ "main":"worker.mjs",
+ "compatibility_date":"2026-06-01",
+ "assets":{"directory":"./public","run_worker_first":["/api/*"]},
+ "d1_databases":[{"binding":"DB","database_name":"jangyu-wed-league-records"}],
+ "preview_urls":false
+}
