@@ -186,6 +186,15 @@ body.projecting{overflow:hidden}
  #groupSheets>div+div{break-before:page}
  #groupSheets svg{display:block;width:100%;height:89mm;max-width:none;fill:black;stroke:none;font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;letter-spacing:normal}
 }
+@media screen{
+.teamBlock:has(.moveGrip){cursor:grab;user-select:none;-webkit-user-select:none;position:relative}
+.teamBlock button.moveGrip{touch-action:none;cursor:grab;color:#556b89;font-size:22px;line-height:1;flex:none;padding:0;width:23px;min-height:40px;border:none;background:transparent}
+.teamBlock button.moveGrip:hover{background:#ebf1ff;color:#234cc6}
+.draggingTeam{opacity:.4}
+.court.dropTarget{outline:3px solid #2457de;background:#edf3ff}
+.teamGhost{pointer-events:none;position:fixed;z-index:9999;width:min(265px,80vw);padding:12px;background:white;color:#17326a;font-size:15px;font-weight:700;border:2px solid #285add;border-radius:12px;box-shadow:0 6px 24px #10276030;overflow-wrap:anywhere}
+@media(max-width:740px){.teamBlock:has(.moveGrip){padding-left:28px}.teamBlock button.moveGrip{position:absolute;left:-5px;top:0;width:30px}}
+}
 </style></head><body>
 <div id="syncLine" role="status" aria-live="polite"></div><div id="app"></div><dialog id="dlg"></dialog><div class="notice" role="status" hidden id="toast"></div>
 <script>
@@ -733,11 +742,88 @@ return '<div class="hero">'+art+'<div class="headline flex"><h1>수요리그</h1
 '<div class="layout"><aside class="side"><div><div class="between"><h2>참석자 선택 <span class="count">'+L.att.length+' / '+state.members.length+'명</span></h2>'+ib('add','회원 추가','memberForm()','soft small')+'</div>'+basisControl()+searchBox()+'<div class="between">'+btn('전체 선택','attendance(true)','plain blue small')+btn('선택 해제','attendance(false)','plain muted small')+'</div></div><div class="list" id="list"></div></aside>'+
 '<div class="board"><div class="between boardHead"><div class="flex"><h2>조 배정</h2><span class="meta">'+(team?'팀당 '+sizeText(format)+' · '+(L.points?format.games+'경기':targetWins+'승 선착'):'개인전')+' · '+(L.win*2-1)+'판 '+L.win+'선승</span></div><div class="flex">'+btn(I('reset')+'초기화','resetTables()','small')+btn(I('shuffle')+'자동 배정','autoDialog()','soft small')+'</div></div>'+byeLine()+'<div class="courts">'+nums(1,L.n).map(court).join('')+'</div>'+
 '<div class="panel foot"><div class="flex"><strong>배정 <span class="blue">'+L.entries.flatMap(e=>e.ids).length+'명</span></strong><i class="sep"></i><small>미배정 '+(L.att.length-L.entries.flatMap(e=>e.ids).length)+'명</small></div>'+btn(I('play')+(playing()?'예선 계속':'예선 시작'),'start()','primary')+'</div></div></div>'}
+function moveTeam(id,to){
+ const e=entry(id)
+ if(!team||!e||!Number.isInteger(to)||to<1||to>L.n||e.t===to)return
+ if(!editOk())return
+ const from=e.t
+ e.t=to
+ L.entries=L.entries.filter(x=>x!==e).concat(e)
+ commit(groupLabel(from)+'에서 '+groupLabel(to)+'로 팀을 이동했습니다.')
+}
+function pickGroup(id){
+ const e=entry(id)
+ if(!e)return
+ modal('팀 이동','<div class="stack"><p>'+groupLabel(e.t)+' · '+detail(e)+'</p><strong>이동할 조를 선택하세요.</strong><div class="flex wrap">'+nums(1,L.n).filter(t=>t!==e.t).map(t=>btn(groupLabel(t),"moveTeam('"+id+"',"+t+")","soft")).join('')+'</div></div>')
+}
+function beginTeamDrag(ev,id){
+ if(!ev.isPrimary||ev.button!==0||L.n<2||ev.target.closest('button:not(.moveGrip)'))return
+ const source=ev.currentTarget,handle=ev.target.closest('.moveGrip')||source
+ if(ev.pointerType==='touch'&&handle===source)return
+ const from=source.closest('.court'),pid=ev.pointerId
+ let ghost,target,x=ev.clientX,y=ev.clientY,frame
+ function highlight(){
+  const over=document.elementFromPoint(x,y)?.closest('.court[data-group]')
+  const next=over===from?null:over
+  if(next!==target){
+   target?.classList.remove('dropTarget')
+   target=next
+   target?.classList.add('dropTarget')
+  }
+ }
+ function scroll(){
+  if(!source.isConnected)return end()
+  const dy=y<60?-12:y>innerHeight-60?12:0
+  if(dy){window.scrollBy(0,dy);highlight()}
+  frame=requestAnimationFrame(scroll)
+ }
+ function drag(e){
+  if(e.pointerId!==pid)return
+  x=e.clientX;y=e.clientY
+  if(!ghost){
+   if(Math.hypot(x-ev.clientX,y-ev.clientY)<7)return
+   ghost=document.createElement('div')
+   ghost.className='teamGhost'
+   ghost.textContent=source.querySelector('p').textContent
+   document.body.append(ghost)
+   source.classList.add('draggingTeam')
+   frame=requestAnimationFrame(scroll)
+  }
+  ghost.style.left=Math.max(4,Math.min(x+12,innerWidth-ghost.offsetWidth-5))+'px'
+  ghost.style.top=Math.max(4,y-ghost.offsetHeight-12)+'px'
+  highlight()
+ }
+ function escape(e){if(e.key==='Escape')end()}
+ function end(e){
+  if(e?.pointerId!=null&&e.pointerId!==pid)return
+  handle.removeEventListener('pointermove',drag)
+  for(const event of ['pointerup','pointercancel','lostpointercapture'])handle.removeEventListener(event,end)
+  window.removeEventListener('keydown',escape)
+  window.removeEventListener('blur',end)
+  cancelAnimationFrame(frame)
+  if(!ghost)return
+  ghost.remove()
+  source.classList.remove('draggingTeam')
+  target?.classList.remove('dropTarget')
+  if(e?.type==='pointerup'){
+   handle.addEventListener('click',stop,{capture:true,once:true})
+   function stop(click){click.stopImmediatePropagation();click.preventDefault()}
+   setTimeout(()=>handle.removeEventListener('click',stop,true),400)
+   if(target&&source.isConnected)moveTeam(id,+target.dataset.group)
+  }
+ }
+ handle.setPointerCapture(pid)
+ handle.addEventListener('pointermove',drag)
+ for(const event of ['pointerup','pointercancel','lostpointercapture'])handle.addEventListener(event,end)
+ window.addEventListener('keydown',escape)
+ window.addEventListener('blur',end)
+}
 function courtTeam(t,e){
  const edit="picker("+t+",'"+e.id+"')",remove="drop('"+e.id+"')"
- return '<div class="teamBlock flex"><p class="grow">'+detail(e)+'</p><div class="flex noprint">'+ib('edit','팀 수정',edit,'plain blue')+ib('x','팀 배정 해제',remove,'plain')+'</div></div>'
+ const grip=L.n>1?btn('⠿',"pickGroup('"+e.id+"')",'moveGrip noprint','title="끌어서 이동하거나 눌러서 조 선택" aria-label="'+esc(e.name)+' 이동"'):''
+ return '<div class="teamBlock flex" onpointerdown="beginTeamDrag(event,&quot;'+e.id+'&quot;)">'+grip+'<p class="grow">'+detail(e)+'</p><div class="flex noprint">'+ib('edit','팀 수정',edit,'plain blue')+ib('x','팀 배정 해제',remove,'plain')+'</div></div>'
 }
-function court(t){let q=table(t);return '<section class="court"><div class="between"><h3 class="flex">'+tableIcon+groupLabel(t)+'</h3>'+(team?'':'<small>'+q.length+unit+'</small>')+'</div>'+(team?q.map(e=>courtTeam(t,e)).join(''):q.length?'<div class="chips">'+q.map(e=>btn(title(e)+' '+detail(e)+I('x'),"drop('"+e.id+"')",'chip','title="조에서 제외"')).join('')+'</div>':'')+btn(I('add')+(team?'팀 추가':'선수 선택'),'picker('+t+')','plus')+'</section>'}
+function court(t){let q=table(t);return '<section class="court" data-group="'+t+'"><div class="between"><h3 class="flex">'+tableIcon+groupLabel(t)+'</h3>'+(team?'':'<small>'+q.length+unit+'</small>')+'</div>'+(team?q.map(e=>courtTeam(t,e)).join(''):q.length?'<div class="chips">'+q.map(e=>btn(title(e)+' '+detail(e)+I('x'),"drop('"+e.id+"')",'chip','title="조에서 제외"')).join('')+'</div>':'')+btn(I('add')+(team?'팀 추가':'선수 선택'),'picker('+t+')','plus')+'</section>'}
 let regional=false
 const regionalGrade=m=>m.r.trim().replace(/^(남자|여자)\s*(\d+)\s*부$/, '$1 $2부')||'미등록'
 const leagueGrade=m=>state.gradeBasis==='r'?regionalGrade(m):m.g
