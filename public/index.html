@@ -307,6 +307,15 @@ dialog:has(#pool) #chosen{max-height:12dvh!important}
 .histLine,.histResults button{font-size:12px}.histLine{grid-template-columns:1fr .7fr .85fr 1fr 1.4fr}
 .hist .gradeTabs button,.hist .primary{font-size:13px;padding:0 7px}.hist .gradeTabs{gap:1px}.hist>.between>.flex{gap:6px}.simNote b{display:block}
 }
+@media screen{
+.divisionList.clubColumns{display:grid;grid-template-columns:repeat(4,minmax(155px,1fr));gap:10px;align-items:start;padding-top:0}
+.clubColumns .division.unassigned{grid-column:1/-1;max-width:none}
+.clubColumns .division h3{top:0}
+.clubColumns .division button small{display:block}
+.clubColumns .division button:disabled .ico{display:none}
+.clubColumns .division button:disabled{color:var(--ink);opacity:1}
+@media(max-width:650px){.divisionList.clubColumns{grid-template-columns:repeat(4,minmax(145px,1fr))}.clubColumns .division.unassigned{grid-column:1/3}}
+}
 </style></head><body>
 <div id="syncLine" role="status" aria-live="polite"></div><div id="app"></div><dialog id="dlg"></dialog><div class="notice" role="status" hidden id="toast"></div>
 <script>
@@ -585,7 +594,8 @@ async function bootLeague(){
    }
    s.clubVersion=1
   }
-  if(role==='viewer'){page=5;loadRemote(remote,true);return}
+  if(new URLSearchParams(location.search).get('view')==='demo'){histDemo=true;page=7}
+  if(role==='viewer'){if(page!==7)page=5;loadRemote(remote,true);return}
   let last;try{last=JSON.parse(sessionStorage.getItem(pendingKey)||'null')}catch{}
   if(last?.state?.clubVersion&&checkData(last.state)){
     archiveNext=!!last.archive;rev=remote.revision;updated=remote.at||0;state=last.state;readyCloud=true;sync();render()
@@ -927,17 +937,45 @@ function showTours(){
 const histKinds=['일반 4단 1복','개인전','팀대항전','2단 1복','3단식'], histRanks=['우승','준우승','공동 3위']
 const histPeople=ms=>ms.map(m=>({id:m.id,name:m.name,club:club(m)}))
 let histDemo=false,histTab=0,histPeriod='',histKind=-1,histSearch='',histRows=[],histDetails=[]
-const simulation=[]
-function histSource(){return histDemo?simulation:state.historyLog||[]}
+function sampleSeason(){
+ let seed=20270106
+ function randomize(values){
+  const a=[...values]
+  for(let i=a.length-1;i>0;i--){
+   seed=seed*16807%2147483647
+   const j=Math.floor(seed/2147483647*(i+1));[a[i],a[j]]=[a[j],a[i]]
+  }
+  return a
+ }
+ const ms=[]
+ for(let club=1;club<=4;club++){
+  const group=state.members.filter(m=>m.h1===club).sort((a,b)=>a.name.localeCompare(b.name,'ko'))
+  for(let j=0;j<Math.max(4,group.length);j++)ms.push({id:'s'+club+'p'+j,name:group[j]?.name||('예시 선수 '+club+'-'+(j+1)),club})
+ }
+ const out=[]
+ for(let m=1;m<=6;m++){
+  let w=0
+  for(let d=1;d<=new Date(2027,m,0).getDate();d++){
+   if(new Date(2027,m-1,d).getDay()!==3||w===4)continue
+   const kind=[0,0,1,2][w++],pool=randomize(ms),teams=randomize([1,2,3,4])
+   const places=teams.map((t,i)=>({members:kind===2?pool.filter(p=>p.club===t).slice(0,4):kind===1?[pool[i]]:pool.slice(i*4,i*4+4),team:kind===2?t:0}))
+   out.push({date:'2027-0'+m+'-'+String(d).padStart(2,'0'),kind,places})
+  }
+ }
+ return out
+}
+
+function histSource(){return histDemo?sampleSeason():state.historyLog||[]}
 function histReset(){histPeriod='';histKind=-1;histSearch=''}
-function histStart(demo){histDemo=demo;histReset();render()}
+function histStart(demo){histDemo=demo;const url=new URL(location.href);if(demo)url.searchParams.set('view','demo');else url.searchParams.delete('view');history.replaceState(null,'',url);histReset();render()}
 function histView(i){histTab=i;histSearch='';render()}
 function histPage(){
  const months=[...new Set(histSource().map(x=>x.date.slice(0,7)))].sort()
  const types=[...new Set(histSource().map(x=>x.kind))].sort()
  return `<section class="stack hist"><div class="between wrap"><h2>리그 성적</h2><div class="flex wrap">
- ${btn(I('add')+'본선 결과 기록','captureFinal()','primary')}</div></div>
- <p>본선에서 기록한 입상 결과입니다. 새 리그를 시작해도 유지됩니다.</p>
+ <div class="gradeTabs" role="group" aria-label="성적 구분">${['실제 성적','가상 성적'].map((label,i)=>btn(label,'histStart('+!!i+')','','aria-pressed="'+(histDemo===!!i)+'"')).join('')}</div>
+ ${histDemo||role!=='admin'?'':btn(I('add')+'본선 결과 기록','captureFinal()','primary')}</div></div>
+ ${histDemo?'<div class="simNote"><b>가상 성적 · 2027년 1~6월</b>매월 첫 네 번의 수요일을 기준으로 무작위로 만든 예시입니다. 실제 성적에 저장되지 않습니다.</div>':'<p>관리자가 본선에서 기록한 실제 입상 결과입니다.</p>'}
  <div class="histFilters"><select aria-label="성적 조회 기간" onchange="histPeriod=this.value;histDraw()">${opt('',histDemo?'1~6월 전체':'전체 기간',histPeriod)+months.map(m=>opt(m,m.slice(0,4)+'년 '+Number(m.slice(5))+'월',histPeriod)).join('')}</select>
  ${histTab===2?'':`<select aria-label="성적 종목" onchange="histKind=+this.value;histDraw()">${opt(-1,'전체 종목',histKind)+types.map(i=>opt(i,histKinds[i],histKind)).join('')}</select><div class="search">${I('search')}<input type="search" aria-label="입상자 검색" placeholder="입상자 이름 검색" value="${esc(histSearch)}" oninput="histSearch=this.value;histDraw()"></div>`}
  </div><div id="histStats"></div>
@@ -963,13 +1001,13 @@ function histDraw(){
  const stats=[['경기일',histRows.length+'회'],[q?'검색된 입상자':'입상자',people.size+'명'],['팀대항전',histRows.filter(r=>r.kind===2).length+'회']]
  $('#histStats').innerHTML=stats.map(([l,v])=>'<div><small>'+l+'</small><strong>'+v+'</strong></div>').join('')
  const body=$('#histBody')
- if(!histRows.length){body.innerHTML='<div class="panel empty">'+(!histSource().length?'저장한 성적이 없습니다. 결승 후 본선 결과 기록을 눌러 주세요.':'조건에 맞는 성적이 없습니다.')+'</div>';return}
+ if(!histRows.length){body.innerHTML='<div class="panel empty">'+(!histSource().length?'아직 저장된 실제 성적이 없습니다. 가상 성적에서 예시를 볼 수 있습니다.':'조건에 맞는 성적이 없습니다.')+'</div>';return}
  const note='<p class="histHelp">소속 팀별 성적은 팀대항전 결과만 집계합니다.</p>'
  if(histTab===0){
   const cell=(p,i,r)=>`<div class="histCell">${r.kind===2?'<b>'+p.team+'팀</b>':''}<div>${p.members.map(m=>btn(esc(m.name),"histPerson('"+m.id+"')",q&&matches(m)?'hit':'')).join('')}</div></div>`
   body.innerHTML='<p class="histHelp">이름을 누르면 해당 선수의 입상 내역을 볼 수 있습니다.</p>'+[...new Set(histRows.map(r=>r.date.slice(0,7)))].map(month=>{
    const rows=histRows.filter(r=>r.date.startsWith(month))
-   return `<article class="histMonth"><h3>${month.slice(0,4)}년 ${+month.slice(5)}월 <small>${rows.length}회</small></h3><div class="histWeek histHead"><b>경기일 · 종목</b>${histRanks.map((v,i)=>histBand(i)).join('')}</div>${rows.map(r=>`<div class="histWeek"><div class="histDate"><b>${+r.date.slice(-2)}일 (${'일월화수목금토'[new Date(r.date+'T12:00').getDay()]})</b><span class="hk${r.kind}">${histKinds[r.kind]}</span>${histDemo?'':btn('삭제',"removeHistory('"+r.date+"')",'plain danger small')}</div>${histRanks.map((_,i)=>'<div class="histPlace">'+histBand(i)+r.places.slice(i,i===2?4:i+1).map(p=>cell(p,i,r)).join('')+'</div>').join('')}</div>`).join('')}</article>`
+   return `<article class="histMonth"><h3>${month.slice(0,4)}년 ${+month.slice(5)}월 <small>${rows.length}회</small></h3><div class="histWeek histHead"><b>경기일 · 종목</b>${histRanks.map((v,i)=>histBand(i)).join('')}</div>${rows.map(r=>`<div class="histWeek"><div class="histDate"><b>${+r.date.slice(-2)}일 (${'일월화수목금토'[new Date(r.date+'T12:00').getDay()]})</b><span class="hk${r.kind}">${histKinds[r.kind]}</span>${histDemo||role!=='admin'?'':btn('삭제',"removeHistory('"+r.date+"')",'plain danger small')}</div>${histRanks.map((_,i)=>'<div class="histPlace">'+histBand(i)+r.places.slice(i,i===2?4:i+1).map(p=>cell(p,i,r)).join('')+'</div>').join('')}</div>`).join('')}</article>`
   }).join('')+note
  }else{
   const isTeam=histTab===2
@@ -992,7 +1030,7 @@ function removeHistory(date){
  if(histDemo||!confirm(date+' 입상 기록을 삭제할까요? 본선 대진은 유지됩니다.'))return
  state.historyLog=state.historyLog.filter(x=>x.date!==date);histReset();commit()
 }
-function captureFinal(){
+function captureFinal(){if(histDemo||role!=='admin')return;
  if(!L.ko||!bracket().at(-1)?.[0]?.winner)return modal('본선 결과 기록','<p>'+esc(state.date)+' · '+format.label+' 결승 승자를 먼저 선택해 주세요.</p>'+btn('본선 대진 열기','go(2)','primary'))
  const rounds=bracket(),final=rounds.at(-1)[0],loser=m=>m.winner===m.a?m.b:m.a
  const ids=[final.winner,loser(final),...(rounds.at(-2)||[]).filter(m=>m.winner&&!m.bye).map(loser)].filter(Boolean)
@@ -1020,7 +1058,7 @@ function lockControls(){
  if(role!=='viewer')return
  for(const el of document.querySelectorAll('button,input,select,textarea,[onclick],[onpointerdown],[draggable]')){
  const action=el.getAttribute('onclick')||el.getAttribute('onchange')||el.getAttribute('oninput')||''
- if(/^(go\([1234567]\)|cur=|tourMonth=|tourQuery=|histPeriod=|histKind=|histSearch=|filterG?=|(?:lockLeague|pollCloud|histView|histPerson|histDetail|closeDlg|gradeView|memberLayout|projectBoard|endBoard|scale|switchTree|selectDate|openPlan|printGroups)\()/.test(action))continue
+ if(/^(go\([1234567]\)|cur=|tourMonth=|tourQuery=|histPeriod=|histKind=|histSearch=|filterG?=|(?:lockLeague|pollCloud|histStart|histView|histPerson|histDetail|closeDlg|gradeView|memberLayout|projectBoard|endBoard|scale|switchTree|selectDate|openPlan|printGroups)\()/.test(action))continue
  el.removeAttribute('onclick');el.removeAttribute('onpointerdown');el.removeAttribute('draggable')
  if(el.matches('button,input,select,textarea')){el.disabled=true;el.style.opacity='1';el.style.cursor='default'}
  if(/^(newLeague|menu|captureFinal|removeHistory|editAwards|editAnnouncement|rankOpen|makeKO|byeOpen|undoKO|setFinalLabels|go\(0|memberForm\(\))/.test(action))el.style.display="none"
@@ -1144,7 +1182,12 @@ const assignmentGrade=m=>{
  const n=gradeNumber(m)
  return state.gradeBasis==='r' && n!==99 && /^여(?:자)?\s*\d/.test(regionalGrade(m)) ? n+3 : n
 }
-let byClub=false
+let byClub=true
+function rosterHalf(){
+ const current=half(),other=current==='h1'?'h2':'h1'
+ return state.members.some(m=>m[current])||!state.members.some(m=>m[other])?current:other
+}
+const rosterClub=m=>m[rosterHalf()]||0
 const memberGrade=m=>page===3?(regional?openLabel(m):m.g):leagueGrade(m)
 const gradeOrder=g=>Number(g.match(/\d+/)?.[0]||999)
 function memberLayout(next){
@@ -1154,7 +1197,7 @@ function memberLayout(next){
 }
 function memberCaption(m){
  const second=regional?'김해 '+m.g:m.r?openLabel(m):'오픈 미등록'
- const value=byClub?grade(memberGrade(m)):'<span class="clubTag c'+club(m)+'">'+clubText(club(m))+'</span>'
+ const value=byClub?grade(memberGrade(m).replace(/^오픈 /,'')):'<span class="clubTag c'+rosterClub(m)+'">'+clubText(rosterClub(m))+'</span>'
  return '<span class="grow">'+esc(m.name)+' '+value+'<small>'+esc(second)+'</small></span>'
 }
 function selectBasis(b){
@@ -1193,13 +1236,14 @@ function listRender(){
  const list=$('#list')
  if(page===3){
   const a=state.members.filter(m=>m.name.includes(filter.trim())&&(!filterG||memberGrade(m)===filterG)).sort((a,b)=>a.name.localeCompare(b.name,'ko'))
+  const rosterKey=rosterHalf(),inClub=m=>m[rosterKey]||0
   const clubsOnly=byClub;if(byClub)a.sort((x,y)=>gradeOrder(memberGrade(x))-gradeOrder(memberGrade(y)))
   const groups=(clubsOnly?[1,2,3,4,0]:memberLevels()).map(g=>{
-   const group=a.filter(m=>clubsOnly?club(m)===g:memberGrade(m)===g)
-   if(!group.length)return ''
-   const total=state.members.filter(m=>clubsOnly?club(m)===g:memberGrade(m)===g).length
+   const group=a.filter(m=>clubsOnly?inClub(m)===g:memberGrade(m)===g)
+   if(!group.length&&(!clubsOnly||!g||filter.trim()||filterG))return ''
+   const total=state.members.filter(m=>clubsOnly?inClub(m)===g:memberGrade(m)===g).length
    const count=group.length===total?total+'명':group.length+' / '+total+'명'
-   return '<section class="division"><h3>'+grade(clubsOnly?clubText(g):g)+'<span>'+count+'</span></h3>'+
+   return '<section class="division'+(clubsOnly&&!g?' unassigned':'')+'"><h3>'+grade(clubsOnly?(g?clubText(g):'팀 미배정'):g)+'<span>'+count+'</span></h3>'+
     group.map(m=>btn(memberCaption(m)+I('edit'),"memberForm('"+m.id+"')")).join('')+'</section>'
   }).filter(Boolean)
   list.dataset.single=String(groups.length===1)
@@ -1299,9 +1343,12 @@ function autoFill(){
  clearResults();L.entries=entries;commit('자동 배정했습니다.')
 }
 function members(){
+ const assigned=state.members.filter(rosterClub).length
+ const summary=byClub&&assigned!==state.members.length?'팀 소속 '+assigned+'명 · 미배정 '+(state.members.length-assigned)+'명':state.members.length+'명'
+ const period=rosterHalf()===half()?'':'<p>현재 반기 팀이 없어 '+(rosterHalf()==='h1'?'상반기':'하반기')+' 명단을 표시합니다.</p>'
  const label=byClub?'팀':regional?'오픈부수':'김해부수'
  const tabs='<div class="memberViews"><div class="gradeTabs" role="group" aria-label="명단 분류">'+['부수별 보기','팀별 보기'].map((n,i)=>btn(n,'memberLayout('+!!i+')','','aria-pressed="'+(byClub===!!i)+'"')).join('')+'</div><div class="gradeTabs" role="group" aria-label="회원 부수 기준">'+['김해부수','오픈부수'].map((n,i)=>btn(n,'gradeView('+!!i+')','','aria-pressed="'+(regional===!!i)+'"')).join('')+'</div></div>'
- return '<div class="stack"><div class="between"><h2>회원 관리 <span class="count">'+state.members.length+'명</span></h2>'+btn(I('add')+'회원 추가','memberForm()','primary')+'</div><div class="panel">'+tabs+'<p>'+(role==='viewer'?'이름으로 회원을 검색할 수 있습니다.':'이름을 누르면 수정하거나 삭제할 수 있습니다.')+'<span class="swipeNote"> 좌우로 밀어 다른 부수를 확인하세요.</span></p>'+searchBox()+'<div class="divisionList'+(byClub?' clubColumns':regional?' provincial':'')+'" id="list" tabindex="0" role="region" aria-label="'+label+'별 회원 명단"></div></div></div>'}
+ return '<div class="stack"><div class="between"><h2>회원 관리 <span class="count">'+summary+'</span></h2>'+btn(I('add')+'회원 추가','memberForm()','primary')+'</div><div class="panel">'+tabs+period+'<p>'+(role==='viewer'?'이름으로 회원을 검색할 수 있습니다.':'이름을 누르면 수정하거나 삭제할 수 있습니다.')+'<span class="swipeNote"> 좌우로 밀어 다른 열을 확인하세요.</span></p>'+searchBox()+'<div class="divisionList'+(byClub?' clubColumns':regional?' provincial':'')+'" id="list" tabindex="0" role="region" aria-label="'+label+'별 회원 명단"></div></div></div>'}
 function memberForm(id){let m=person(id)||{name:'',g:'미분류',r:''};modal(id?'회원 수정':'회원 추가','<div class="stack"><label class="field">이름<input id="mn" placeholder="이름 입력" maxlength="15" value="'+esc(m.name)+'"></label><label class="field">김해부수<select id="mg">'+levels.map(g=>opt(g,g,m.g)).join('')+'</select></label>'+clubFields(m)+'<label class="field">경남·오픈 부수 (선택)<input id="mr" maxlength="20" placeholder="예) 남자 5부" value="'+esc(m.r)+'"></label><p class="danger" id="hint"></p><div class="between">'+(id?btn('회원 삭제',"delMember('"+id+"')",'danger'):'')+btn('저장',"saveMember('"+(id||'')+"')",'primary grow')+'</div></div>')}
 function saveMember(id){let name=$('#mn').value.trim(),g=$('#mg').value,r=$('#mr').value.trim();if(!name||state.members.some(m=>m.name===name&&m.id!==id))return $('#hint').textContent='이름을 입력하세요. 동명이인은 구분할 문자를 붙여 주세요.'
 let h1=+$('#h1').value,h2=+$('#h2').value;if(id)Object.assign(person(id),{name,g,r,h1,h2});else{let i=uid();state.members.push({name,g,r,h1,h2,id:i});if(page===0)L.att.push(i)}filter=filterG='';commit(id?'수정했습니다.':page===0?'회원과 참석자에 추가했습니다.':'회원을 추가했습니다.')}
