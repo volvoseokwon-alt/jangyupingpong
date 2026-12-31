@@ -1,6 +1,6 @@
 import {authenticated,configured,reply,database,safePost} from '../../lib/access.mjs'
 import {parseState} from '../../lib/validate.mjs'
-import {roster} from '../../lib/roster.mjs'
+
 export const config={path:'/api/league'}
 let lastWrite=Promise.resolve()
 export default function league(req){
@@ -11,8 +11,10 @@ export default function league(req){
 }
 async function handle(req){
   if(!configured())return reply({error:'configuration'},503)
-  if(!await authenticated(req))return reply({},401)
+  const role=await authenticated(req)
+  if(!role)return reply({},401)
   const db=database(),params=new URL(req.url).searchParams
+  if(role!=='admin'&&(req.method!=='GET'||params.has('archive')))return reply({},403)
   const read={type:'json',consistency:'strong'}
   if(req.method==='GET'&&params.has('archive')){
     const id=params.get('archive')
@@ -27,8 +29,9 @@ async function handle(req){
   const entry=await db.getWithMetadata('current',read)
   const current=entry?.data,version=current?.revision||0
   if(req.method==='GET'){
-    if(!current)return reply({revision:0,roster})
-    return reply(params.get('revision')===String(version)?{revision:version,at:current.at}:current)
+    const {roster,excluded,corrections}=current?.state?.clubVersion?{}:(await db.get("auth/league",read))
+    if(!current)return reply({role,revision:0,roster})
+    return reply(params.get('revision')===String(version)?{role,revision:version,at:current.at}:{...current,role,excluded,corrections,roster:current.state.clubVersion?undefined:roster})
   }
   if(!safePost(req))return reply({},403)
   const raw=await req.text()
@@ -47,3 +50,4 @@ async function handle(req){
   const {modified}=await db.setJSON('current',{revision,at,state},entry?{onlyIfMatch:entry.etag}:{onlyIfNew:true})
   return modified?reply({revision,at}):reply({},409)
 }
+
