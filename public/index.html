@@ -203,6 +203,25 @@ body.projecting{overflow:hidden}
 .teamGhost{pointer-events:none;position:fixed;z-index:9999;width:min(265px,80vw);padding:12px;background:white;color:#17326a;font-size:15px;font-weight:700;border:2px solid #285add;border-radius:12px;box-shadow:0 6px 24px #10276030;overflow-wrap:anywhere}
 @media(max-width:740px){.teamBlock:has(.moveGrip){padding-left:28px}.teamBlock button.moveGrip{position:absolute;left:-5px;top:0;width:30px}}
 }
+.tour,.tourCard{min-width:0}
+.tour .search{max-width:340px;min-width:220px}
+.tourMonths,#tourList{display:grid;grid-template-columns:repeat(13,1fr);gap:6px}
+.tourMonths button{padding:0 2px;font-size:15px}
+.tourMonths [aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
+#tourList{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+#tourCount,.tourCard small{font-size:14px;color:#546582;font-weight:600}
+.tourCard.panel{padding:0 18px 5px;overflow:hidden}
+.tourCard h3{margin:0 -18px;padding:12px 18px;background:#eaf1ff;color:#1748ad;display:flex;align-items:center;justify-content:space-between}
+.tourRow{display:grid;grid-template-columns:100px 1fr auto;align-items:center;gap:10px;padding:13px 0;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.tourRow+.tourRow{border-top:1px solid var(--line)}
+.tourRow strong{font-size:14px;color:#345582}
+.tourRow span{font-size:13px;padding:3px 8px;font-weight:700;color:#6742a6;background:#f3edff;border-radius:6px}
+.tourRow [data-tag=전국]{background:#e3f6ef;color:#086755}
+.tourRow [data-tag=자체]{background:#f0f2f6;color:#47556f}
+.tourRow [data-tag=경남]{background:#edf3ff;color:#204db3}
+@media(max-width:1100px){.top nav{gap:3px}.top nav button{padding:0 2px;font-size:14px}}
+@media(max-width:900px){#tourList{grid-template-columns:1fr}.tourMonths{grid-template-columns:repeat(7,1fr)}.tourMonths button:first-child{grid-row:span 2;height:100%}}
+@media(max-width:600px){.tour .search{max-width:none;width:100%}.tour h2{font-size:20px}.top nav button{font-size:clamp(10px,3.2vw,15px);padding:0}.tourRow{grid-template-columns:78px 1fr auto;font-size:14px;gap:6px}.tourRow strong{font-size:12px}.tourCard.panel{padding:0 11px 4px}.tourRow span{font-size:12px;padding:3px 5px}}
 </style></head><body>
 <div id="syncLine" role="status" aria-live="polite"></div><div id="app"></div><dialog id="dlg"></dialog><div class="notice" role="status" hidden id="toast"></div>
 <script>
@@ -731,9 +750,75 @@ window.addEventListener('keydown',e=>{
 })
 window.addEventListener('resize',scheduleBoard)
 
+const tournaments=`220 의령 2027년 상반기 경남학생선수후원회원 경기
+227 경남 제31회 진주시협회장배 경남오픈
+306-307 전국 제2회 수려한 합천배 전국오픈 탁구대회
+313 자체 2027 김해시탁구협회 친선탁구대회
+314 자체 양산시 생활체육탁구대회
+320-321 경남 제15회 창원특례시장배 경남오픈
+320 자체 제70회 김해시탁구협회장배
+327-328 전국 제14회 산청군협회장배 전국오픈
+403-404 전국 거제시장배 전국오픈
+410-411 전국 제1회 의령군수배 전국오픈
+417-418 경남 경남도지사기 생활체육탁구대회
+422-425 부산 2027 전국생활체육대축전
+509 자체 양산협회장배 생활체육탁구대회
+514-516 전문 경남도민체전
+515-516 전국 김해시장배 전국오픈
+522-523 경남 2027 경남도민일보배 경남오픈
+605-606 전국 제15회 남해보물섬배 전국오픈
+612-613 전국 제16회 함양군수배 전국오픈
+620 자체 양산시 동호인탁구대회
+626-627 경남 창녕군수배 경남오픈
+710-711 자체 제71회 김해시탁구협회장배
+724-725 진주 문화체육부장관기 생활체육 전국탁구대회
+821 자체 제6회 진주시탁구협회 클럽대항전
+828-829 밀양 대통령기 생활체육 전국탁구대회
+904 경남 제35회 거창군협회장배 경남오픈
+911-912 경남 제16회 창원시협회장배 경남오픈
+919 자체 양산시장기 생활체육탁구대회
+925-926 전국 밀양시장기 전국오픈
+925-926 자체 제72회 김해시 탁구협회장배
+929-1003 전문 전국체육대회
+1009 자체 2027 창원특례시 클럽대항
+1016-1017 전국 제8회 양산삽량배 전국오픈
+1023-1024 경남 사천시장배 경남오픈
+1029-1031 창녕 2027 경남생활체육대축전(예정)
+1106-1107 전국 제12회 통영 이순신장군배
+1113-1114 전국 제38회 진주시장배 전국오픈
+1120-1121 전국 제19회 김해금관가야배 전국오픈
+1204 자체 제5회 김해사랑 클럽대항전 및 학생탁구대회
+1204-1205 경남 고성고룡이배 경남오픈
+1211-1212 통영 제10회 경남협회장배 경남오픈`.split('\n').map(row=>{
+ const [dates,tag,...words]=row.split(' '),[start,end=start]=dates.split('-').map(Number)
+ return {start,end,tag,label:words.join(' ')}
+})
+let tourMonth=0,tourQuery=''
+function tourPage(){
+ return `<section class="stack tour"><div class="between wrap"><h2>2027년 경남탁구협회 대회 일정</h2>
+ <div class="search">${I('search')}<input type="search" placeholder="대회명·지역 검색" aria-label="대회명·지역 검색" value="${esc(tourQuery)}" oninput="tourQuery=this.value;showTours()"></div></div>
+ <div class="tourMonths">${nums(0,12).map(m=>btn(m?m+'월':'전체','tourMonth='+m+';showTours()','','aria-pressed="'+(m===tourMonth)+'"')).join('')}</div>
+ <div id="tourCount" aria-live="polite"></div><div id="tourList"></div></section>`
+}
+function showTours(){
+ const clean=s=>s.replace(/\s/g,'').toLowerCase(), month=d=>Math.floor(d/100)
+ const rows=tournaments.filter(e=>(!tourMonth||month(e.start)<=tourMonth&&month(e.end)>=tourMonth)&&clean(e.label+e.tag).includes(clean(tourQuery)))
+ document.querySelectorAll('.tourMonths button').forEach((b,i)=>b.setAttribute('aria-pressed',i===tourMonth))
+ $('#tourCount').textContent=(tourMonth?tourMonth+'월':'전체')+' · '+rows.length+'건'
+ const day=d=>d%100+'일('+ '일월화수목금토'[new Date(2027,month(d)-1,d%100).getDay()]+')'
+ $('#tourList').innerHTML=nums(1,12).map(m=>{
+ const events=rows.filter(e=>(tourMonth||month(e.start))===m)
+ if(!events.length)return ''
+ return `<section class="panel tourCard"><h3>${m}월 <small>${events.length}건</small></h3>${events.map(({start,end,tag,label})=>{
+ const span=month(start)!==month(end)
+ return `<div class="tourRow"><strong>${span?month(start)+'월 ':''}${day(start)}${start===end?'':'<br>~ '+(span?month(end)+'월 ':'')+day(end)}</strong><b>${label}</b><span data-tag="${tag}">${tag}</span></div>`
+ }).join('')}</section>`
+ }).join('')||'<div class="panel empty">해당하는 대회가 없습니다. '+btn('전체 보기',"tourMonth=0;tourQuery='';render()",'soft')+'</div>'
+}
+
 function render(){sync();let scroll=$('#list')?.scrollTop||0,left=$('#list')?.scrollLeft||0
-app.innerHTML='<header class="top"><div class="frame flex"><nav>'+btn(I('announce')+'공지사항','go(5)',page===5?'active':'')+['리그 준비','예선 경기','본선 대진','회원 관리'].map((label,i)=>btn(I(['home','game','cup','user'][i])+label,'go('+i+')',page===i?'active':'')).join('')+'</nav><div class="actions flex"><span class="save flex">'+I('cloud')+(saved?'자동 저장':'저장 불가')+'</span>'+btn(I('add')+'새 리그','newLeague()')+btn('저장·백업','menu()','soft')+'</div></div></header><main class="frame">'+(!saved?'<p class="note warn">임시 저장을 사용할 수 없습니다. 서버 저장 완료를 확인하고 창을 닫으세요.</p>':'')+([setup,prelim,finals,members,viewPlan,noticePage][page]())+'</main>'
-if(page===5)scheduleBoard();if($('#list')){listRender();$('#list').scrollTop=scroll;if(page===3)$('#list').scrollLeft=left}if(page===2&&L.ko||page===4&&document.querySelector('#treeCanvas'))fitTree()}
+app.innerHTML='<header class="top"><div class="frame flex"><nav>'+btn(I('announce')+'공지사항','go(5)',page===5?'active':'')+['리그 준비','예선 경기','본선 대진','회원 관리'].map((label,i)=>btn(I(['home','game','cup','user'][i])+label,'go('+i+')',page===i?'active':'')).join('')+btn(I('game')+'대회 일정','go(6)',page===6?'active':'')+'</nav><div class="actions flex"><span class="save flex">'+I('cloud')+(saved?'자동 저장':'저장 불가')+'</span>'+btn(I('add')+'새 리그','newLeague()')+btn('저장·백업','menu()','soft')+'</div></div></header><main class="frame">'+(!saved?'<p class="note warn">임시 저장을 사용할 수 없습니다. 서버 저장 완료를 확인하고 창을 닫으세요.</p>':'')+([setup,prelim,finals,members,viewPlan,noticePage,tourPage][page]())+'</main>'
+if(page===6)showTours();if(page===5)scheduleBoard();if($('#list')){listRender();$('#list').scrollTop=scroll;if(page===3)$('#list').scrollLeft=left}if(page===2&&L.ko||page===4&&document.querySelector('#treeCanvas'))fitTree()}
 function commit(msg){save();closeDlg();render();if(msg)toast(msg)}
 function go(p){if(presenting&&p!==5)endBoard();if(p===3&&page!==3)regional=false;page=p;filter=filterG='';closeDlg();render();window.scrollTo(0,0)}
 function clearResults(){L.scores={};L.ko=null;L.lot={};L.manual={};cur=0}
